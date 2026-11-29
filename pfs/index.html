@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Personality Feedback Study</title>
+<style>
+:root{
+  --ink:#0D2137; --navy:#14406E; --blue:#2E6A9E; --teal:#16a085;
+  --pale:#EDF2F7; --line:#DCE3EC; --paper:#F7F9FB; --red:#C1452B; --amber:#B7791F;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);
+  display:flex;justify-content:center;}
+#app{width:100%;max-width:760px;min-height:100%;display:flex;flex-direction:column;padding:18px 20px 26px;}
+
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.hd .t{font-size:.95rem;font-weight:700;color:var(--navy);letter-spacing:.4px;}
+.hd .phase{font-size:.78rem;font-weight:700;color:var(--teal);}
+.bar{height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px;}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--teal));
+  border-radius:5px;transition:width .25s ease;}
+
+/* screen */
+.eyebrow{font-size:.78rem;font-weight:700;color:var(--teal);margin-bottom:8px;}
+h1{font-size:1.45rem;color:var(--navy);line-height:1.3;margin-bottom:10px;}
+h2{font-size:1.15rem;color:var(--navy);line-height:1.3;margin:0 0 6px;}
+.qtext{font-size:1.28rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:16px;}
+.stmt{font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1.35;margin:4px 0 18px;}
+.note{font-size:.95rem;color:#44566B;line-height:1.55;margin-bottom:14px;}
+.counter{font-size:.8rem;color:#6C7A8C;margin-bottom:8px;}
+
+/* cards */
+.cards{display:flex;flex-direction:column;gap:11px;}
+.card{border:2px solid var(--line);border-left:7px solid #C9D2DE;border-radius:12px;background:#fff;
+  padding:16px 18px;font-size:1.05rem;line-height:1.45;cursor:pointer;user-select:none;
+  transition:border-color .12s,box-shadow .12s,transform .06s;}
+.card:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(20,64,110,.12);}
+.card:active{transform:scale(.985);}
+.card.sel{border-color:var(--navy);border-left-color:var(--teal);background:var(--pale);font-weight:700;}
+.card[data-v="1"]{border-left-color:#B9C4D6;} .card[data-v="2"]{border-left-color:#8FA6C4;}
+.card[data-v="3"]{border-left-color:#5E86B0;} .card[data-v="4"]{border-left-color:#2E6A9E;}
+.card[data-v="5"]{border-left-color:#16a085;}
+
+/* paired descriptions (OEJTS) */
+.pairwrap{margin:4px 0 8px;}
+.pole{border:2px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px 16px 56px;font-size:1.12rem;line-height:1.4;position:relative;color:var(--navy);font-weight:700;}
+.pole .pn{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;background:var(--pale);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.pole.left{border-left:7px solid var(--blue);}
+.pole.right{border-left:7px solid var(--teal);}
+.l7.five{margin:14px 0 4px;}
+
+/* 7-point row */
+.l7{display:flex;gap:6px;margin:6px 0 6px;}
+.l7 button{flex:1;padding:16px 0;font-size:1.1rem;font-weight:700;border:2px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;}
+.l7 button.sel{background:var(--navy);border-color:var(--navy);color:#fff;}
+.anch{display:flex;justify-content:space-between;font-size:.82rem;color:#6C7A8C;margin-bottom:14px;}
+.l7row{margin-bottom:18px;}
+.l7row .lbl{font-size:1.02rem;font-weight:700;margin-bottom:8px;line-height:1.35;}
+
+.txtwrap{margin-top:10px;}
+.txtwrap input,.txtwrap textarea{width:100%;padding:14px;font-size:1.05rem;border:2px solid var(--line);
+  border-radius:10px;font-family:inherit;background:#fff;color:var(--ink);}
+.txtwrap textarea{min-height:140px;resize:vertical;line-height:1.5;}
+.charct{font-size:.78rem;color:#6C7A8C;text-align:right;margin-top:4px;}
+
+/* consent */
+.consent{border:2px solid var(--line);border-radius:14px;background:#fff;padding:20px 22px 18px;
+  max-height:52vh;overflow-y:auto;margin-bottom:6px;}
+.consent .ttl{font-size:1.02rem;font-weight:700;color:var(--navy);line-height:1.35;
+  text-align:center;padding-bottom:12px;margin-bottom:16px;border-bottom:2px solid var(--line);}
+.consent h3{font-size:.9rem;font-weight:700;color:var(--teal);margin:18px 0 6px;}
+.consent h3:first-of-type{margin-top:0;}
+.consent p{font-size:1rem;line-height:1.62;margin-bottom:10px;color:#243B52;}
+.consent ul{list-style:none;margin:0 0 12px;}
+.consent li{font-size:1rem;line-height:1.55;padding-left:20px;position:relative;margin-bottom:7px;color:#243B52;}
+.consent li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;
+  border-radius:50%;background:var(--blue);}
+.consent a{color:var(--blue);}
+.scrollhint{font-size:.82rem;color:#6C7A8C;text-align:center;margin:0 0 16px;}
+
+/* buttons */
+.row{display:flex;gap:12px;margin-top:20px;align-items:center;}
+button{font-family:inherit;font-size:1.05rem;font-weight:700;border:0;border-radius:12px;
+  padding:16px 22px;cursor:pointer;}
+.primary{background:var(--navy);color:#fff;flex:1;}
+.primary:disabled{background:#AEB9C6;cursor:not-allowed;}
+.ghost{background:transparent;color:#6C7A8C;border:0;font-size:.92rem;font-weight:600;
+  text-decoration:underline;padding:16px 10px;}
+.ghost:hover{color:var(--navy);}
+.skip{background:transparent;color:#7A8798;border:0;font-size:.9rem;font-weight:400;
+  font-style:italic;text-decoration:underline;padding:16px 2px;}
+.skip:hover{color:var(--navy);}
+.danger{background:var(--red);color:#fff;}
+.spacer{flex:1;}
+
+/* ---------- results page ---------- */
+.res{border:2px solid var(--line);border-radius:14px;background:#fff;padding:18px 18px 14px;margin-bottom:14px;}
+.res.compact{padding:12px 14px 10px;}
+.res .hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;}
+.res .nm{font-size:1.15rem;font-weight:700;color:var(--navy);}
+.res .val{font-size:1.05rem;font-weight:700;color:var(--teal);white-space:nowrap;}
+.res .sub{font-size:.88rem;color:#6C7A8C;margin-bottom:10px;line-height:1.4;}
+.track{position:relative;height:16px;background:var(--pale);border-radius:9px;overflow:hidden;margin:4px 0 6px;}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:9px;
+  transition:width .5s ease;}
+.track .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;opacity:.9;}
+.track .mid:after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:6px;background:var(--ink);opacity:.35;}
+.ends{display:flex;justify-content:space-between;font-size:.75rem;color:#6C7A8C;margin-bottom:10px;}
+.desc{font-size:1rem;line-height:1.55;color:#243B52;margin-bottom:12px;}
+.facets{border-top:1px solid var(--line);padding-top:10px;}
+.facet{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;margin-bottom:8px;font-size:.9rem;}
+.facet .fn{color:#44566B;font-weight:700;}
+.facet .fv{font-weight:700;color:var(--navy);white-space:nowrap;min-width:3.2em;text-align:right;}
+.facet .track{margin:0;height:10px;}
+.typebig{text-align:center;padding:26px 10px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;margin-bottom:14px;}
+.typebig .letters{font-size:3.4rem;font-weight:700;letter-spacing:.18em;color:var(--navy);line-height:1;}
+.typebig .letters span{display:inline-block;padding:4px 6px;border-radius:10px;background:var(--pale);margin:0 2px;}
+.typebig .cap{font-size:.95rem;color:#44566B;margin-top:12px;line-height:1.5;}
+.ltr{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line);}
+.ltr:first-of-type{border-top:0;}
+.ltr .big{font-size:2rem;font-weight:700;color:var(--teal);width:46px;height:46px;border-radius:12px;background:var(--pale);
+  display:flex;align-items:center;justify-content:center;}
+.ltr .lab{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.ltr .dim{font-size:.82rem;color:#6C7A8C;margin-bottom:6px;}
+.ltr .txt{font-size:1rem;line-height:1.55;color:#243B52;}
+.ltr .nrm{font-size:.92rem;color:var(--blue);font-weight:700;margin-top:6px;}
+.normnote{font-size:.85rem;color:#44566B;line-height:1.5;background:var(--pale);border-radius:10px;padding:10px 12px;margin-bottom:14px;}
+.altintro{font-size:1rem;line-height:1.55;color:#243B52;background:var(--pale);border-left:6px solid var(--teal);
+  border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+
+.done-code{font-family:Consolas,monospace;font-size:1.5rem;font-weight:700;color:var(--teal);
+  background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:16px;text-align:center;margin:16px 0;}
+.gatebox{background:#fff;border:2px solid var(--line);border-left:8px solid var(--teal);border-radius:12px;
+  padding:20px;font-size:1.08rem;line-height:1.6;margin:14px 0;}
+.warnstrip{background:#FFF4D6;color:#5A3E00;border:2px solid #E9C46A;border-radius:10px;padding:10px 12px;
+  font-size:.85rem;line-height:1.45;margin-bottom:12px;}
+
+/* dev bar */
+.devbar{position:fixed;left:0;right:0;bottom:0;background:#4A1D14;color:#FFD9CF;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;z-index:99;font-size:.78rem;flex-wrap:wrap;}
+.devbar b{color:#fff;letter-spacing:1px;}
+.devbar button{font-size:.76rem;font-weight:700;padding:8px 11px;border-radius:8px;background:#C1452B;color:#fff;}
+.devbar .sp{flex:1;}
+body.dev #app{padding-bottom:84px;}
+@media (prefers-reduced-motion:reduce){ .track .fill,.bar i,.card{transition:none;} }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hd"><span class="t">Personality Feedback Study</span><span class="phase" id="phaseLbl"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="warn"></div>
+  <div id="screen" style="flex:1;display:flex;flex-direction:column;"></div>
+</div>
+<script>
+/* ============================================================
+   CONFIGURATION — the only part you normally edit
+   1. Build the catcher survey in Qualtrics (see PFS_Catcher_Fields.txt),
+      publish it, paste its Anonymous Link below.
+   2. Replace NORMS (further down) with the object produced by make_norms.R.
+   URL parameters:
+     ?dev=1        dev bar (random fill, jump to results, force condition)
+     ?cond=TY0     force a condition: TY0 TY1 TR0 TR1 (type/trait × norms 0/1)
+     ?SID=xxx      session id passed through to Qualtrics
+   ============================================================ */
+var CONFIG = {
+  qualtricsUrl: 'https://ccsu.qualtrics.com/jfe/form/SV_REPLACE_ME',
+  build: '1.4',             /* 2026-11-29: U.S.-only norms (make_norms.R, Johnson's OSF tbmh5 data, U.S. adults N = 366,490) replace the international norms; normGroup changed to match */
+  allowBack: true,
+  allowSkip: true,          /* item-level refusal, per consent language */
+  skipCode: '-99',
+  storageKey: 'pfs_v1',
+  commentMax: 600,          /* chars per open-ended answer; keeps the GET URL small */
+  study: 'PFS',
+  /* Which questionnaire supplies the four letters shown in the type conditions:
+     'ipip' (default; derived from the IPIP-NEO-120, holds the questionnaire constant),
+     'oejts' (letters from the OEJTS), or 'random' (half each; a nested sub-experiment
+     testing whether type-style items make type feedback more acceptable). With 'oejts'
+     or 'random', the norm lines in the type + norms cell still use IPIP percentiles,
+     so letters and percentiles can disagree on screen; prefer 'ipip' unless that is
+     the question being asked. */
+  typeSource: 'ipip',
+  counterbalanceOrder: true,   /* randomize whether the IPIP or the OEJTS block comes first */
+  normGroup: 'U.S. adults your age and sex'   /* change to 'U.S. adults your age and sex' only if you install U.S.-only norms */
+};
+
+/* ---------- URL params ---------- */
+var URLP = {};
+try{ new URL(location.href).searchParams.forEach(function(v,k){ URLP[k]=v; }); }catch(e){}
+var DEV = (URLP.dev === '1');
+
+/* ============================================================
+   MEASURE: IPIP-NEO-120 (Johnson, 2014). Public domain (ipip.ori.org).
+   Each facet lists its four items with the scoring sign (+1 keyed, -1 reverse).
+   Wording and keys verified against the five-factor-e port of Johnson's scoring
+   script (NeuroQuestAi, MIT); reverse-keyed items match its IPIP_NEO_ITEMS_REVERSED_120.
+   Items are administered in Johnson's cycling order:
+   N1 E1 O1 A1 C1 N2 E2 ... C6, then the second item of each facet, etc.
+   ============================================================ */
+var FACET_DEFS = {
+ N:[['Anxiety',[['Worry about things',1],['Fear for the worst',1],['Am afraid of many things',1],['Get stressed out easily',1]]],
+    ['Anger',[['Get angry easily',1],['Get irritated easily',1],['Lose my temper',1],['Am not easily annoyed',-1]]],
+    ['Depression',[['Often feel blue',1],['Dislike myself',1],['Am often down in the dumps',1],['Feel comfortable with myself',-1]]],
+    ['Self-Consciousness',[['Find it difficult to approach others',1],['Am afraid to draw attention to myself',1],['Only feel comfortable with friends',1],['Am not bothered by difficult social situations',-1]]],
+    ['Immoderation',[['Go on binges',1],['Rarely overindulge',-1],['Easily resist temptations',-1],['Am able to control my cravings',-1]]],
+    ['Vulnerability',[['Panic easily',1],['Become overwhelmed by events',1],['Feel that I\u2019m unable to deal with things',1],['Remain calm under pressure',-1]]]],
+ E:[['Friendliness',[['Make friends easily',1],['Feel comfortable around people',1],['Avoid contacts with others',-1],['Keep others at a distance',-1]]],
+    ['Gregariousness',[['Love large parties',1],['Talk to a lot of different people at parties',1],['Prefer to be alone',-1],['Avoid crowds',-1]]],
+    ['Assertiveness',[['Take charge',1],['Try to lead others',1],['Take control of things',1],['Wait for others to lead the way',-1]]],
+    ['Activity Level',[['Am always busy',1],['Am always on the go',1],['Do a lot in my spare time',1],['Like to take it easy',-1]]],
+    ['Excitement-Seeking',[['Love excitement',1],['Seek adventure',1],['Enjoy being reckless',1],['Act wild and crazy',1]]],
+    ['Cheerfulness',[['Radiate joy',1],['Have a lot of fun',1],['Love life',1],['Look at the bright side of life',1]]]],
+ O:[['Imagination',[['Have a vivid imagination',1],['Enjoy wild flights of fantasy',1],['Love to daydream',1],['Like to get lost in thought',1]]],
+    ['Artistic Interests',[['Believe in the importance of art',1],['See beauty in things that others might not notice',1],['Do not like poetry',-1],['Do not enjoy going to art museums',-1]]],
+    ['Emotionality',[['Experience my emotions intensely',1],['Feel others\u2019 emotions',1],['Rarely notice my emotional reactions',-1],['Don\u2019t understand people who get emotional',-1]]],
+    ['Adventurousness',[['Prefer variety to routine',1],['Prefer to stick with things that I know',-1],['Dislike changes',-1],['Am attached to conventional ways',-1]]],
+    ['Intellect',[['Love to read challenging material',1],['Avoid philosophical discussions',-1],['Have difficulty understanding abstract ideas',-1],['Am not interested in theoretical discussions',-1]]],
+    ['Liberalism',[['Tend to vote for liberal political candidates',1],['Believe that there is no absolute right or wrong',1],['Tend to vote for conservative political candidates',-1],['Believe that we should be tough on crime',-1]]]],
+ A:[['Trust',[['Trust others',1],['Believe that others have good intentions',1],['Trust what people say',1],['Distrust people',-1]]],
+    ['Morality',[['Use others for my own ends',-1],['Cheat to get ahead',-1],['Take advantage of others',-1],['Obstruct others\u2019 plans',-1]]],
+    ['Altruism',[['Love to help others',1],['Am concerned about others',1],['Am indifferent to the feelings of others',-1],['Take no time for others',-1]]],
+    ['Cooperation',[['Love a good fight',-1],['Yell at people',-1],['Insult people',-1],['Get back at others',-1]]],
+    ['Modesty',[['Believe that I am better than others',-1],['Think highly of myself',-1],['Have a high opinion of myself',-1],['Boast about my virtues',-1]]],
+    ['Sympathy',[['Sympathize with the homeless',1],['Feel sympathy for those who are worse off than myself',1],['Am not interested in other people\u2019s problems',-1],['Try not to think about the needy',-1]]]],
+ C:[['Self-Efficacy',[['Complete tasks successfully',1],['Excel in what I do',1],['Handle tasks smoothly',1],['Know how to get things done',1]]],
+    ['Orderliness',[['Like to tidy up',1],['Often forget to put things back in their proper place',-1],['Leave a mess in my room',-1],['Leave my belongings around',-1]]],
+    ['Dutifulness',[['Keep my promises',1],['Tell the truth',1],['Break rules',-1],['Break my promises',-1]]],
+    ['Achievement-Striving',[['Work hard',1],['Do more than what\u2019s expected of me',1],['Do just enough work to get by',-1],['Put little time and effort into my work',-1]]],
+    ['Self-Discipline',[['Am always prepared',1],['Carry out my plans',1],['Waste my time',-1],['Have difficulty starting tasks',-1]]],
+    ['Cautiousness',[['Jump into things without thinking',-1],['Make rash decisions',-1],['Rush into things',-1],['Act without thinking',-1]]]]
+};
+var DOM_ORDER = ['N','E','O','A','C'];
+var FACET_ORDER = [];
+for(var k=0;k<6;k++){ DOM_ORDER.forEach(function(d){ FACET_ORDER.push(d+(k+1)); }); }
+var ITEMS = [];
+for(var w=0;w<4;w++){
+  FACET_ORDER.forEach(function(fk){
+    var d=fk.charAt(0), fi=parseInt(fk.charAt(1),10)-1, it=FACET_DEFS[d][fi][1][w], n=ITEMS.length+1;
+    ITEMS.push({n:n, tag:'i'+n, text:it[0], facet:fk, dom:d, sign:it[1]});
+  });
+}
+function facetName(fk){ return FACET_DEFS[fk.charAt(0)][parseInt(fk.charAt(1),10)-1][0]; }
+
+var SCALE = [['1','Very Inaccurate'],['2','Moderately Inaccurate'],['3','Neither Accurate nor Inaccurate'],['4','Moderately Accurate'],['5','Very Accurate']];
+var INSTR = 'Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, in relation to other people you know of the same sex and roughly the same age. For each statement, tap how accurately it describes you.';
+
+/* ============================================================
+   OEJTS 1.2 (Jorgenson, 2015; Open-Source Psychometrics Project). Items and
+   scoring equations copied from the published PDF. Licence: CC BY-NC-SA 4.0.
+   Each pair is answered 1 (entirely the left description) to 5 (entirely the right).
+   ============================================================ */
+var OEJTS = [
+ ['makes lists','relies on memory'],
+ ['sceptical','wants to believe'],
+ ['bored by time alone','needs time alone'],
+ ['accepts things as they are','unsatisfied with the way things are'],
+ ['keeps a clean room','just puts stuff wherever'],
+ ['thinks \u201Crobotic\u201D is an insult','strives to have a mechanical mind'],
+ ['energetic','mellow'],
+ ['prefers to take multiple-choice tests','prefers essay answers'],
+ ['chaotic','organized'],
+ ['easily hurt','thick-skinned'],
+ ['works best in groups','works best alone'],
+ ['focused on the present','focused on the future'],
+ ['plans far ahead','plans at the last minute'],
+ ['wants people\u2019s respect','wants their love'],
+ ['gets worn out by parties','gets fired up by parties'],
+ ['fits in','stands out'],
+ ['keeps options open','commits'],
+ ['wants to be good at fixing things','wants to be good at fixing people'],
+ ['talks more','listens more'],
+ ['when describing an event, tells people what happened','when describing an event, tells people what it meant'],
+ ['gets work done right away','procrastinates'],
+ ['follows the heart','follows the head'],
+ ['stays at home','goes out on the town'],
+ ['wants the big picture','wants the details'],
+ ['improvises','prepares'],
+ ['bases morality on justice','bases morality on compassion'],
+ ['finds it difficult to yell very loudly','yelling to others when they are far away comes naturally'],
+ ['theoretical','empirical'],
+ ['works hard','plays hard'],
+ ['uncomfortable with emotions','values emotions'],
+ ['likes to perform in front of other people','avoids public speaking'],
+ ['likes to know \u201Cwho?\u201D, \u201Cwhat?\u201D, \u201Cwhen?\u201D','likes to know \u201Cwhy?\u201D']
+];
+var OE_INSTR = 'Next are 32 pairs of personality descriptions connected by a five-point scale. For each pair, choose where on the scale between them you think you are: 1 if the left description fits you completely and the right one not at all, 3 if you are half and half, 5 if the right one fits you completely.';
+function scoreOEJTS(){
+  var miss=0;
+  var q=function(i){ var v=S.ans['o'+i]; if(!v||v===CONFIG.skipCode){ miss++; return 3; } return parseInt(v,10); };
+  var IE=30-q(3)-q(7)-q(11)+q(15)-q(19)+q(23)+q(27)-q(31);
+  var SN=12+q(4)+q(8)+q(12)+q(16)+q(20)-q(24)-q(28)+q(32);
+  var FT=30-q(2)+q(6)+q(10)-q(14)-q(18)+q(22)-q(26)-q(30);
+  var JP=18+q(1)+q(5)-q(9)+q(13)-q(17)+q(21)-q(25)+q(29);
+  var t=(IE>24?'E':'I')+(SN>24?'N':'S')+(FT>24?'T':'F')+(JP>24?'P':'J');
+  return {IE:IE, SN:SN, FT:FT, JP:JP, type:t, missing:miss};
+}
+
+/* ============================================================
+   NORMS: Johnson's IPIP-NEO-120 norm tables, rescaled to the 1-5 item-mean metric.
+   Structure: NORMS.t[sexKey][ageBand][scaleKey] = [mean, sd].
+   sexKey: 'F','M','ALL'. ageBand: '18-20','21-40','41-60','61+','ALL'.
+   scaleKey: N E O A C and facets N1..C6 (raw direction; N is Neuroticism).
+   To swap in U.S.-only empirical norms, run make_norms.R and paste its output
+   over this block; set NORMS.placeholder true to re-enable the warning strip.
+   ============================================================ */
+var NORMS = {"placeholder":false,"source":"U.S. adults (18+) in Johnson's (2014) public IPIP-NEO-120 dataset (OSF tbmh5), N = 366490; means and SDs by sex and age group; percentile = normal curve. Built 2026-11-29.","bands":[[18,20,"18-20"],[21,40,"21-40"],[41,60,"41-60"],[61,120,"61+"]],"t":{"F":{"18-20":{"N":[2.9269,0.6189],"E":[3.5136,0.5595],"O":[3.4197,0.4936],"A":[3.7735,0.4732],"C":[3.6424,0.576],"N1":[3.3464,0.8744],"E1":[3.7296,0.836],"O1":[3.7568,0.809],"A1":[3.3957,0.8885],"C1":[3.9972,0.5986],"N2":[2.9876,1.0161],"E2":[3.2973,0.9724],"O2":[3.6642,0.8927],"A2":[4.0923,0.6853],"C2":[3.2372,1.0652],"N3":[2.3852,0.9593],"E3":[3.5064,0.8764],"O3":[3.918,0.6931],"A3":[4.2892,0.5808],"C3":[4.0359,0.6257],"N4":[2.9666,0.8764],"E4":[3.2336,0.7379],"O4":[2.9567,0.7632],"A4":[3.7128,0.8948],"C4":[3.8833,0.7614],"N5":[3.0141,0.7936],"E5":[3.3198,0.7929],"O5":[3.368,0.8909],"A5":[3.2568,0.8188],"C5":[3.4525,0.7623],"N6":[2.8602,0.8737],"E6":[3.9937,0.747],"O6":[2.8533,0.8395],"A6":[3.8945,0.6877],"C6":[3.2483,1.0001]},"21-40":{"N":[2.9138,0.6637],"E":[3.4154,0.5891],"O":[3.4864,0.5045],"A":[3.8147,0.4608],"C":[3.7586,0.5847],"N1":[3.2554,0.9111],"E1":[3.6218,0.8998],"O1":[3.632,0.8659],"A1":[3.3232,0.9024],"C1":[4.0768,0.6054],"N2":[3.0173,1.017],"E2":[3.107,1.0082],"O2":[3.8035,0.8501],"A2":[4.277,0.6628],"C2":[3.338,1.1061],"N3":[2.4444,0.9858],"E3":[3.5947,0.8814],"O3":[4.0087,0.6816],"A3":[4.3065,0.5847],"C3":[4.1179,0.6317],"N4":[2.9717,0.9251],"E4":[3.2897,0.782],"O4":[3.0461,0.827],"A4":[3.8576,0.8541],"C4":[4.0966,0.7358],"N5":[3.0807,0.8736],"E5":[3.0329,0.8176],"O5":[3.5857,0.8886],"A5":[3.2053,0.8247],"C5":[3.5482,0.7913],"N6":[2.7127,0.9097],"E6":[3.8463,0.7947],"O6":[2.8416,0.8929],"A6":[3.9185,0.7124],"C6":[3.3742,1.05]},"41-60":{"N":[2.688,0.6585],"E":[3.3335,0.5925],"O":[3.4769,0.5079],"A":[3.9955,0.4118],"C":[3.9552,0.5447],"N1":[2.8917,0.914],"E1":[3.6156,0.9258],"O1":[3.3732,0.8787],"A1":[3.4594,0.8584],"C1":[4.1656,0.5882],"N2":[2.6371,0.9776],"E2":[2.8502,0.9917],"O2":[3.9037,0.7993],"A2":[4.5356,0.5514],"C2":[3.4866,1.1039],"N3":[2.3349,0.9603],"E3":[3.6817,0.8503],"O3":[4.0097,0.6594],"A3":[4.3548,0.5679],"C3":[4.3184,0.5771],"N4":[2.9207,0.9104],"E4":[3.352,0.8358],"O4":[3.1623,0.8521],"A4":[4.226,0.7218],"C4":[4.3688,0.6458],"N5":[2.8811,0.8909],"E5":[2.6737,0.7935],"O5":[3.6826,0.8671],"A5":[3.3442,0.7922],"C5":[3.695,0.7847],"N6":[2.462,0.8882],"E6":[3.8266,0.8117],"O6":[2.7297,0.9608],"A6":[4.0536,0.6778],"C6":[3.6979,0.9805]},"61+":{"N":[2.5122,0.6114],"E":[3.3239,0.5868],"O":[3.4451,0.5483],"A":[4.0784,0.4307],"C":[4.0072,0.5188],"N1":[2.7335,0.9156],"E1":[3.7673,0.9021],"O1":[3.2447,0.8964],"A1":[3.6158,0.818],"C1":[4.1308,0.5857],"N2":[2.4833,0.9721],"E2":[2.8646,0.9879],"O2":[3.9794,0.7998],"A2":[4.6046,0.547],"C2":[3.5919,1.0843],"N3":[2.1019,0.8798],"E3":[3.5722,0.8827],"O3":[3.9091,0.6796],"A3":[4.3796,0.6016],"C3":[4.4705,0.5369],"N4":[2.8047,0.907],"E4":[3.3001,0.8619],"O4":[3.0954,0.9112],"A4":[4.4191,0.6786],"C4":[4.3149,0.6797],"N5":[2.5874,0.8232],"E5":[2.4853,0.7935],"O5":[3.6512,0.9052],"A5":[3.3375,0.7596],"C5":[3.7205,0.7694],"N6":[2.3605,0.8667],"E6":[3.9521,0.7861],"O6":[2.7906,1.0389],"A6":[4.1144,0.6995],"C6":[3.8157,0.9482]},"ALL":{"N":[2.8874,0.6529],"E":[3.4384,0.5827],"O":[3.462,0.5025],"A":[3.8249,0.4646],"C":[3.7448,0.5848],"N1":[3.2378,0.9106],"E1":[3.6591,0.8833],"O1":[3.64,0.8572],"A1":[3.3671,0.8932],"C1":[4.0608,0.6032],"N2":[2.956,1.0197],"E2":[3.1388,1.0039],"O2":[3.7692,0.8627],"A2":[4.2479,0.6722],"C2":[3.3235,1.0947],"N3":[2.408,0.974],"E3":[3.575,0.8777],"O3":[3.977,0.6842],"A3":[4.3071,0.5818],"C3":[4.1171,0.629],"N4":[2.9624,0.9069],"E4":[3.2782,0.7756],"O4":[3.0302,0.8121],"A4":[3.8575,0.8674],"C4":[4.0586,0.7499],"N5":[3.0295,0.8521],"E5":[3.0831,0.8329],"O5":[3.5232,0.8945],"A5":[3.2413,0.8196],"C5":[3.5347,0.7842],"N6":[2.7298,0.9033],"E6":[3.8953,0.7841],"O6":[2.8313,0.8858],"A6":[3.9284,0.7015],"C6":[3.3742,1.0335]}},"M":{"18-20":{"N":[2.6559,0.6107],"E":[3.4717,0.5906],"O":[3.3318,0.5282],"A":[3.489,0.5229],"C":[3.532,0.5751],"N1":[2.7888,0.8954],"E1":[3.68,0.8677],"O1":[3.7994,0.8019],"A1":[3.3891,0.8614],"C1":[4.0142,0.6008],"N2":[2.8121,1.0402],"E2":[3.2162,0.9953],"O2":[3.3543,0.9657],"A2":[3.8101,0.7719],"C2":[3.1089,1.0115],"N3":[2.214,0.9339],"E3":[3.5914,0.8361],"O3":[3.504,0.7666],"A3":[3.9694,0.6783],"C3":[3.9114,0.6558],"N4":[2.8913,0.886],"E4":[2.9747,0.7666],"O4":[3.0241,0.7627],"A4":[3.3727,0.8941],"C4":[3.632,0.8358],"N5":[2.8727,0.7934],"E5":[3.4994,0.7959],"O5":[3.5546,0.9019],"A5":[2.9188,0.8462],"C5":[3.313,0.7707],"N6":[2.356,0.8202],"E6":[3.868,0.8015],"O6":[2.7541,0.8926],"A6":[3.4745,0.7991],"C6":[3.2127,0.9803]},"21-40":{"N":[2.6246,0.6596],"E":[3.4257,0.6124],"O":[3.3883,0.5309],"A":[3.5309,0.5215],"C":[3.7006,0.5937],"N1":[2.7109,0.9149],"E1":[3.5758,0.9249],"O1":[3.7174,0.8417],"A1":[3.3157,0.8876],"C1":[4.1113,0.6029],"N2":[2.7884,1.0488],"E2":[3.0636,1.0169],"O2":[3.5174,0.9341],"A2":[3.9822,0.7726],"C2":[3.2385,1.0579],"N3":[2.2285,0.9613],"E3":[3.7479,0.8296],"O3":[3.5161,0.7787],"A3":[3.9824,0.682],"C3":[4.0006,0.6711],"N4":[2.8514,0.9247],"E4":[3.1067,0.7926],"O4":[3.1418,0.8194],"A4":[3.6021,0.8826],"C4":[3.9292,0.8055],"N5":[2.957,0.8683],"E5":[3.2799,0.8176],"O5":[3.7818,0.8702],"A5":[2.8289,0.8223],"C5":[3.4792,0.8037],"N6":[2.2103,0.8475],"E6":[3.7806,0.8316],"O6":[2.6547,0.9521],"A6":[3.4744,0.8211],"C6":[3.4447,1.0172]},"41-60":{"N":[2.5523,0.6719],"E":[3.2993,0.6189],"O":[3.3815,0.5267],"A":[3.7169,0.4953],"C":[3.8917,0.5694],"N1":[2.6068,0.9029],"E1":[3.4345,0.9687],"O1":[3.5194,0.848],"A1":[3.3899,0.8711],"C1":[4.1454,0.5945],"N2":[2.736,1.0198],"E2":[2.7697,0.9857],"O2":[3.5843,0.8831],"A2":[4.2968,0.6974],"C2":[3.3674,1.0688],"N3":[2.2504,0.972],"E3":[3.8207,0.8293],"O3":[3.5704,0.7457],"A3":[4.027,0.6746],"C3":[4.1704,0.6524],"N4":[2.8614,0.9075],"E4":[3.2362,0.8293],"O4":[3.1999,0.8548],"A4":[3.9516,0.8033],"C4":[4.2173,0.7202],"N5":[2.7126,0.8785],"E5":[2.8719,0.7884],"O5":[3.8928,0.837],"A5":[2.9726,0.8004],"C5":[3.6494,0.7977],"N6":[2.1448,0.8607],"E6":[3.6638,0.8599],"O6":[2.5224,1.0211],"A6":[3.6635,0.7863],"C6":[3.8009,0.9414]},"61+":{"N":[2.3813,0.6085],"E":[3.3134,0.5735],"O":[3.3655,0.5487],"A":[3.7885,0.5107],"C":[3.947,0.5672],"N1":[2.4614,0.8674],"E1":[3.5986,0.919],"O1":[3.4451,0.8701],"A1":[3.5201,0.831],"C1":[4.1291,0.5919],"N2":[2.6413,0.9968],"E2":[2.7551,0.959],"O2":[3.6404,0.8948],"A2":[4.3692,0.7017],"C2":[3.4493,1.0763],"N3":[1.9991,0.8789],"E3":[3.7783,0.8283],"O3":[3.5389,0.7483],"A3":[4.0903,0.6672],"C3":[4.2725,0.6379],"N4":[2.7167,0.8579],"E4":[3.2545,0.8509],"O4":[3.1236,0.8441],"A4":[4.0647,0.8484],"C4":[4.2348,0.7154],"N5":[2.4189,0.8461],"E5":[2.6795,0.804],"O5":[3.8669,0.8751],"A5":[2.9561,0.8131],"C5":[3.7065,0.7773],"N6":[2.0498,0.8139],"E6":[3.8133,0.7943],"O6":[2.5713,1.1043],"A6":[3.7283,0.8135],"C6":[3.893,0.9433]},"ALL":{"N":[2.6248,0.6464],"E":[3.4262,0.6079],"O":[3.3694,0.5304],"A":[3.5392,0.5237],"C":[3.6691,0.5956],"N1":[2.7226,0.909],"E1":[3.5944,0.9146],"O1":[3.7204,0.8343],"A1":[3.3486,0.878],"C1":[4.0841,0.6032],"N2":[2.7892,1.043],"E2":[3.0788,1.0148],"O2":[3.4736,0.9426],"A2":[3.9636,0.7777],"C2":[3.2126,1.048],"N3":[2.2241,0.9534],"E3":[3.706,0.8356],"O3":[3.5181,0.7715],"A3":[3.9839,0.6802],"C3":[3.9924,0.6686],"N4":[2.8639,0.9105],"E4":[3.0795,0.7932],"O4":[3.1102,0.8082],"A4":[3.5697,0.8952],"C4":[3.8674,0.8268],"N5":[2.8999,0.8507],"E5":[3.3019,0.8292],"O5":[3.7218,0.8851],"A5":[2.8735,0.8294],"C5":[3.4461,0.7995],"N6":[2.2484,0.8436],"E6":[3.7966,0.827],"O6":[2.6718,0.9452],"A6":[3.4964,0.8129],"C6":[3.412,1.0127]}},"ALL":{"18-20":{"N":[2.8254,0.6297],"E":[3.4979,0.5717],"O":[3.3868,0.5086],"A":[3.667,0.5113],"C":[3.601,0.5782],"N1":[3.1375,0.9227],"E1":[3.711,0.8484],"O1":[3.7728,0.8066],"A1":[3.3932,0.8785],"C1":[4.0036,0.5995],"N2":[2.9218,1.0287],"E2":[3.2669,0.9818],"O2":[3.5481,0.9329],"A2":[3.9866,0.7318],"C2":[3.1891,1.0473],"N3":[2.3211,0.9535],"E3":[3.5382,0.8625],"O3":[3.763,0.7488],"A3":[4.1694,0.6382],"C3":[3.9893,0.64],"N4":[2.9384,0.8807],"E4":[3.1366,0.7592],"O4":[2.9819,0.7637],"A4":[3.5854,0.9096],"C4":[3.7892,0.7994],"N5":[2.9611,0.7965],"E5":[3.3871,0.7988],"O5":[3.4379,0.8995],"A5":[3.1302,0.8451],"C5":[3.4003,0.7684],"N6":[2.6714,0.8882],"E6":[3.9466,0.7703],"O6":[2.8161,0.8611],"A6":[3.7372,0.7592],"C6":[3.235,0.9928]},"21-40":{"N":[2.7943,0.6772],"E":[3.4197,0.5989],"O":[3.4459,0.5179],"A":[3.6974,0.5065],"C":[3.7346,0.5891],"N1":[3.0304,0.9512],"E1":[3.6027,0.9105],"O1":[3.6673,0.857],"A1":[3.3201,0.8963],"C1":[4.0911,0.6046],"N2":[2.9227,1.0364],"E2":[3.089,1.012],"O2":[3.6853,0.8969],"A2":[4.1552,0.7249],"C2":[3.2969,1.0875],"N3":[2.3552,0.9815],"E3":[3.658,0.8637],"O3":[3.8052,0.7629],"A3":[4.1726,0.6467],"C3":[4.0694,0.6508],"N4":[2.922,0.9268],"E4":[3.214,0.7915],"O4":[3.0857,0.8253],"A4":[3.752,0.8751],"C4":[4.0275,0.7698],"N5":[3.0295,0.8736],"E5":[3.135,0.8266],"O5":[3.6667,0.8863],"A5":[3.0497,0.8443],"C5":[3.5197,0.7972],"N6":[2.5051,0.9185],"E6":[3.8192,0.8108],"O6":[2.7644,0.9225],"A6":[3.735,0.7901],"C6":[3.4033,1.0371]},"41-60":{"N":[2.6404,0.6664],"E":[3.3215,0.6021],"O":[3.4434,0.5166],"A":[3.8978,0.4624],"C":[3.9329,0.5543],"N1":[2.7918,0.9202],"E1":[3.5521,0.945],"O1":[3.4245,0.8709],"A1":[3.435,0.8635],"C1":[4.1585,0.5905],"N2":[2.6717,0.9937],"E2":[2.822,0.9904],"O2":[3.7917,0.8435],"A2":[4.4519,0.6172],"C2":[3.4448,1.0932],"N3":[2.3052,0.9653],"E3":[3.7304,0.8456],"O3":[3.8557,0.722],"A3":[4.2399,0.6273],"C3":[4.2665,0.6087],"N4":[2.8999,0.9099],"E4":[3.3114,0.8353],"O4":[3.1755,0.8532],"A4":[4.1298,0.7627],"C4":[4.3157,0.6767],"N5":[2.822,0.8902],"E5":[2.7432,0.7973],"O5":[3.7563,0.8625],"A5":[3.2139,0.8146],"C5":[3.679,0.7895],"N6":[2.3508,0.8916],"E6":[3.7695,0.8325],"O6":[2.657,0.9873],"A6":[3.9168,0.7415],"C6":[3.734,0.9682]},"61+":{"N":[2.4514,0.6134],"E":[3.319,0.5806],"O":[3.4081,0.5498],"A":[3.9437,0.4913],"C":[3.9793,0.5426],"N1":[2.6071,0.9036],"E1":[3.6889,0.9137],"O1":[3.3377,0.8898],"A1":[3.5714,0.8253],"C1":[4.13,0.5885],"N2":[2.5567,0.9866],"E2":[2.8137,0.9759],"O2":[3.8219,0.8619],"A2":[4.4953,0.6345],"C2":[3.5257,1.0827],"N3":[2.0542,0.8807],"E3":[3.6679,0.8639],"O3":[3.7372,0.7358],"A3":[4.2452,0.6491],"C3":[4.3786,0.5941],"N4":[2.7638,0.8855],"E4":[3.2789,0.8569],"O4":[3.1085,0.8807],"A4":[4.2545,0.7823],"C4":[4.2777,0.6975],"N5":[2.5091,0.838],"E5":[2.5755,0.8041],"O5":[3.7514,0.8977],"A5":[3.1604,0.8075],"C5":[3.714,0.7729],"N6":[2.2162,0.8566],"E6":[3.8876,0.7928],"O6":[2.6887,1.0752],"A6":[3.9351,0.7787],"C6":[3.8516,0.9465]},"ALL":{"N":[2.7841,0.6629],"E":[3.4336,0.5928],"O":[3.4256,0.5156],"A":[3.7125,0.5082],"C":[3.715,0.5902],"N1":[3.0351,0.9441],"E1":[3.6337,0.8963],"O1":[3.6717,0.8492],"A1":[3.3599,0.8873],"C1":[4.07,0.6034],"N2":[2.8903,1.0321],"E2":[3.1152,1.0086],"O2":[3.6529,0.9065],"A2":[4.1361,0.7289],"C2":[3.2799,1.0779],"N3":[2.3356,0.9701],"E3":[3.6265,0.8637],"O3":[3.7964,0.7539],"A3":[4.18,0.6421],"C3":[4.068,0.6477],"N4":[2.9237,0.9096],"E4":[3.2,0.7886],"O4":[3.0617,0.8115],"A4":[3.7443,0.8896],"C4":[3.9834,0.7866],"N5":[2.9785,0.8539],"E5":[3.1692,0.8383],"O5":[3.6014,0.8961],"A5":[3.0966,0.8428],"C5":[3.4999,0.7914],"N6":[2.5404,0.9112],"E6":[3.8565,0.8027],"O6":[2.7686,0.9129],"A6":[3.7584,0.7765],"C6":[3.3891,1.0255]}}}};
+
+/* ---------- feedback copy (original text; do not substitute copyrighted type descriptions) ---------- */
+var DOM_TEXT = {
+ N:{name:'Emotional Stability', blurb:'How calm and steady you tend to feel, especially under stress.',
+    low:'You tend to feel stress, worry or frustration more readily than most people, and emotions can run close to the surface.',
+    mid:'Like most people, you have ups and downs: some situations get under your skin, others roll off.',
+    high:'You tend to stay calm and even-keeled, and you recover quickly when things go wrong.'},
+ E:{name:'Extraversion', blurb:'How much you seek out people, activity and stimulation.',
+    low:'You prefer quieter settings and smaller groups, and you are comfortable spending time on your own.',
+    mid:'You enjoy company and you also value time alone; you can take or leave the spotlight.',
+    high:'You are energized by people and activity, and you are likely to speak up and take the lead.'},
+ O:{name:'Openness to Experience', blurb:'How drawn you are to ideas, art, variety and new experiences.',
+    low:'You favor the practical and the familiar, and you prefer proven ways of doing things.',
+    mid:'You balance curiosity with practicality, trying new things when there is a reason to.',
+    high:'You are curious and imaginative, and you enjoy ideas, art and change for their own sake.'},
+ A:{name:'Agreeableness', blurb:'How much you prioritize getting along with and helping others.',
+    low:'You are direct and competitive, willing to challenge others and to put your own interests first.',
+    mid:'You are cooperative when it counts, but you will push back when something matters to you.',
+    high:'You are warm, trusting and considerate, and you go out of your way to help.'},
+ C:{name:'Conscientiousness', blurb:'How organized, disciplined and goal-directed you tend to be.',
+    low:'You are flexible and spontaneous, and you prefer to keep things loose rather than planned.',
+    mid:'You are reasonably organized, planning when it matters and improvising when it does not.',
+    high:'You are organized and persistent, and you hold yourself to high standards.'}
+};
+/* three facets displayed per domain; N facets are shown reversed (as stability-side labels) */
+var SHOW_FACETS = {N:['N1','N2','N6'], E:['E1','E2','E6'], O:['O1','O2','O5'], A:['A1','A3','A6'], C:['C2','C4','C5']};
+var FACET_LABEL = {N1:'Calmness', N2:'Even temper', N6:'Resilience'};
+
+var TYPE_TEXT = {
+ E:{label:'Extraverted', dim:'Energy', text:'You draw energy from people and activity. You are likely to speak up, start conversations and seek out lively settings.'},
+ I:{label:'Introverted', dim:'Energy', text:'You recharge in quieter settings and tend to think before you speak. You prefer a few deep connections to a wide circle.'},
+ N:{label:'Intuitive', dim:'Information', text:'You are drawn to ideas, patterns and possibilities. You enjoy imagining what could be and get restless with routine.'},
+ S:{label:'Sensing', dim:'Information', text:'You trust what is concrete and proven. You notice practical details and prefer tried-and-true ways of doing things.'},
+ F:{label:'Feeling', dim:'Decisions', text:'You weigh how choices affect people. Harmony, kindness and trust matter to you when you decide.'},
+ T:{label:'Thinking', dim:'Decisions', text:'You weigh choices on logic and results. You can be direct, competitive and willing to question others.'},
+ J:{label:'Judging', dim:'Lifestyle', text:'You like plans, order and follow-through. You feel best when tasks are organized and finished.'},
+ P:{label:'Perceiving', dim:'Lifestyle', text:'You keep options open and adapt as you go. You can be spontaneous and prefer flexibility to fixed plans.'}
+};
+var TYPE_DIM_SCALE = {0:'E',1:'O',2:'A',3:'C'};  /* letter position -> underlying domain for norm lines */
+
+/* ---------- questionnaire content after feedback ---------- */
+var OUTCOMES = [
+ {tag:'ACC',  text:'Overall, how accurately did your results describe you?', lo:'Not at all accurate', hi:'Extremely accurate'},
+ {tag:'FAV',  text:'How much did you like your results?', lo:'Not at all', hi:'Very much'},
+ {tag:'USE1', text:'How useful would these results be for making decisions about work or a career?', lo:'Not at all useful', hi:'Extremely useful'},
+ {tag:'USE2', text:'How useful would these results be for understanding your relationships with other people?', lo:'Not at all useful', hi:'Extremely useful'},
+ {tag:'INS',  text:'I learned something new about myself from these results.', lo:'Strongly disagree', hi:'Strongly agree'},
+ {tag:'VAL',  text:'These results are based on sound science.', lo:'Strongly disagree', hi:'Strongly agree'},
+ {tag:'SHR1', text:'I would share these results with a close friend.', lo:'Definitely not', hi:'Definitely'},
+ {tag:'SHR2', text:'I would post these results on social media.', lo:'Definitely not', hi:'Definitely'},
+ {tag:'SHR3', text:'I would share these results with an employer.', lo:'Definitely not', hi:'Definitely'}
+];
+var BELIEF = [
+ {tag:'BEL1', text:'Personality tests can reveal things about me that I do not already know.', lo:'Strongly disagree', hi:'Strongly agree'},
+ {tag:'BEL2', text:'Personality tests are scientifically valid.', lo:'Strongly disagree', hi:'Strongly agree'},
+ {tag:'BEL3', text:'I enjoy taking personality tests.', lo:'Strongly disagree', hi:'Strongly agree'}
+];
+var RSE_SCALE = [['4','Strongly agree'],['3','Agree'],['2','Disagree'],['1','Strongly disagree']];
+var RSE = [
+ 'On the whole, I am satisfied with myself.',
+ 'At times I think I am no good at all.',
+ 'I feel that I have a number of good qualities.',
+ 'I am able to do things as well as most other people.',
+ 'I feel I do not have much to be proud of.',
+ 'I certainly feel useless at times.',
+ 'I feel that I\u2019m a person of worth, at least on an equal plane with others.',
+ 'I wish I could have more respect for myself.',
+ 'All in all, I am inclined to feel that I am a failure.',
+ 'I take a positive attitude toward myself.'
+];
+var DEMOG = {
+ sex:  {tag:'Sex', text:'What sex were you assigned at birth, on your original birth certificate?', choices:[['1','Female'],['2','Male'],['3','Prefer not to answer']]},
+ mbti: {tag:'PriorType', text:'Have you ever taken a four-letter personality type test (for example, the Myers-Briggs or 16Personalities)?', choices:[['1','Never'],['2','Once'],['3','A few times'],['4','Many times']]},
+ emp:{tag:'EmployStatus', text:'Which best describes your current work situation? Do not count online survey or crowdwork tasks.', choices:[['1','Employed full time'],['2','Employed part time'],['3','Self-employed'],['4','Not currently employed'],['5','Full-time student, not employed'],['6','Retired']]},
+ worktest:{tag:'WorkTest', text:'Has an employer or potential employer ever asked you to take a personality test?', choices:[['1','Yes'],['2','No'],['3','Not sure']]},
+ ai:{tag:'AIUse', text:'Did you use an AI tool (for example, ChatGPT) to help write any of your answers in this study? Your answer will not affect your credit.', choices:[['1','No'],['2','Yes']], eyebrow:'One last question'},
+ psych:{tag:'PsychCourses', text:'How many college psychology courses have you completed?', choices:[['0','None'],['1','One'],['2','Two or three'],['3','Four or more']]},
+ manip:{tag:'ManipCheck', text:'Did your results compare you with other people?', choices:[['1','Yes'],['2','No'],['3','Not sure']]},
+ pctchk:{tag:'PctCheck', text:'Suppose someone is at the 30th percentile on a trait. What does that mean?', choices:[['1','They scored higher than 30% of people'],['2','They scored lower than 30% of people'],['3','They got 30% of the questions right'],['4','I\u2019m not sure']]},
+ pref: {tag:'Pref', text:'You have now seen your results in two styles. Which did you prefer?', choices:[['1','The four-letter type'],['2','The trait profile']]},
+ prefs:{tag:'PrefStr', text:'How strong is that preference?', choices:[['1','Slight'],['2','Moderate'],['3','Strong'],['4','Very strong']]}
+};
+var CONSENT = {
+ title:'\u201CPersonality Feedback Study\u201D \u2014 Consent to be a Research Subject',
+ blocks:[
+  {t:'h',v:'Introduction'},
+  {t:'p',v:'This research study is being conducted by Kai-Elle Romero, graduate student, and Caleb Bragg, Professor of Psychological Science at Central Connecticut State University, to examine how people respond to different styles of personality feedback.'},
+  {t:'h',v:'Procedures'},
+  {t:'p',v:'If you agree to participate, the following will occur:'},
+  {t:'ul',v:['you will answer a few questions about yourself','you will complete a 120-statement personality questionnaire (about 15 minutes) and a second questionnaire of 32 paired descriptions (about 5 minutes)','you will receive your results; the style of results is assigned at random','you will rate your results and answer a few more questions, including two short written responses']},
+  {t:'p',v:'The whole session takes about 30\u201335 minutes.'},
+  {t:'h',v:'Risks/Discomforts'},
+  {t:'p',v:'There are minimal risks. You may feel some discomfort answering questions about your personality or reading your results. You may choose not to answer a question or withdraw at any time without consequence.'},
+  {t:'h',v:'Benefits'},
+  {t:'p',v:'You will receive your personality results. The study may help researchers understand which kinds of personality feedback people find accurate and useful.'},
+  {t:'h',v:'Confidentiality'},
+  {t:'p',v:'Responses are recorded under a random participant code. No names or contact details are collected by this questionnaire. De-identified data will be stored in password-protected files accessible only to the researchers.'},
+  {t:'h',v:'Compensation'},
+  {t:'p',v:'You will receive SONA research credit for participating.'},
+  {t:'h',v:'Participation'},
+  {t:'p',v:'Participation is voluntary. You must be 18 or older. You may withdraw at any time without prejudice or consequence.'},
+  {t:'h',v:'Questions'},
+  {t:'p',v:'If you have questions about this study, contact Caleb Bragg, PhD, at bragg.cb@ccsu.edu. For questions about your rights as a research participant, contact the CCSU Institutional Review Board (860-832-1938), Davidson Hall, Room 113, New Britain, CT 06050, or Dr. Jeremy Visone, IRB Chair, at visone@ccsu.edu.'}
+ ]
+};
+
+/* ---------- state ---------- */
+var S = load() || { pid:null, ans:{}, idx:0, t0:Date.now(), consent:'', cond:'', condForced:'0', R:null, posted:{}, done:false };
+function save(){ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(CONFIG.storageKey)); }catch(e){ return null; } }
+function newPID(){ return CONFIG.study+'-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
+
+/* ---------- norms helpers ---------- */
+function sexKey(){ var v=S.ans.Sex; return v==='1'?'F':(v==='2'?'M':'ALL'); }
+function ageBand(){
+  var a=parseInt(S.ans.Age,10); if(isNaN(a)) return 'ALL';
+  for(var i=0;i<NORMS.bands.length;i++){ var b=NORMS.bands[i]; if(a>=b[0]&&a<=b[1]) return b[2]; }
+  return 'ALL';
+}
+function lookupNorm(key){
+  var t=NORMS.t; if(!t) return null;
+  var s=sexKey(), b=ageBand();
+  var tries=[[s,b],[s,'ALL'],['ALL',b],['ALL','ALL']];
+  for(var i=0;i<tries.length;i++){ var c=t[tries[i][0]]&&t[tries[i][0]][tries[i][1]]; if(c&&c[key]) return c[key]; }
+  return null;
+}
+function phi(z){
+  var t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
+  var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0?1-p:p;
+}
+function pct(key,x){
+  var ms=lookupNorm(key); if(!ms||isNaN(x)) return null;
+  var z=(x-ms[0])/ms[1]; return Math.min(99,Math.max(1,Math.round(100*phi(z))));
+}
+
+/* ---------- scoring ---------- */
+function scoreAll(){
+  var R={facet:{},dom:{},pct:{},fpct:{},nItems:{}};
+  var acc={}; FACET_ORDER.forEach(function(fk){ acc[fk]=[0,0]; }); DOM_ORDER.forEach(function(d){ acc[d]=[0,0]; });
+  ITEMS.forEach(function(it){
+    var v=S.ans[it.tag]; if(!v||v===CONFIG.skipCode) return; v=parseInt(v,10);
+    var s=(it.sign>0)?v:(6-v);
+    acc[it.facet][0]+=s; acc[it.facet][1]++; acc[it.dom][0]+=s; acc[it.dom][1]++;
+  });
+  FACET_ORDER.forEach(function(fk){ R.facet[fk]=acc[fk][1]?acc[fk][0]/acc[fk][1]:NaN; R.fpct[fk]=pct(fk,R.facet[fk]); });
+  DOM_ORDER.forEach(function(d){ R.dom[d]=acc[d][1]?acc[d][0]/acc[d][1]:NaN; R.pct[d]=pct(d,R.dom[d]); R.nItems[d]=acc[d][1]; });
+  /* four-letter type derived from the same responses (McCrae & Costa, 1989 mapping), cut at the norm median */
+  R.type = (R.pct.E>=50?'E':'I') + (R.pct.O>=50?'N':'S') + (R.pct.A>=50?'F':'T') + (R.pct.C>=50?'J':'P');
+  R.oe = scoreOEJTS();
+  R.agree = 0; for(var i=0;i<4;i++){ if(R.type.charAt(i)===R.oe.type.charAt(i)) R.agree++; }
+  if(CONFIG.typeSource==='random'){ if(!S.typeSource) S.typeSource=(Math.random()<0.5?'ipip':'oejts'); } else { S.typeSource=CONFIG.typeSource; }
+  R.shownType = (S.typeSource==='oejts') ? R.oe.type : R.type;
+  return R;
+}
+function assignCond(){
+  if(S.cond) return;
+  var codes=['TY0','TY1','TR0','TR1'], f=(URLP.cond||'').toUpperCase();
+  if(codes.indexOf(f)>=0){ S.cond=f; S.condForced='1'; } else { S.cond=codes[Math.floor(Math.random()*4)]; S.condForced='0'; }
+}
+function condFormat(){ return S.cond.slice(0,2)==='TY'?'type':'trait'; }
+function condNorms(){ return S.cond.charAt(2)==='1'; }
+/* display values: N shown as Emotional Stability */
+function disp(key,raw,p){ if(key.charAt(0)==='N'){ return {raw:isNaN(raw)?NaN:6-raw, pct:(p===null?null:100-p)}; } return {raw:raw,pct:p}; }
+function band(withNorms,d){ if(withNorms){ if(d.pct===null) return 'mid'; return d.pct<30?'low':(d.pct>70?'high':'mid'); } if(isNaN(d.raw)) return 'mid'; return d.raw<2.5?'low':(d.raw>3.5?'high':'mid'); }
+
+/* ---------- screen list ---------- */
+function build(){
+  var sc=[];
+  sc.push({type:'intro'});
+  sc.push({type:'consent'});
+  sc.push({type:'age'});
+  sc.push({type:'mc', d:DEMOG.sex});
+  sc.push({type:'mc', d:DEMOG.mbti});
+  sc.push({type:'text', d:{tag:'SelfType', text:'If you remember your four-letter type from an earlier test, type it here. If not, leave this blank.', ph:'e.g., ENFP', short:true}, when:function(){ return S.ans.PriorType && S.ans.PriorType!=='1' && S.ans.PriorType!==CONFIG.skipCode; }});
+  sc.push({type:'mc', d:DEMOG.psych});
+  sc.push({type:'mc', d:DEMOG.emp});
+  sc.push({type:'mc', d:DEMOG.worktest});
+  var ipipBlock=[], oeBlock=[], pos=0;
+  ipipBlock.push({type:'instr', eyebrow:'Personality questionnaire', title:'How to answer', text:INSTR, extra:'There are 120 short statements. Each one appears on its own; tap the option that fits best.', btn:'Start the questionnaire'});
+  ITEMS.forEach(function(it){
+    ipipBlock.push({type:'item', tag:it.tag, text:it.text, n:it.n, pos:++pos});
+    if(it.n===40) ipipBlock.push({type:'item', tag:'AC1', text:'To show you are reading carefully, choose \u201CVery Accurate\u201D for this one.', ac:true, pos:++pos});
+    if(it.n===85) ipipBlock.push({type:'item', tag:'AC2', text:'To show you are reading carefully, choose \u201CVery Inaccurate\u201D for this one.', ac:true, pos:++pos});
+  });
+  oeBlock.push({type:'instr', eyebrow:'Paired descriptions', title:'A second, shorter questionnaire', text:OE_INSTR, extra:'There are 32 pairs. Tap a number between the two descriptions.', btn:'Start the pairs'});
+  OEJTS.forEach(function(pr,i){ oeBlock.push({type:'pair', tag:'o'+(i+1), n:i+1, left:pr[0], right:pr[1]}); });
+  if(!S.qorder){ S.qorder = (CONFIG.counterbalanceOrder && Math.random()<0.5) ? 'OE_FIRST' : 'IPIP_FIRST'; save(); }
+  sc = sc.concat(S.qorder==='OE_FIRST' ? oeBlock.concat(ipipBlock) : ipipBlock.concat(oeBlock));
+  sc.push({type:'compute'});
+  sc.push({type:'feedback'});
+  OUTCOMES.forEach(function(o){ sc.push({type:'likert7', d:o}); });
+  sc.push({type:'domacc'});
+  sc.push({type:'mc', d:DEMOG.manip});
+  sc.push({type:'mc', d:DEMOG.pctchk, when:condNorms});
+  sc.push({type:'alt'});
+  sc.push({type:'mc', d:DEMOG.pref});
+  sc.push({type:'mc', d:DEMOG.prefs});
+  sc.push({type:'text', d:{tag:'WhyPref', text:'Why did you prefer that version? Please write a few sentences.', ph:'Your thoughts\u2026'}});
+  sc.push({type:'text', d:{tag:'Wrong', text:'What, if anything, in your results felt wrong or inaccurate?', ph:'Your thoughts\u2026'}});
+  BELIEF.forEach(function(o){ sc.push({type:'likert7', d:o}); });
+  RSE.forEach(function(t,i){ sc.push({type:'mc', d:{tag:'RSE'+(i+1), text:t, choices:RSE_SCALE, eyebrow:'About yourself'}}); });
+  sc.push({type:'mc', d:DEMOG.ai});
+  sc.push({type:'submit'});
+  return sc;
+}
+var SCREENS = build();
+var ANSWERABLE = ['item','pair','mc','likert7','text','age','consent','domacc'];
+function isAns(s){ return ANSWERABLE.indexOf(s.type)>=0; }
+var TOT = SCREENS.filter(isAns).length;
+function answeredSoFar(){ var n=0; for(var i=0;i<S.idx&&i<SCREENS.length;i++){ if(isAns(SCREENS[i])) n++; } return n; }
+
+/* ---------- rendering helpers ---------- */
+var scr=document.getElementById('screen'), prog=document.getElementById('prog'), phaseLbl=document.getElementById('phaseLbl'), warn=document.getElementById('warn');
+function el(tag,cls,htmlStr){ var e=document.createElement(tag); if(cls) e.className=cls; if(htmlStr!==undefined) e.innerHTML=htmlStr; return e; }
+function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function linkify(t){ return t.replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g,'<a href="mailto:$1">$1</a>'); }
+var nextBtn=null;
+function footer(showNext, showBack, nextLabel, skipTag){
+  var row=el('div','row');
+  var backBtn=el('button','ghost','\u2190 Previous'); backBtn.onclick=back;
+  if(showBack && CONFIG.allowBack) row.appendChild(backBtn);
+  row.appendChild(el('div','spacer'));
+  if(skipTag && CONFIG.allowSkip){ var sk=el('button','skip','Prefer not to answer'); sk.onclick=function(){ skipItem(skipTag); }; row.appendChild(sk); }
+  nextBtn=el('button','primary', nextLabel||'Continue'); nextBtn.onclick=advance;
+  if(!showNext) nextBtn.style.display='none';
+  row.appendChild(nextBtn); scr.appendChild(row);
+}
+function choiceCards(choices, selected, onPick, withLevels){
+  var wrap=el('div','cards');
+  choices.forEach(function(c){
+    var card=el('div','card'+(selected===c[0]?' sel':''), esc(c[1]));
+    if(withLevels) card.setAttribute('data-v',c[0]);
+    card.onclick=function(){ Array.prototype.forEach.call(wrap.children,function(k){ k.classList.remove('sel'); }); card.classList.add('sel'); onPick(c[0]); };
+    wrap.appendChild(card);
+  });
+  scr.appendChild(wrap);
+}
+function likertRow(parent, tag, lo, hi, onPick){
+  var cur=S.ans[tag];
+  var row=el('div','l7');
+  for(var v=1;v<=7;v++){ (function(v){ var b=el('button',null,String(v)); if(cur===String(v)) b.classList.add('sel');
+    b.onclick=function(){ Array.prototype.forEach.call(row.children,function(k){ k.classList.remove('sel'); }); b.classList.add('sel'); S.ans[tag]=String(v); save(); if(onPick) onPick(); };
+    row.appendChild(b); })(v); }
+  parent.appendChild(row);
+  parent.appendChild(el('div','anch','<span>'+esc(lo)+'</span><span>'+esc(hi)+'</span>'));
+}
+function markDeclined(){ var n=el('p','counter','You chose not to answer this question. Tap any option to answer it after all.'); n.style.cssText='margin-top:12px;font-style:italic;'; scr.appendChild(n); }
+function skipItem(tag){ S.ans[tag]=CONFIG.skipCode; save(); advance(); }
+function logTextTime(){ var cs=SCREENS[S.idx]; if(cs && cs.type==='text' && !cs.d.short && S._tIn){ S.ans[cs.d.tag+'_sec']=(S.ans[cs.d.tag+'_sec']||0)+Math.round((Date.now()-S._tIn)/1000); S._tIn=null; } }
+function advance(){ logTextTime(); S.idx++; save(); render(); }
+function back(){ if(!CONFIG.allowBack) return; logTextTime(); var i=S.idx-1; while(i>0 && (SCREENS[i].when && !SCREENS[i].when())) i--; if(i>=0 && !['compute','feedback'].some(function(t){ return SCREENS[i].type===t; })){ S.idx=i; save(); render(); } }
+
+/* ---------- main render ---------- */
+function render(){
+  save();
+  warn.innerHTML = NORMS.placeholder ? '<div class="warnstrip"><b>Placeholder norms are loaded.</b> Percentiles are not real. Replace NORMS with make_norms.R output before collecting data.</div>' : '';
+  if(S.done) return renderDone();
+  while(S.idx<SCREENS.length && SCREENS[S.idx].when && !SCREENS[S.idx].when()){ S.idx++; }
+  var s=SCREENS[S.idx];
+  phaseLbl.textContent='';
+  prog.style.width=Math.round(100*answeredSoFar()/TOT)+'%';
+  scr.innerHTML='';
+
+  if(s.type==='intro'){
+    scr.appendChild(el('div','eyebrow','CCSU Psychological Science \u00B7 OPAL'));
+    scr.appendChild(el('h1',null,'Welcome'));
+    scr.appendChild(el('p','note','You will answer two personality questionnaires, see your results, and then tell us what you think of them. Tap an answer to select it; most questions advance automatically. There are no right or wrong answers. The whole session takes about 30\u201335 minutes.'));
+    footer(true,false,'Begin'); return;
+  }
+  if(s.type==='consent'){
+    scr.appendChild(el('div','eyebrow','Informed consent'));
+    var box=el('div','consent'); box.appendChild(el('div','ttl',esc(CONSENT.title)));
+    CONSENT.blocks.forEach(function(b){
+      if(b.t==='h'){ box.appendChild(el('h3',null,esc(b.v))); }
+      else if(b.t==='ul'){ var ul=document.createElement('ul'); b.v.forEach(function(li){ ul.appendChild(el('li',null,linkify(esc(li)))); }); box.appendChild(ul); }
+      else { box.appendChild(el('p',null,linkify(esc(b.v)))); }
+    });
+    scr.appendChild(box);
+    scr.appendChild(el('p','scrollhint','Scroll to read the full consent form'));
+    scr.appendChild(el('p','qtext','Do you agree to participate in this study?'));
+    choiceCards([['1','Yes, I agree to participate'],['2','No, I do not agree']], S.consent, function(v){ S.consent=v; save(); if(v==='2'){ renderDeclined(); } else { advance(); } });
+    footer(false,true); return;
+  }
+  if(s.type==='age'){
+    scr.appendChild(el('div','eyebrow','About you'));
+    scr.appendChild(el('p','qtext','How old are you?'));
+    var tw=el('div','txtwrap'); var inp=el('input'); inp.type='number'; inp.min='18'; inp.max='110'; inp.inputMode='numeric'; inp.placeholder='Age in years'; inp.value=S.ans.Age||'';
+    inp.oninput=function(){ S.ans.Age=inp.value; save(); nextBtn.disabled=!(parseInt(inp.value,10)>=10); };
+    tw.appendChild(inp); scr.appendChild(tw);
+    scr.appendChild(el('p','note','Your age and sex are used to compare your answers with other adults who took this questionnaire, so please answer both if you can.'));
+    footer(true,true,'Continue'); nextBtn.disabled=!(parseInt(S.ans.Age,10)>=10);
+    nextBtn.onclick=function(){ var a=parseInt(S.ans.Age,10); if(a<18){ renderIneligible(); } else { advance(); } };
+    return;
+  }
+  if(s.type==='instr'){
+    scr.appendChild(el('div','eyebrow',esc(s.eyebrow)));
+    scr.appendChild(el('h1',null,esc(s.title)));
+    scr.appendChild(el('p','note',esc(s.text)));
+    if(s.extra) scr.appendChild(el('p','note',esc(s.extra)));
+    footer(true,true,s.btn||'Continue'); return;
+  }
+  if(s.type==='item'){
+    scr.appendChild(el('div','eyebrow','Personality questionnaire'));
+    scr.appendChild(el('div','counter','Statement '+s.pos+' of 122'));
+    scr.appendChild(el('p','qtext','How accurately does this describe you?'));
+    scr.appendChild(el('p','stmt',(s.ac?'':'\u201C')+esc(s.text)+(s.ac?'':'\u201D')));
+    var cur=S.ans[s.tag];
+    choiceCards(SCALE, cur, function(v){ S.ans[s.tag]=v; save(); setTimeout(advance,160); }, true);
+    if(cur===CONFIG.skipCode) markDeclined();
+    footer(false,true,null,s.ac?null:s.tag); return;
+  }
+  if(s.type==='pair'){
+    scr.appendChild(el('div','eyebrow','Paired descriptions'));
+    scr.appendChild(el('div','counter','Pair '+s.n+' of 32'));
+    scr.appendChild(el('p','qtext','Where do you fall between these two?'));
+    var cur2=S.ans[s.tag];
+    var pw=el('div','pairwrap');
+    pw.appendChild(el('div','pole left','<span class="pn">1</span>'+esc(s.left)));
+    var row5=el('div','l7 five');
+    for(var v=1;v<=5;v++){ (function(v){ var b=el('button',null,String(v)); if(cur2===String(v)) b.classList.add('sel');
+      b.onclick=function(){ Array.prototype.forEach.call(row5.children,function(k){ k.classList.remove('sel'); }); b.classList.add('sel'); S.ans[s.tag]=String(v); save(); setTimeout(advance,160); };
+      row5.appendChild(b); })(v); }
+    pw.appendChild(row5);
+    pw.appendChild(el('div','anch','<span>Entirely the first</span><span>Half and half</span><span>Entirely the second</span>'));
+    pw.appendChild(el('div','pole right','<span class="pn">5</span>'+esc(s.right)));
+    scr.appendChild(pw);
+    if(cur2===CONFIG.skipCode) markDeclined();
+    footer(false,true,null,s.tag); return;
+  }
+  if(s.type==='mc'){
+    scr.appendChild(el('div','eyebrow',esc(s.d.eyebrow||'About you')));
+    scr.appendChild(el('p','qtext',esc(s.d.text)));
+    choiceCards(s.d.choices, S.ans[s.d.tag], function(v){ S.ans[s.d.tag]=v; save(); setTimeout(advance,160); });
+    if(S.ans[s.d.tag]===CONFIG.skipCode) markDeclined();
+    footer(false,true,null,s.d.tag); return;
+  }
+  if(s.type==='text'){
+    scr.appendChild(el('div','eyebrow','In your own words'));
+    scr.appendChild(el('p','qtext',esc(s.d.text)));
+    var tw2=el('div','txtwrap'); var ta=el(s.d.short?'input':'textarea'); ta.placeholder=s.d.ph||''; ta.maxLength=s.d.short?12:CONFIG.commentMax; ta.value=(S.ans[s.d.tag]&&S.ans[s.d.tag]!==CONFIG.skipCode)?S.ans[s.d.tag]:'';
+    var cc=el('div','charct',''); 
+    ta.oninput=function(){ S.ans[s.d.tag]=ta.value; save(); if(!s.d.short) cc.textContent=ta.value.length+' / '+CONFIG.commentMax; };
+    if(!s.d.short){
+      S._tIn=Date.now();
+      ta.onpaste=function(){ S.ans[s.d.tag+'_paste']=(S.ans[s.d.tag+'_paste']||0)+1; save(); };
+      ta.onkeydown=function(){ S.ans[s.d.tag+'_keys']=(S.ans[s.d.tag+'_keys']||0)+1; };
+    }
+    tw2.appendChild(ta); scr.appendChild(tw2); if(!s.d.short){ cc.textContent=ta.value.length+' / '+CONFIG.commentMax; scr.appendChild(cc); }
+    footer(true,true,'Continue',s.d.short?null:s.d.tag); return;
+  }
+  if(s.type==='likert7'){
+    scr.appendChild(el('div','eyebrow','Your results'));
+    scr.appendChild(el('p','qtext',esc(s.d.text)));
+    likertRow(scr, s.d.tag, s.d.lo, s.d.hi, function(){ setTimeout(advance,160); });
+    if(S.ans[s.d.tag]===CONFIG.skipCode) markDeclined();
+    footer(false,true,null,s.d.tag); return;
+  }
+  if(s.type==='domacc'){
+    scr.appendChild(el('div','eyebrow','Your results'));
+    scr.appendChild(el('p','qtext','How accurately did each part of your results describe you?'));
+    var parts=[];
+    if(condFormat()==='trait'){ DOM_ORDER.forEach(function(d){ parts.push(['DA_'+d, DOM_TEXT[d].name]); }); }
+    else { var ty=S.R.shownType||S.R.type; for(var i=0;i<4;i++){ parts.push(['DA_'+TYPE_DIM_SCALE[i], TYPE_TEXT[ty.charAt(i)].label+' ('+ty.charAt(i)+')']); } }
+    parts.forEach(function(p){ var r=el('div','l7row'); r.appendChild(el('div','lbl',esc(p[1]))); likertRow(r,p[0],'Not at all accurate','Extremely accurate',function(){ nextBtn.disabled=!parts.every(function(q){ return !!S.ans[q[0]]; }); }); scr.appendChild(r); });
+    footer(true,true,'Continue'); nextBtn.disabled=!parts.every(function(q){ return !!S.ans[q[0]]; }); return;
+  }
+  if(s.type==='compute'){
+    assignCond(); S.R=scoreAll(); save();
+    if(!S.posted.items){ post('items'); S.posted.items=true; save(); }
+    scr.appendChild(el('h1',null,'Thank you. Your results are ready.'));
+    scr.appendChild(el('p','note','On the next page you will see your personality results. Read them at your own pace; afterward we will ask what you think of them.'));
+    footer(true,false,'See my results'); return;
+  }
+  if(s.type==='feedback'){
+    scr.appendChild(el('div','eyebrow','Your results'));
+    if(condFormat()==='type') renderType(scr,S.R,condNorms(),false); else renderTrait(scr,S.R,condNorms(),false);
+    footer(true,false,'Continue to the questions'); return;
+  }
+  if(s.type==='alt'){
+    scr.appendChild(el('div','eyebrow','One more look'));
+    scr.appendChild(el('div','altintro','Here are the same answers shown in a different style. Take a moment to look it over; the next question asks which style you preferred.'));
+    if(condFormat()==='type') renderTrait(scr,S.R,condNorms(),true); else renderType(scr,S.R,condNorms(),true);
+    footer(true,false,'Continue'); return;
+  }
+  if(s.type==='submit'){
+    scr.appendChild(el('h1',null,'Ready to submit'));
+    scr.appendChild(el('p','note','Tap Submit to record your responses. You can go back and change answers first.'));
+    footer(true,true,'Submit');
+    nextBtn.onclick=function(){ nextBtn.disabled=true; post('final'); S.posted.final=true; S.done=true; save(); renderDone(); };
+    return;
+  }
+}
+
+/* ---------- feedback renderers ---------- */
+function bar(parent, pctWidth, showMid, height){
+  var t=el('div','track'); if(height) t.style.height=height+'px';
+  var f=el('div','fill'); f.style.width=Math.max(2,Math.min(100,pctWidth))+'%'; t.appendChild(f);
+  if(showMid) t.appendChild(el('div','mid')); parent.appendChild(t);
+}
+function renderTrait(parent, R, withNorms, compact){
+  var intro = withNorms
+    ? 'Each bar shows where you stand compared with '+CONFIG.normGroup+'. The marker in the middle is the 50th percentile: half of people score below it, half above. A score of 72 means you scored higher than 72% of them.'
+    : 'Each bar shows your average answer on the 1\u20135 scale, from \u201CVery Inaccurate\u201D to \u201CVery Accurate\u201D. The marker in the middle is the midpoint of the scale.';
+  parent.appendChild(el('div','normnote',intro));
+  DOM_ORDER.forEach(function(d){
+    var dv=disp(d,R.dom[d],R.pct[d]); var b=band(withNorms,dv);
+    var card=el('div','res'+(compact?' compact':''));
+    var val = withNorms ? (dv.pct===null?'\u2014':dv.pct+'th percentile') : (isNaN(dv.raw)?'\u2014':dv.raw.toFixed(1)+' / 5');
+    card.appendChild(el('div','hdr','<span class="nm">'+esc(DOM_TEXT[d].name)+'</span><span class="val">'+val+'</span>'));
+    card.appendChild(el('div','sub',esc(DOM_TEXT[d].blurb)));
+    bar(card, withNorms?(dv.pct||50):((dv.raw-1)/4*100), true);
+    card.appendChild(el('div','ends', withNorms?'<span>Lower than most</span><span>Higher than most</span>':'<span>Very Inaccurate</span><span>Very Accurate</span>'));
+    card.appendChild(el('div','desc',esc(DOM_TEXT[d][b])));
+    if(!compact){
+      var fw=el('div','facets');
+      SHOW_FACETS[d].forEach(function(fk){
+        var fv=disp(fk,R.facet[fk],R.fpct[fk]);
+        var row=el('div','facet');
+        row.appendChild(el('div','fn',esc(FACET_LABEL[fk]||facetName(fk))));
+        var tw=el('div'); bar(tw, withNorms?(fv.pct||50):((fv.raw-1)/4*100), false, 10); row.appendChild(tw);
+        row.appendChild(el('div','fv', withNorms?(fv.pct===null?'\u2014':fv.pct+'%'):(isNaN(fv.raw)?'\u2014':fv.raw.toFixed(1))));
+        fw.appendChild(row);
+      });
+      card.appendChild(fw);
+    }
+    parent.appendChild(card);
+  });
+}
+function renderType(parent, R, withNorms, compact){
+  var ty=R.shownType||R.type;
+  var big=el('div','typebig');
+  var letters=''; for(var i=0;i<4;i++) letters+='<span>'+ty.charAt(i)+'</span>';
+  big.appendChild(el('div','letters',letters));
+  big.appendChild(el('div','cap','Your four-letter type. Each letter describes one side of a dimension: Energy, Information, Decisions and Lifestyle.'));
+  parent.appendChild(big);
+  if(withNorms) parent.appendChild(el('div','normnote','Under each letter is how your answers compare with '+CONFIG.normGroup+'.'));
+  var box=el('div','res'+(compact?' compact':''));
+  for(var j=0;j<4;j++){
+    var L=ty.charAt(j), t=TYPE_TEXT[L];
+    var r=el('div','ltr');
+    r.appendChild(el('div','big',L));
+    var txt=el('div');
+    txt.appendChild(el('div','lab',esc(t.label)));
+    txt.appendChild(el('div','dim',esc(t.dim)));
+    if(!compact) txt.appendChild(el('div','txt',esc(t.text)));
+    if(withNorms){
+      var dk=TYPE_DIM_SCALE[j], p=R.pct[dk];
+      if(p!==null){ var onSide=(['E','N','F','J'].indexOf(L)>=0); var share=onSide?p:(100-p);
+        txt.appendChild(el('div','nrm','More '+t.label.toLowerCase()+' than '+share+'% of '+CONFIG.normGroup)); }
+    }
+    r.appendChild(txt); box.appendChild(r);
+  }
+  parent.appendChild(box);
+}
+
+/* ---------- end states ---------- */
+function renderDone(){
+  phaseLbl.textContent='Complete'; prog.style.width='100%'; scr.innerHTML='';
+  scr.appendChild(el('h1',null,'All done \u2014 thank you!'));
+  scr.appendChild(el('div','gatebox','<b>About your results.</b> Four-letter types sort people into boxes along dimensions that are really continuous, so two people with the same letters can differ a lot, and people near the middle can get different letters on different days. The trait profile is the more reliable picture. The comparison group was a large international sample of adults who took the same questionnaire online, not a national census sample. The paired-description questionnaire was the Open Extended Jungian Type Scales 1.2 (Eric Jorgenson, Open-Source Psychometrics Project), used under a CC BY-NC-SA 4.0 license. If anything in your results was upsetting, CCSU students can contact Student Wellness Services at 860-832-1945, and anyone can call or text 988 at any hour.'));
+  scr.appendChild(el('p','note','Your participant code:'));
+  scr.appendChild(el('div','done-code',esc(S.pid||'')));
+  var row=el('div','row'); var b=el('button','danger','Research assistant: reset for next participant');
+  b.onclick=function(){ if(confirm('Clear this participant and reset?')){ try{ localStorage.removeItem(CONFIG.storageKey); }catch(e){} location.reload(); } };
+  row.appendChild(b); scr.appendChild(row);
+}
+function renderDeclined(){
+  scr.innerHTML=''; phaseLbl.textContent='';
+  scr.appendChild(el('h1',null,'No problem.'));
+  scr.appendChild(el('p','note','You have chosen not to participate. Thank you for your time.'));
+  post('declined'); resetRow();
+}
+function renderIneligible(){
+  scr.innerHTML=''; phaseLbl.textContent='';
+  scr.appendChild(el('h1',null,'Thank you for your interest.'));
+  scr.appendChild(el('p','note','This study is open to adults 18 and older, so we are not able to include you. Thank you for your time.'));
+  post('ineligible'); resetRow();
+}
+function resetRow(){ var row=el('div','row'); var b=el('button','danger','Reset'); b.onclick=function(){ try{ localStorage.removeItem(CONFIG.storageKey); }catch(e){} location.reload(); }; row.appendChild(b); scr.appendChild(row); }
+
+/* ---------- submission: hidden form GET into an iframe ----------
+   Qualtrics reads embedded data from the query string only. Two posts per
+   participant, joined on PID: Phase=items (after the questionnaire, before
+   feedback, so the scores survive even if the person quits at the results
+   page) and Phase=final (everything after feedback). Long arrays are packed
+   as comma-separated strings to keep the catcher's embedded-data list short. */
+function metaPayload(phase){
+  var R=S.R||{};
+  return {
+    PID:S.pid, Phase:phase, SubID:newPID(), Build:CONFIG.build, Study:CONFIG.study,
+    SessID:(URLP.SessID||URLP.SID||''), StartISO:new Date(S.t0).toISOString(),
+    DurSec:String(Math.round((Date.now()-S.t0)/1000)), UA:navigator.userAgent.slice(0,120),
+    Consent:S.consent, Age:S.ans.Age||'', Sex:S.ans.Sex||'', AgeBand:ageBand(), SexKey:sexKey(),
+    PriorType:S.ans.PriorType||'', SelfType:(S.ans.SelfType||'').toUpperCase().slice(0,8), PsychCourses:S.ans.PsychCourses||'',
+    Cond:S.cond||'', CondForced:S.condForced||'', Format:S.cond?condFormat():'', Norms:S.cond?(condNorms()?'1':'0'):'',
+    NormsPlaceholder:NORMS.placeholder?'1':'0', EmployStatus:S.ans.EmployStatus||'', WorkTest:S.ans.WorkTest||'', Type:R.type||'', QOrder:S.qorder||'', TypeSource:S.typeSource||'', ShownType:R.shownType||''
+  };
+}
+function fmt(x){ return (x===null||x===undefined||isNaN(x))?'':(typeof x==='number'&&x%1!==0?x.toFixed(3):String(x)); }
+function post(phase){
+  if(!S.pid){ S.pid=newPID(); save(); }
+  var payload=metaPayload(phase);
+  if(phase==='items'){
+    payload.Items = ITEMS.map(function(it){ return S.ans[it.tag]||''; }).join(',');
+    payload.AC1 = S.ans.AC1||''; payload.AC2 = S.ans.AC2||'';
+    payload.Facets = FACET_ORDER.map(function(fk){ return fmt(S.R.facet[fk]); }).join(',');
+    payload.FacetKeys = FACET_ORDER.join(',');
+    payload.DomRaw = DOM_ORDER.map(function(d){ return fmt(S.R.dom[d]); }).join(',');
+    payload.DomPct = DOM_ORDER.map(function(d){ return fmt(S.R.pct[d]); }).join(',');
+    payload.OEJTS = OEJTS.map(function(_,i){ return S.ans['o'+(i+1)]||''; }).join(',');
+    var oe=S.R.oe||{};
+    payload.OE_IE=fmt(oe.IE); payload.OE_SN=fmt(oe.SN); payload.OE_FT=fmt(oe.FT); payload.OE_JP=fmt(oe.JP);
+    payload.OE_Type=oe.type||''; payload.OE_Missing=fmt(oe.missing); payload.OE_Agree=fmt(S.R.agree);
+  }
+  if(phase==='final'){
+    var keys=['ACC','FAV','USE1','USE2','INS','VAL','SHR1','SHR2','SHR3','DA_N','DA_E','DA_O','DA_A','DA_C','ManipCheck','PctCheck','Pref','PrefStr','BEL1','BEL2','BEL3','AIUse','WhyPref_paste','WhyPref_keys','WhyPref_sec','Wrong_paste','Wrong_keys','Wrong_sec'];
+    for(var i=1;i<=10;i++) keys.push('RSE'+i);
+    keys.forEach(function(k){ payload[k]=(S.ans[k]===undefined||S.ans[k]===null)?'':String(S.ans[k]); });
+    payload.WhyPref=(S.ans.WhyPref||'').slice(0,CONFIG.commentMax); payload.Wrong=(S.ans.Wrong||'').slice(0,CONFIG.commentMax);
+  }
+  var frameName='q_'+Date.now();
+  var ifr=document.createElement('iframe'); ifr.name=frameName;
+  ifr.style.cssText = DEV ? 'position:fixed;left:0;right:0;bottom:0;height:220px;border:0;border-top:3px dashed #c00;background:#fff;z-index:9999;'
+                          : 'position:absolute;width:1px;height:1px;border:0;visibility:hidden;';
+  document.body.appendChild(ifr);
+  var form=document.createElement('form'); form.method='GET'; form.action=CONFIG.qualtricsUrl; form.target=frameName; form.acceptCharset='UTF-8'; form.style.display='none';
+  for(var k2 in payload){ if(!payload.hasOwnProperty(k2)) continue; var inp=document.createElement('input'); inp.type='hidden'; inp.name=k2; inp.value=payload[k2]; form.appendChild(inp); }
+  document.body.appendChild(form); form.submit();
+  setTimeout(function(){ if(form.parentNode) form.parentNode.removeChild(form); if(ifr.parentNode) ifr.parentNode.removeChild(ifr); }, 15000);
+}
+
+/* ---------- dev mode (?dev=1) ---------- */
+function devFill(){
+  if(!S.consent) S.consent='1';
+  if(!S.ans.Age) S.ans.Age=String(18+Math.floor(Math.random()*40));
+  if(!S.ans.Sex) S.ans.Sex=String(1+Math.floor(Math.random()*2));
+  if(!S.ans.EmployStatus) S.ans.EmployStatus='1'; if(!S.ans.WorkTest) S.ans.WorkTest='2';
+  if(!S.ans.PriorType) S.ans.PriorType='2'; if(!S.ans.PsychCourses) S.ans.PsychCourses='1';
+  ITEMS.forEach(function(it){ if(!S.ans[it.tag]) S.ans[it.tag]=String(1+Math.floor(Math.random()*5)); });
+  S.ans.AC1='5'; S.ans.AC2='1';
+  OEJTS.forEach(function(_,i){ if(!S.ans['o'+(i+1)]) S.ans['o'+(i+1)]=String(1+Math.floor(Math.random()*5)); });
+  for(var i=0;i<SCREENS.length;i++){ if(SCREENS[i].type==='compute'){ S.idx=i; break; } }
+  save(); render();
+}
+function devReset(){ try{ localStorage.removeItem(CONFIG.storageKey); }catch(e){} location.reload(); }
+function devBar(){
+  if(!DEV) return; document.body.classList.add('dev');
+  var bar=el('div','devbar'); bar.appendChild(el('b',null,'DEV MODE'));
+  bar.appendChild(el('span',null,'cond: '+(S.cond||'(unassigned)')+' \u00B7 norms: '+(NORMS.placeholder?'placeholder':'loaded')));
+  bar.appendChild(el('div','sp'));
+  var f=el('button',null,'Fill items \u2192 results'); f.onclick=devFill; bar.appendChild(f);
+  ['TY0','TY1','TR0','TR1'].forEach(function(c){ var b=el('button',null,c); b.onclick=function(){ S.cond=c; S.condForced='1'; S.R=null; save(); devFill(); }; bar.appendChild(b); });
+  var r=el('button',null,'Reset'); r.onclick=devReset; bar.appendChild(r);
+  document.body.appendChild(bar);
+}
+
+/* ---------- boot ---------- */
+if(!S.pid){ S.pid=newPID(); save(); }
+render(); devBar();
+</script>
+</body>
+</html>
