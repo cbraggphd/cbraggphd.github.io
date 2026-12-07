@@ -33,3 +33,23 @@ Anything pushed there is live at once.
 - Draft the page here in sandbox, under `site/`, and let the owner review it first.
 - Push to that repo only when the owner says to, for that specific change.
 - Do not add a custom domain, change Pages settings, or alter the repo's visibility.
+
+## The directory page: /list
+
+`/list/` (cbraggphd.github.io/list) is the owner's unlisted directory of every page and tool
+across this repo, `opal-ccsu/opal` (opal.ccsu.edu) and `opal-ccsu/labbench`. Keep it complete.
+
+- Every new page or tool you build, in any of the three repos, goes on the list in the same
+  piece of work: a title, a one-line description of what it does, and its address.
+  Public pages go in `_list/pages.json`. Instructor- or staff-only tools (grading tools, rubric
+  raters, switches, lab data tools) go in the locked section instead.
+- The locked section is encrypted with the owner's passphrase. Ask the owner for it when the
+  locked section needs a change. Never write the passphrase into any file, page, commit
+  message or log, and never put locked entries in plain text anywhere in this repo.
+- Rebuild after any page changes so the "Updated" dates stay right (dates come from each
+  repo's git history, so fetch first): `node _list/build.mjs` from this repo's root, with
+  `../opal` and `../labbench` cloned beside it. Add `LIST_PASS` to refresh the locked section;
+  see the top of `_list/build.mjs`.
+- Nothing may link to /list, and the page stays `noindex`. Do not add it to the home page,
+  any menu, a sitemap, or another page.
+- Pushing /list follows the rules above: only when the owner says to push.

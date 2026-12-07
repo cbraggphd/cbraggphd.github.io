@@ -1,0 +1,386 @@
+[
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "",
+  "url": "https://cbraggphd.github.io/",
+  "title": "Caleb Bragg, Ph.D.",
+  "desc": "Home page: projects, publications, whitepapers, and how to reach me."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "knowledge",
+  "url": "https://cbraggphd.github.io/knowledge/",
+  "title": "Knowledge as the Real Durable Skill",
+  "desc": "A short, citable overview of the whitepaper: the durable skills employers name are knowledge in use."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "scale",
+  "url": "https://cbraggphd.github.io/scale/",
+  "title": "SCALE Pilot",
+  "desc": "Translational literacy in science at CCSU, with paid summer micro-internships in Connecticut."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "tls",
+  "url": "https://cbraggphd.github.io/tls/",
+  "title": "Translational Literacy in Science (PSY 498)",
+  "desc": "The spring 2027 course page: judging evidence, testing AI against sources, explaining findings."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "xr",
+  "url": "https://cbraggphd.github.io/xr/",
+  "title": "XR partner sessions",
+  "desc": "Invites employers and community partners to try the XR meditation and AI interview protocol."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "xr-meditation",
+  "url": "https://cbraggphd.github.io/xr-meditation/",
+  "title": "XR meditation findings",
+  "desc": "Public summary of the 242-student study: five minutes of meditation improved interview delivery."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "members",
+  "url": "https://cbraggphd.github.io/members/",
+  "title": "For current lab members",
+  "desc": "Unlisted. Tools for OPAL research assistants: the lab reflection log and the XR study tools."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "reader",
+  "url": "https://cbraggphd.github.io/reader/",
+  "title": "Doc Reader",
+  "desc": "Unlisted. Turns a PDF or Word file into a recording you can listen to; nothing is uploaded."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "pfs",
+  "url": "https://cbraggphd.github.io/pfs/",
+  "title": "Personality Feedback Study",
+  "desc": "Unlisted. The IPIP-NEO-120 study with feedback against U.S. adult norms."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench",
+  "url": "https://opal.ccsu.edu/labbench/",
+  "title": "Lab Bench home",
+  "desc": "Practice benches for PSY 215 and PSY 210: labs on made-up data, choosing tests, vocabulary."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/psy215",
+  "url": "https://opal.ccsu.edu/labbench/psy215/",
+  "title": "PSY 215 Lab Bench",
+  "desc": "Excel activities with the truth built in: verify the data, see which formula goes where, watch sampling error."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/psy210",
+  "url": "https://opal.ccsu.edu/labbench/psy210/",
+  "title": "PSY 210 Lab Bench",
+  "desc": "SPSS labs with the truth built in: SPSS-style output for chi-square, t tests, ANOVA, correlation, regression."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/concepts",
+  "url": "https://opal.ccsu.edu/labbench/concepts/",
+  "title": "Concept Bench",
+  "desc": "Typed practice: define, name, fill blanks, work the numbers, choose the test, find the error, fill the map."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/glossary",
+  "url": "https://opal.ccsu.edu/labbench/glossary/",
+  "title": "Glossary",
+  "desc": "The terms from both courses, with definitions, examples, and a quiz mode."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/symbols",
+  "url": "https://opal.ccsu.edu/labbench/symbols/",
+  "title": "Stats symbols",
+  "desc": "Each symbol, how to say it, what it means, and whether APA italicizes it."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/reader",
+  "url": "https://opal.ccsu.edu/labbench/reader/",
+  "title": "SPSS file reader",
+  "desc": "Opens .spv, .sav, and .sps files in the browser, charts included, for when the virtual desktop is down."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/wall",
+  "url": "https://opal.ccsu.edu/labbench/wall/",
+  "title": "The Wall",
+  "desc": "The statistics comics beside the benches, in course order, with credits."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/instructors",
+  "url": "https://opal.ccsu.edu/labbench/instructors/",
+  "title": "For instructors",
+  "desc": "How to assign Concept Bench practice with a goal and get a report back from each student."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/swim",
+  "url": "https://opal.ccsu.edu/labbench/swim/",
+  "title": "Swim break",
+  "desc": "A short break: drift over a coral reef and spot the animals."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/dive",
+  "url": "https://opal.ccsu.edu/labbench/dive/",
+  "title": "Reef dive",
+  "desc": "A slow 3D drift over a coral reef."
+ },
+ {
+  "group": "OPAL Lab Bench (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labbench/cafe",
+  "url": "https://opal.ccsu.edu/labbench/cafe/",
+  "title": "Cat café",
+  "desc": "A quiet 3D cat café to wander through."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "",
+  "url": "https://opal-ccsu.github.io/labbench/",
+  "title": "Lab Bench home (second copy)",
+  "desc": "The older copy of the Lab Bench, kept in step with opal.ccsu.edu/labbench."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "psy215",
+  "url": "https://opal-ccsu.github.io/labbench/psy215/",
+  "title": "PSY 215 Lab Bench (second copy)",
+  "desc": "Same as the opal.ccsu.edu PSY 215 bench."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "psy210",
+  "url": "https://opal-ccsu.github.io/labbench/psy210/",
+  "title": "PSY 210 Lab Bench (second copy)",
+  "desc": "Same as the opal.ccsu.edu PSY 210 bench."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "concepts",
+  "url": "https://opal-ccsu.github.io/labbench/concepts/",
+  "title": "Concept Bench (second copy)",
+  "desc": "Same as the opal.ccsu.edu Concept Bench."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "glossary",
+  "url": "https://opal-ccsu.github.io/labbench/glossary/",
+  "title": "Glossary (second copy)",
+  "desc": "Same as the opal.ccsu.edu glossary."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "symbols",
+  "url": "https://opal-ccsu.github.io/labbench/symbols/",
+  "title": "Stats symbols (second copy)",
+  "desc": "Same as the opal.ccsu.edu symbols page."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "reader",
+  "url": "https://opal-ccsu.github.io/labbench/reader/",
+  "title": "SPSS file reader (second copy)",
+  "desc": "Same as the opal.ccsu.edu SPSS file reader."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "wall",
+  "url": "https://opal-ccsu.github.io/labbench/wall/",
+  "title": "The Wall (second copy)",
+  "desc": "Same as the opal.ccsu.edu Wall."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "instructors",
+  "url": "https://opal-ccsu.github.io/labbench/instructors/",
+  "title": "For instructors (second copy)",
+  "desc": "Same as the opal.ccsu.edu instructors page."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "swim",
+  "url": "https://opal-ccsu.github.io/labbench/swim/",
+  "title": "Swim break (second copy)",
+  "desc": "Same as the opal.ccsu.edu swim break."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "dive",
+  "url": "https://opal-ccsu.github.io/labbench/dive/",
+  "title": "Reef dive (second copy)",
+  "desc": "Same as the opal.ccsu.edu reef dive."
+ },
+ {
+  "group": "Lab Bench, second copy (github.io)",
+  "repo": "labbench",
+  "path": "cafe",
+  "url": "https://opal-ccsu.github.io/labbench/cafe/",
+  "title": "Cat café (second copy)",
+  "desc": "Same as the opal.ccsu.edu cat café."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "",
+  "url": "https://opal.ccsu.edu/",
+  "title": "opal.ccsu.edu home",
+  "desc": "Sends visitors to the lab home page and points students to the Lab Bench."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath",
+  "url": "https://opal.ccsu.edu/crpath/",
+  "title": "Module 0: The CR Path",
+  "desc": "The career-readiness module students complete and submit (main version)."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath/demo",
+  "url": "https://opal.ccsu.edu/crpath/demo/",
+  "title": "Module 0: The CR Path (demo)",
+  "desc": "Demo copy of the main Module 0, for showing the module."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath-vk",
+  "url": "https://opal.ccsu.edu/crpath-vk/",
+  "title": "Module 0: The CR Path (CNSL 521 version)",
+  "desc": "The Module 0 version for the CNSL 521 sections."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath-vk/demo",
+  "url": "https://opal.ccsu.edu/crpath-vk/demo/",
+  "title": "Module 0: The CR Path (CNSL 521 demo)",
+  "desc": "Demo copy of the CNSL 521 version."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath-xc",
+  "url": "https://opal.ccsu.edu/crpath-xc/",
+  "title": "Module 0: The CR Path (cross-campus build)",
+  "desc": "The cross-campus version of Module 0."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "crpath-xc/demo",
+  "url": "https://opal.ccsu.edu/crpath-xc/demo/",
+  "title": "Module 0: The CR Path (cross-campus demo)",
+  "desc": "Demo copy of the cross-campus version."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "matches",
+  "url": "https://opal.ccsu.edu/matches/",
+  "title": "PathwayU Unit: Explore Your Matches",
+  "desc": "The PathwayU unit: discover your profile, then analyze three career matches."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "matches/demo",
+  "url": "https://opal.ccsu.edu/matches/demo/",
+  "title": "PathwayU Unit (demo)",
+  "desc": "Demo copy of the PathwayU unit."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "k12/student",
+  "url": "https://opal.ccsu.edu/k12/student/",
+  "title": "The CR Path, grades 6–12 (students)",
+  "desc": "A 15-minute English/Spanish version for students: making school make sense. Nothing is sent."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "k12/teacher",
+  "url": "https://opal.ccsu.edu/k12/teacher/",
+  "title": "The CR Path for Teachers",
+  "desc": "A 15-minute version for teachers: an answer to \"when will I use this?\" for the syllabus."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "reflect",
+  "url": "https://opal.ccsu.edu/reflect/",
+  "title": "Focused Reflection",
+  "desc": "An experiential-learning reflection page."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "labrefl",
+  "url": "https://opal.ccsu.edu/labrefl/",
+  "title": "Lab Reflection Log",
+  "desc": "The research assistants’ reflection log; installs as an app and works offline."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "xrmed",
+  "url": "https://opal.ccsu.edu/xrmed/",
+  "title": "XR Meditation & Skills Study",
+  "desc": "The XR meditation and interview-skills study page."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
+  "path": "xrmed/partners",
+  "url": "https://opal.ccsu.edu/xrmed/partners/",
+  "title": "XR Training Demonstration",
+  "desc": "The partner demonstration page for the XR training protocol."
+ }
+]
