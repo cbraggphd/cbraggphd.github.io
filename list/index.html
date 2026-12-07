@@ -65,6 +65,10 @@ const LOCKED={"v":1,"kdf":"PBKDF2-SHA256","iter":600000,"salt":"KWrenek+tPz5tkqb
       const lockSec=s.id==='lockedSec';s.classList.toggle('hidden',!lockSec&&!n);if(n)any=true;});
     $('#none').classList.toggle('hidden',any||!t);}
   q.addEventListener('input',filter);
+  // a word after the address (?q=…) starts the page filtered: the browser shortcut "list <word>" uses this.
+  // If it only matches locked tools, the passphrase box gets the cursor.
+  const pre=new URLSearchParams(location.search).get('q');
+  if(pre&&pre.trim()){q.value=pre.trim();filter();if(LOCKED&&!document.querySelector('.item:not(.hidden)'))$('#pw').focus();}
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   async function open(pass){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(LOCKED.salt),iterations:LOCKED.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
