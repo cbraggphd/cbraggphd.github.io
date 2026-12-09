@@ -306,6 +306,14 @@
  {
   "group": "OPAL modules and lab pages (opal.ccsu.edu)",
   "repo": "opal",
+  "path": "crpath-vk2",
+  "url": "https://opal.ccsu.edu/crpath-vk2/",
+  "title": "Module 0: The CR Path (vK2 test copy)",
+  "desc": "Test copy of the CNSL 521 version where a returner loads their last pass from an email, saved file or Resume Link."
+ },
+ {
+  "group": "OPAL modules and lab pages (opal.ccsu.edu)",
+  "repo": "opal",
   "path": "crpath-xc",
   "url": "https://opal.ccsu.edu/crpath-xc/",
   "title": "Module 0: The CR Path (cross-campus build)",
