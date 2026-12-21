@@ -10,6 +10,14 @@
  {
   "group": "Personal site",
   "repo": "cbraggphd.github.io",
+  "path": "cover",
+  "url": "https://cbraggphd.github.io/cover/",
+  "title": "Front page draft: the tree",
+  "desc": "Unlisted draft of a new home page: skills as leaves, knowledge as roots, and a tool for saying what you know."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
   "path": "knowledge",
   "url": "https://cbraggphd.github.io/knowledge/",
   "title": "Knowledge as the Real Durable Skill",
