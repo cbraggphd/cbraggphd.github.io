@@ -18,6 +18,14 @@
  {
   "group": "Personal site",
   "repo": "cbraggphd.github.io",
+  "path": "door",
+  "url": "https://cbraggphd.github.io/door/",
+  "title": "Front page draft: the office door",
+  "desc": "Unlisted draft of a new home page: walk through the office door and ask a question, with small tools that answer."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
   "path": "knowledge",
   "url": "https://cbraggphd.github.io/knowledge/",
   "title": "Knowledge as the Real Durable Skill",

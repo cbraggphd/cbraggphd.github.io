@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb Bragg, Ph.D.</title>
+<meta name="description" content="Caleb Bragg, Ph.D. Industrial/organizational psychologist at Central Connecticut State University. Come in and ask: what to say in an interview, whether to believe a statistic, which test to run, how to host a student.">
+<meta name="author" content="Caleb B. Bragg">
+<!-- Draft of a new front page. Remove this line if it replaces the home page. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe4ea">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../reader/fonts/ah-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(../reader/fonts/ah-700.woff2) format("woff2")}
+:root{color-scheme:light;--coral:#f2513e;--glow:#ffb39f;--room:#ffe6de;--indigo:#372b68;--deep:#1b1438;--slate:#314f75;--wall:#efe4ea;--steel:#b9bec9;
+  --head:"Poppins","Segoe UI",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--hand:"Kalam","Segoe Print","Bradley Hand",cursive;
+  --pad:max(20px,calc((100vw - 1120px)/2));--u:calc(min(80svh,820px)/100);--x:70%;--floor:9svh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--room);color:var(--deep);font:18px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:700}
+h3{font-size:clamp(1.25rem,2vw,1.5rem);font-weight:600;line-height:1.22}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:3px}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:#fff;padding:10px 16px}.skip:focus{left:16px}
+.btn{display:inline-block;font:600 1.02rem/1.2 var(--head);padding:15px 24px;min-height:48px;border-radius:99px;border:0;background:var(--indigo);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.links{list-style:none;padding:0;margin:0}.links li{margin:.4em 0}
+main:focus{outline:0}
+.sec{padding:clamp(64px,8vw,112px) var(--pad)}
+
+/* ---- the hallway ---- */
+.walk{height:260svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wall)}
+.hall{position:absolute;inset:0}
+.jump{position:absolute;right:var(--pad);top:22px;display:flex;gap:24px;font:600 1rem var(--head)}.jump a{text-decoration:none;padding:6px 0}.jump a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.enter{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}.enter a+a{display:none;font-weight:700}
+.block{position:absolute;inset:0 0 var(--floor);background:
+  linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 38%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='100'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath stroke='%23d3c3cf' d='M0 1h132M0 51h132M1 1v50M67 51v50'/%3E%3Cpath stroke='%23fbf5f8' d='M0 3h132M0 53h132M3 3v48M69 53v48'/%3E%3C/g%3E%3C/svg%3E")}
+.dado{position:absolute;left:0;right:0;bottom:var(--floor);height:23svh;background:var(--slate);border-top:12px solid var(--coral);box-shadow:inset 0 -14px 0 #1f2f4d;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='100'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath stroke='%23284263' d='M0 1h132M0 51h132M1 1v50M67 51v50'/%3E%3Cpath stroke='%23406189' d='M0 3h132M0 53h132M3 3v48M69 53v48'/%3E%3C/g%3E%3C/svg%3E")}
+.floor{position:absolute;left:0;right:0;bottom:0;height:var(--floor);background:linear-gradient(rgba(27,20,56,.38),rgba(27,20,56,0) 60%),url(floor.png) 0 0/260px}
+.spill{position:absolute;left:var(--x);bottom:0;width:calc(var(--u)*62);height:var(--floor);transform:translateX(-50%);background:linear-gradient(#fff2ec,rgba(255,230,222,.25));clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);opacity:calc(.35 + var(--p,0)*.65)}
+
+.hello{position:absolute;left:var(--pad);top:0;width:min(47vw,560px);height:calc(100svh - var(--floor) - 23svh);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;font:600 1.1rem var(--head);padding:22px 0}
+.top svg{width:36px;height:36px}
+.hello>div:last-child{margin:auto 0;padding-bottom:12px}
+h1{font-size:clamp(3rem,7.4vw,6.2rem);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.hello p{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.45;max-width:38ch;margin:20px 0 22px}
+
+/* everything on the door is measured in door units: 1em = one hundredth of its height */
+.dw{position:absolute;left:var(--x);bottom:var(--floor);width:45em;height:97em;margin-left:-22.5em;font-size:var(--u);perspective:190em}
+.jamb{position:absolute;inset:-3em -3em 0;background:var(--indigo);box-shadow:0 0 0 .35em #251c4b,1.2em 1em 2.4em rgba(27,20,56,.28)}
+.in{position:absolute;inset:0;background:linear-gradient(90deg,rgba(55,43,104,.28),rgba(55,43,104,0) 16%),var(--room);overflow:hidden}
+.in .rug{position:absolute;left:0;right:0;bottom:0;height:11em;background:#c58a76;border-top:.8em solid #fff6f2}
+.in img{position:absolute;left:11em;top:15em;width:23em;height:28.75em;object-fit:cover;border:1.1em solid var(--deep);box-shadow:.5em .7em 0 rgba(27,20,56,.18)}
+.in .ledge{position:absolute;left:5em;right:0;top:66em;height:1.6em;background:#9c6238}
+.in .bk{position:absolute;bottom:31em;left:8em;right:0;display:flex;align-items:flex-end;gap:.25em}
+.in .bk i{display:block}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(calc(9deg + var(--open,0)*78deg));background:url(oak.jpg) center/100% 100%;box-shadow:inset -.35em 0 0 #7d4c2a,inset .3em 0 0 #7d4c2a}
+.leaf::after{content:"";position:absolute;inset:0;background:var(--deep);opacity:calc(var(--open,0)*.55);pointer-events:none}
+.leaf>*{position:absolute}
+.lite{left:34.4em;top:11em;width:5.6em;height:34em;background:linear-gradient(115deg,#fff7f3 0 30%,var(--room) 30% 44%,#fff7f3 44% 52%,var(--room) 52%);border:.8em solid #7d4c2a;box-shadow:0 0 0 .25em #5f371c}
+.plate{left:38em;top:51em;width:4.4em;height:13em;border-radius:.6em;background:linear-gradient(90deg,#d9dde4,#9ba2b0);box-shadow:.2em .3em .5em rgba(27,20,56,.4)}
+.lever{left:31.6em;top:55.5em;width:9.6em;height:2.1em;border-radius:1em;background:linear-gradient(#f1f3f6,#8d95a5);box-shadow:.2em .8em .7em rgba(27,20,56,.35)}
+.kick{left:1em;right:1em;bottom:1em;height:10em;background:linear-gradient(100deg,#c9ced7,#a9b0bd 40%,#dadee5 55%,#a5acba)}
+.pin{box-shadow:.25em .45em .7em rgba(27,20,56,.42);transform:rotate(var(--r,0deg))}
+.pin::before{content:"";position:absolute;left:50%;top:-1em;width:5em;height:2em;margin-left:-2.5em;background:rgba(255,255,255,.62);transform:rotate(-3deg)}
+.leaf .fly{left:3em;top:7em;width:18em}.leaf .fly img,.leaf .pap img{width:100%}
+.leaf .pap{left:19em;top:28em;width:13em;background:#fff}
+.leaf .xr{left:3.4em;top:39em;width:15em;background:#fff;padding:.8em .8em 3.4em}
+.leaf .xr img{width:100%;height:10.4em;object-fit:cover;object-position:50% 60%}
+.leaf .xr span{position:absolute;left:0;right:0;bottom:.5em;text-align:center;font:400 1.75em/1.2 var(--hand)}
+.post{font-family:var(--hand);font-weight:700;color:var(--deep);background:var(--glow);display:grid;place-items:center;text-align:center;box-shadow:.2em .7em .8em -.2em rgba(27,20,56,.45);transform:rotate(var(--r,0deg))}
+.post span{font-size:2em;line-height:1.12}
+.leaf .p1{left:21.5em;top:10.5em;width:11em;height:11em}
+.leaf .p2{left:17.5em;top:62em;width:12.5em;height:11.5em;background:#fff1b8}
+.leaf .ring{left:4.6em;top:65em;width:10em}
+.sign{position:absolute;left:calc(var(--x) + var(--u)*31);bottom:calc(var(--floor) + var(--u)*51);width:calc(var(--u)*24);font-size:var(--u);background:var(--indigo);color:#fff;padding:1.6em 1.8em 1.8em;border-radius:.5em;box-shadow:.4em .6em .9em rgba(27,20,56,.3);font-family:var(--head)}
+.sign b{display:block;font-size:7.4em;line-height:1;letter-spacing:-.04em;border-bottom:.045em solid var(--coral);padding-bottom:.08em;margin-bottom:.14em}
+.sign span{display:block;font-size:2em;line-height:1.3;font-weight:600}.sign small{display:block;font:400 1.75em/1.3 var(--body);margin-top:.3em}
+.fade{position:absolute;inset:0;background:var(--room);opacity:0;pointer-events:none}
+
+/* ---- the conversation ---- */
+.talk{background:var(--room);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(32px,5vw,72px);align-items:start;padding-top:clamp(40px,5vw,72px)}
+.me{position:sticky;top:28px}
+.me img{width:100%;height:auto;border:10px solid var(--deep)}
+.me p{margin:16px 0 0;font-size:1rem}
+.talk h2{margin-bottom:28px}
+details.ask{border-top:2px solid var(--deep)}details.ask:last-of-type{border-bottom:2px solid var(--deep)}
+.ask summary{list-style:none;cursor:pointer;font:600 clamp(1.12rem,1.9vw,1.42rem)/1.28 var(--head);letter-spacing:-.01em;padding:18px 44px 18px 0;position:relative;text-wrap:balance}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"";position:absolute;right:6px;top:50%;width:13px;height:13px;margin-top:-10px;border:solid var(--coral);border-width:0 4px 4px 0;transform:rotate(45deg);transition:transform .2s}
+.ask[open] summary::after{transform:translateY(6px) rotate(225deg)}
+.ask summary:hover{color:#b32a1a}
+.say{background:#fff;border-radius:4px 22px 22px 22px;padding:clamp(20px,3vw,32px);margin:0 0 26px;box-shadow:0 8px 0 rgba(242,81,62,.16)}
+.say>:last-child{margin-bottom:0}
+label,.lab{font-weight:700;display:block;margin:0 0 6px}
+input,select,textarea{font:inherit;color:inherit;background:#fff;border:2px solid var(--indigo);border-radius:8px;min-height:48px;padding:9px 12px;width:100%}
+input::placeholder,textarea::placeholder{color:#6f668c;opacity:1}
+.fill{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0 18px}.fill .w{grid-column:1/-1}
+.res{background:var(--deep);color:#fff;border-radius:10px;padding:18px 20px;margin:0 0 18px;font:600 clamp(1.1rem,1.8vw,1.35rem)/1.38 var(--head);overflow-wrap:anywhere}
+.res small{display:block;font:400 1rem/1.5 var(--body);margin-top:8px;color:#e6def5}
+.q{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #d9cfe0}
+.q p{margin:0;flex:1 1 250px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{font:600 .98rem var(--head);min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--indigo);background:#fff;color:var(--indigo);cursor:pointer}
+.pick button:hover{background:var(--room)}
+.pick button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.air{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:18px}
+.breath{position:relative;aspect-ratio:1}.breath svg{width:100%;height:100%;transform:scale(var(--s,.86))}
+.breath div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 1.05rem/1.2 var(--head)}.breath b{display:block;font-size:1.8rem}
+
+/* ---- pinned to the wall ---- */
+.wall{background:var(--slate);color:#fff}
+.wall h2{margin-bottom:14px}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:52px}
+.sheet{display:block;position:relative;background:#fff;height:330px;margin-bottom:28px;box-shadow:0 10px 18px rgba(16,24,48,.4);transform:rotate(var(--r));transition:transform .25s}
+.sheet:hover{transform:none}
+.sheet img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sheet::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:84px;height:28px;margin-left:-42px;background:rgba(255,230,222,.8);transform:rotate(-3deg)}
+.pins h3{margin-bottom:.5em}.pins p{font-size:1.02rem}
+
+/* ---- the shelf ---- */
+.lib{background:var(--indigo);color:#fff}
+.lib h2{margin-bottom:12px}
+.case{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;position:relative}
+.shelf{display:flex;align-items:flex-end;gap:5px;padding:0 6px;height:330px;border-bottom:20px solid #b9794a;box-shadow:0 9px 0 #8a5530}
+.sp{flex:1 1 0;border:0;border-radius:3px 3px 0 0;cursor:pointer;padding:12px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.16) 22%,rgba(255,255,255,0) 60%,rgba(0,0,0,.16)),var(--c);transition:transform .22s;font-family:var(--head)}
+.sp span{writing-mode:vertical-rl;font-weight:600;font-size:1.02rem;line-height:1.15;text-align:left;flex:1;display:flex;align-items:center}
+.sp i{font:700 .82rem var(--head);border-top:2px solid currentColor;padding-top:5px}
+.sp:hover{transform:translateY(-8px)}.sp[aria-pressed=true]{transform:translateY(-22px)}
+.sp:focus-visible{outline-color:#fff}
+.card{background:var(--room);color:var(--deep);border-radius:0 0 14px 14px;padding:36px clamp(20px,3vw,36px) 28px;min-height:178px}
+.card b{display:block;font:600 clamp(1.15rem,2vw,1.5rem)/1.28 var(--head);margin-bottom:6px;max-width:44ch}
+.go{display:flex;gap:4px 20px;flex-wrap:wrap;font-weight:700;margin-top:8px}.go a{padding:4px 0}
+.all{margin-top:26px}.all summary{cursor:pointer;font-weight:700;padding:8px 0}
+.all ol{list-style:none;margin:8px 0 0;padding:0}.all li{padding:14px 0;border-top:1px solid #6c5ea6}.all li b{display:block;font-family:var(--head);font-weight:600}
+
+/* ---- the other side of the door ---- */
+.out{background:url(oak.jpg) center/900px 1500px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(36px,5vw,72px);align-items:start}
+.about{background:#fff;padding:clamp(24px,4vw,48px);position:relative;box-shadow:0 12px 24px rgba(60,28,10,.4);transform:rotate(-.5deg)}
+.about h2{margin-bottom:20px}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:20px 0 0;padding-top:18px;border-top:2px solid var(--deep);font-size:1rem}
+.about dt{font-weight:700}.about dd{margin:0}
+.memo{background:var(--glow);padding:30px 28px 26px;box-shadow:0 18px 20px -8px rgba(60,28,10,.55);transform:rotate(1.6deg)}
+.memo h2{font-size:clamp(1.6rem,2.8vw,2.1rem);margin-bottom:12px}
+.memo textarea{font:400 1.25rem/1.45 var(--hand);background:rgba(255,255,255,.55);border-color:var(--deep);resize:vertical;margin-bottom:14px}
+.memo small{display:block;margin-top:12px;font-size:.95rem;line-height:1.45}
+footer{background:var(--deep);color:#d9d0ee;padding:32px var(--pad) 48px;font-size:.95rem}footer p{max-width:80ch;margin:0 0 .5em}
+
+@media(max-width:860px){
+  :root{--u:calc(min(100svh - 7svh - 374px,150vw)/100);--x:36%;--floor:7svh}
+  .jump{display:none}.enter a+a{display:inline}
+  body{font-size:17px}
+  .hello{width:auto;right:var(--pad);height:auto}
+  .hello>div:last-child{margin:0}.top{padding:16px 0 14px}
+  h1{font-size:clamp(2.7rem,13vw,4.4rem)}.hello p{margin:12px 0 14px;font-size:1.02rem;max-width:none}
+  .sign{width:calc(var(--u)*27);left:calc(var(--x) + var(--u)*28.5);bottom:calc(var(--floor) + var(--u)*46)}.sign small{display:none}.sign span{font-size:2.7em}
+  .talk,.pins,.out,.case{grid-template-columns:minmax(0,1fr)}
+  .me{position:static;display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center}.me img{border-width:6px}.me p{margin:0}
+  .sheet{height:min(76vw,400px)}
+  .shelf{height:290px}.shelf+.shelf{margin-top:44px}
+}
+@media(max-width:520px){.fill,.air,.about dl{grid-template-columns:minmax(0,1fr)}.air{justify-items:center}.breath{width:210px}.about dl{gap:0}.about dd{margin-bottom:8px}.sp span{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walk{height:100svh}.stage{position:relative}.leaf{transform:rotateY(38deg)}.sheet,.sp,.ask summary::after{transition:none}}
+@media print{.walk{height:auto}.stage{height:auto;position:static}.block,.dado,.floor,.spill,.dw,.sign,.fade,.case{display:none}.hello{position:static;height:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inside">Skip to content</a>
+<div class="walk" id="walk"><div class="stage" id="stage">
+  <div class="hall" id="hall">
+    <div class="block"></div><div class="dado"></div><div class="floor"></div><div class="spill"></div>
+    <div class="hello">
+      <div class="top"><svg viewBox="-100 -100 200 200" aria-hidden="true" data-ring="#372b68,#f2513e"></svg>Caleb Bragg, Ph.D.</div>
+      <div><h1>The door is open.</h1>
+        <p>I&rsquo;m an industrial/organizational psychologist at Central Connecticut State University. I study how college turns into a career. Come in and ask me something.</p>
+        <div class="enter"><a class="btn" id="enter" href="#inside">Come in</a><a href="#work">Skip to my work</a></div></div>
+    </div>
+    <nav class="jump" aria-label="Sections"><a href="#inside">Ask</a><a href="#work">Projects</a><a href="#publications">Publications</a><a href="#about">About</a></nav>
+    <div class="dw" id="dw" aria-hidden="true">
+      <div class="jamb"></div>
+      <div class="in"><img src="../assets/caleb-bragg.jpg" alt=""><div class="bk" id="bk"></div><div class="ledge"></div><div class="rug"></div></div>
+      <div class="leaf">
+        <div class="lite"></div>
+        <div class="fly pin" style="--r:-2deg"><img src="flyer.jpg" alt=""></div>
+        <div class="post p1" style="--r:4deg"><span>Communi&shy;cation about what?</span></div>
+        <div class="pap pin" style="--r:2.5deg"><img src="paper.jpg" alt=""></div>
+        <div class="xr pin" style="--r:-3deg"><img src="../assets/xr-lab-photo.jpg" alt=""><span>the XR Lab</span></div>
+        <div class="post p2" style="--r:-3deg"><span>Knock, or just come in.</span></div>
+        <svg class="ring" viewBox="-100 -100 200 200" data-ring="#372b68,#f2513e"></svg>
+        <div class="plate"></div><div class="lever"></div><div class="kick"></div>
+      </div>
+    </div>
+    <div class="sign" aria-hidden="true"><b>202</b><span>Caleb Bragg, Ph.D.</span><small>Industrial/Organizational Psychology</small></div>
+  </div>
+  <div class="fade" id="fade"></div>
+</div></div>
+
+<main id="inside">
+<section class="sec talk">
+  <div class="me"><img src="../assets/caleb-bragg.jpg" width="800" height="1000" alt="Caleb Bragg, wearing a gray vest and blue bow tie, outdoors in front of a tree with dark red leaves"><p><strong>Caleb Bragg</strong><br>Professor, Department of Psychological Science<br>Marcus White Hall 202</p></div>
+  <div><h2>Good to see you. What&rsquo;s on your mind?</h2>
+
+  <details class="ask" name="ask" open><summary>&ldquo;I never know what to say when they ask what I can do.&rdquo;</summary><div class="say">
+    <p>Most people answer with a label, and anyone can say a label. So I ask one more question: <strong id="aq">communication about what?</strong> Fill in the blanks and you have an answer that somebody can check.</p>
+    <div class="fill">
+      <div class="w"><label for="lab">The label</label><select id="lab"></select></div>
+      <div><label for="b1" id="l1">I can explain&hellip;</label><input id="b1" maxlength="90"></div>
+      <div><label for="b2" id="l2">to&hellip;</label><input id="b2" maxlength="90"></div>
+      <div class="w"><label for="b3">I learned how when I&hellip;</label><input id="b3" maxlength="140"></div>
+    </div>
+    <div class="res" aria-live="polite"><span id="ans"></span><small id="ansn"></small></div>
+    <div class="pick" style="align-items:center"><button type="button" id="copy">Copy it</button><a href="https://opal.ccsu.edu/crpath-vk/demo/?audience=guest" style="padding:8px">Module 0 takes this further</a></div>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;Someone sent me a statistic. Should I believe it?&rdquo;</summary><div class="say">
+    <p>Four questions get you most of the way. Answer them about the claim in front of you.</p>
+    <div id="chk"></div>
+    <div class="res" style="margin-top:18px" aria-live="polite"><span id="ver">Answer the four and I&rsquo;ll tell you where you stand.</span><small id="vern"></small></div>
+    <p>This is what the <a href="../tls/">spring 2027 course</a> teaches for a whole semester, across ten sciences.</p>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;I have an interview and I&rsquo;m nervous.&rdquo;</summary><div class="say">
+    <div class="air"><div class="breath" id="breath"><svg viewBox="-100 -100 200 200" aria-hidden="true"></svg><div id="phase" aria-live="polite">Box<br>breathing</div></div>
+      <div><p>Breathe with me first. In for four, hold for four, out for four, hold for four.</p><button class="btn" id="breathe" type="button">Start</button></div></div>
+    <p>In our study of 242 students practicing with an AI interviewer, every group got better the second time. Only the students who spent five minutes on guided breathing improved how they delivered their answers: 7.4 out of 10, against 6.7 for those who rested to music.</p>
+    <p>So practice once, breathe for five minutes, and practice again. <a href="../xr-meditation/">See the findings</a></p>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;I don&rsquo;t know which statistical test to use.&rdquo;</summary><div class="say">
+    <p>Don&rsquo;t start with the test. Start with what you measured.</p>
+    <div class="q"><p id="t0">The outcome I measured is</p><div class="pick" id="g0" role="group" aria-labelledby="t0"></div></div>
+    <div class="q" id="r1"><p id="t1">I want to</p><div class="pick" id="g1" role="group" aria-labelledby="t1"></div></div>
+    <div class="q" id="r2"><p id="t2">My groups are</p><div class="pick" id="g2" role="group" aria-labelledby="t2"></div></div>
+    <div class="res" style="margin-top:14px" aria-live="polite"><span id="test"></span><small id="testn"></small></div>
+    <p>Taking PSY 215 or PSY 210? <a href="https://opal.ccsu.edu/labbench/">The Lab Bench</a> lets you practice the whole thing, and nothing is graded.</p>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;I run an organization. Can I work with your students?&rdquo;</summary><div class="say">
+    <p>Yes, two ways.</p>
+    <p><strong><a href="../scale/">Host a SCALE micro-intern</a> in summer 2027.</strong> You bring a real project and a contact for a short weekly check-in. A student puts in 20&ndash;25 hours checking claims, tracing sources, or turning evidence into something your people can read. The student earns $1,000. You match $500, the grant covers the rest, and CCSU handles payroll.</p>
+    <p><strong><a href="../xr/">Try the XR interview protocol</a></strong> in February or early March 2027. One visit, 60&ndash;75 minutes, no cost. You choose what the interview practices, then tell us candidly whether it belongs in your work.</p>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;I teach. What can I use on Monday?&rdquo;</summary><div class="say">
+    <p><strong><a href="https://opal.ccsu.edu/reflect/">Focused Reflection</a></strong> is the quickest. Name what you want students to notice in an experience and share the link or QR code. They speak or type for about five minutes and turn in their copy.</p>
+    <p><strong><a href="https://opal.ccsu.edu/crpath-vk/demo/?audience=guest">Module 0</a></strong> is where students start putting words to what they can do. The guest walkthrough shows you all of it.</p>
+    <p><strong><a href="https://opal.ccsu.edu/labbench/instructors/">Lab Bench</a></strong> lets you set a practice goal in statistics and get a report back from each student.</p>
+  </div></details>
+
+  <details class="ask" name="ask"><summary>&ldquo;Honestly, I just need a minute.&rdquo;</summary><div class="say">
+    <p>Take it. I built a few places for that. You can <a href="https://opal.ccsu.edu/labbench/dive/">drift over a coral reef</a>, <a href="https://opal.ccsu.edu/labbench/swim/">spot the animals on a swim</a>, or <a href="https://opal.ccsu.edu/labbench/cafe/">sit in the cat caf&eacute;</a>. No one is counting.</p>
+  </div></details>
+  </div>
+</section>
+
+<section class="sec wall" id="work">
+  <h2>What&rsquo;s on the wall</h2>
+  <p>The Organizational Psychology Answers Lab (OPAL) builds tools that help students say what they can do, and studies whether those tools work.</p>
+  <div class="pins">
+    <article><a class="sheet" style="--r:-1.6deg" href="https://doi.org/10.1037/stl0000480" aria-label="Read the CR Path framework paper"><img src="../assets/cr-path-graphic.png" alt="CR Path diagram: career readiness at the center of a cycle connecting career-specific knowledge, skills, and abilities, career mentorship, core competencies, and experiential learning" style="object-fit:contain;padding:14px;object-position:center"></a>
+      <h3>CR Path</h3><p>The Career Readiness Pathway, published with James M. Conway. Its four components develop through iteration rather than in sequence. In fall 2026, Module 0 ran in courses across fourteen instructors and in Central Career Launch, the university&rsquo;s student employment program.</p>
+      <ul class="links"><li><a href="https://doi.org/10.1037/stl0000480">Framework paper</a></li><li><a href="../assets/Bragg-Conway-2026-CR-Path-accepted.pdf">Accepted manuscript (PDF)</a></li><li><a href="https://opal.ccsu.edu/matches/demo/?audience=guest">PathwayU unit walkthrough</a></li></ul></article>
+    <article><a class="sheet" style="--r:1.2deg" href="../assets/SCALE_Pilot_Flyer_Partners.pdf" aria-label="Open the SCALE partner flyer (PDF)"><img src="flyer.jpg" alt="The one-page flyer headed Host a SCALE micro-intern"></a>
+      <h3>SCALE Pilot</h3><p>Scientific Communication + AI Literacy Experience, funded by a Connecticut Tech Talent Accelerator 3.0 Innovation Grant. Students judge evidence, test AI against primary sources, and explain what they find. The lead partners are the New Britain Public Library and CT Humanities.</p>
+      <ul class="links"><li><a href="../tls/">The course, for students</a></li><li><a href="../scale/">The pilot, for partners</a></li><li><a href="https://doi.org/10.31234/osf.io/5uefd_v1">Translational Literacy Framework</a></li></ul></article>
+    <article><a class="sheet" style="--r:-.8deg" href="../xr-meditation/" aria-label="See the XR meditation findings"><img src="../assets/xr-lab-photo.jpg" alt="A workstation in the CCSU XR Lab, with a VR headset and controllers" style="object-position:50% 60%"></a>
+      <h3>XR meditation</h3><p>Does five minutes of guided breathing between two AI mock interviews help? Three undergraduate co-authors presented the first results with me at the Eastern Psychological Association in 2026. The VR meditation was filmed across Connecticut by a research assistant.</p>
+      <ul class="links"><li><a href="../xr-meditation/">Latest findings</a></li><li><a href="../xr/">Partner sessions</a></li><li><a href="https://www.ccsu.edu/xr-lab">CCSU XR Lab</a></li></ul></article>
+  </div>
+</section>
+
+<section class="sec lib" id="publications">
+  <h2>What&rsquo;s on the shelf</h2>
+  <p>Newest on the left. Take one down.</p>
+  <div class="case" id="case"><div class="shelf"></div><div class="shelf"></div></div>
+  <div class="card" id="card" aria-live="polite"></div>
+  <details class="all"><summary>See them all as a list</summary><ol id="pubs">
+    <li data-s="Career Readiness Pathway" data-y="2026"><b>Career readiness pathway (CR Path): How a degree in psychology answers the stakeholder&rsquo;s call for career-ready students.</b>Bragg, C. B., &amp; Conway, J. M. (2026). <em>Scholarship of Teaching and Learning in Psychology.</em><span class="go"><a href="https://doi.org/10.1037/stl0000480">Publisher</a><a href="../assets/Bragg-Conway-2026-CR-Path-accepted.pdf">Accepted manuscript (PDF)</a></span></li>
+    <li data-s="Knowledge: The Real Durable Skill" data-y="2026"><b>Knowledge: The real durable skill. What the skills conversation lost, and how employers, educators, and the workforce field can put it back.</b>Bragg, C. B. (2026). Whitepaper. PsyArXiv.<span class="go"><a href="https://doi.org/10.31234/osf.io/zr8u5_v1">Read</a><a href="../knowledge/">Conceptual overview</a></span></li>
+    <li data-s="Articulation Through Iteration" data-y="2026"><b>Articulation through iteration: The Career Readiness Pathway as a boundary-crossing framework for student development and stakeholder alignment.</b>Bragg, C. B. (2026). Preprint. PsyArXiv.<span class="go"><a href="https://doi.org/10.31234/osf.io/7avsq_v1">Read</a></span></li>
+    <li data-s="Translational Literacy" data-y="2026"><b>Translational Literacy Framework (TLF): A pedagogical architecture for cross-disciplinary evidence evaluation and communication in the AI era.</b>Bragg, C. B. (2026). Preprint. PsyArXiv. Authoritative version on OSF under CC BY-NC 4.0.<span class="go"><a href="https://doi.org/10.31234/osf.io/5uefd_v1">Read</a><a href="https://doi.org/10.17605/osf.io/q69vd">OSF project</a></span></li>
+    <li data-s="Engaging for the Future" data-y="2025"><b>Engaging for the future: Student perspectives on experiential learning and workforce preparation.</b>Schnobrich-Davis, J., Bragg, C. B., &amp; Soper, C. (2025). <em>Journal of Experiential Education, 49</em>(2), 400&ndash;425.<span class="go"><a href="https://doi.org/10.1177/10538259251391349">Publisher</a></span></li>
+    <li data-s="The Quick and the Careless" data-y="2021"><b>The quick and the careless: The construct validity of page time as a measure of insufficient effort responding to surveys.</b>Bowling, N. A., Huang, J. L., Brower, C. K., &amp; Bragg, C. B. (2021). <em>Organizational Research Methods, 26</em>(2), 323&ndash;352.<span class="go"><a href="https://doi.org/10.1177/10944281211056520">Publisher</a></span></li>
+    <li data-s="Home-Grown Assessment" data-y="2020"><b>One psychology department&rsquo;s home-grown programmatic assessment of their curriculum.</b>Rimzhim, A., Heinly, M. T., Bragg, C. B., Boncoddo, R. A., Fallon, M., &amp; Fallahi, C. (2020). <em>Scholarship of Teaching and Learning in Psychology, 6</em>(4), 316&ndash;341.<span class="go"><a href="https://doi.org/10.1037/stl0000179">Publisher</a></span></li>
+    <li data-s="Forms of Misbehavior" data-y="2018"><b>Not all forms of misbehavior are created equal: Differential personality facet&ndash;counterproductive work behavior relations.</b>Bragg, C. B., &amp; Bowling, N. A. (2018). <em>International Journal of Selection and Assessment, 26</em>(1), 27&ndash;35.<span class="go"><a href="https://doi.org/10.1111/ijsa.12200">Publisher</a></span></li>
+    <li data-s="Role Ambiguity, Role Conflict" data-y="2017"><b>Building better measures of role ambiguity and role conflict: The validation of new role stressor scales.</b>Bowling, N. A., Khazon, S., Alarcon, G. M., Blackmore, C. E., Bragg, C. B., Hoepf, M. R., Barelka, A., Kennedy, K., Wang, Q., &amp; Li, H. (2017). <em>Work &amp; Stress, 31</em>(1), 1&ndash;23.<span class="go"><a href="https://doi.org/10.1080/02678373.2017.1292563">Publisher</a></span></li>
+    <li data-s="Who Cares, Who Is Careless?" data-y="2016"><b>Who cares and who is careless? Insufficient effort responding as a reflection of respondent personality.</b>Bowling, N. A., Huang, J. L., Bragg, C. B., Khazon, S., Liu, M., &amp; Blackmore, C. E. (2016). <em>Journal of Personality and Social Psychology, 111</em>(2), 218&ndash;229.<span class="go"><a href="https://doi.org/10.1037/pspp0000085">Publisher</a></span></li>
+    <li data-s="Workload: A Meta-Analysis" data-y="2015"><b>A meta-analytic examination of the potential correlates and consequences of workload.</b>Bowling, N. A., Alarcon, G. M., Bragg, C. B., &amp; Hartman, M. J. (2015). <em>Work &amp; Stress, 29</em>(2), 95&ndash;113.<span class="go"><a href="https://doi.org/10.1080/02678373.2015.1033037">Publisher</a></span></li>
+    <li data-s="Popular Self-Help Books" data-y="2014"><b>The pursuit of increased job satisfaction: A critical examination of popular self-help books.</b>Bowling, N. A., Khazon, S., Hoepf, M. R., Bragg, C. B., &amp; Nigam, J. A. (2014). <em>The Industrial-Organizational Psychologist, 52</em>(2), 121&ndash;127.</li>
+  </ol></details>
+</section>
+
+<section class="sec out" id="about">
+  <div class="about"><h2>Who you were talking to</h2>
+    <p>I am a professor of industrial/organizational psychology. I was hired to teach I/O psychology and research methods, and I now also teach psychological statistics and a college-to-career course built to close the gap between what students can do and what they can say.</p>
+    <p>My early research was on personality and counterproductive work behavior. Since 2022 the work has centered on the college-to-career transition. I use generative AI as a production layer for that work and teach students to calibrate it rather than trust it.</p>
+    <p>I served as the college&rsquo;s leadership fellow for career preparation and experiential learning, was instrumental in building its Board of Advisors, and replaced the university&rsquo;s typology-based career assessment with a validated instrument. I was a Faculty Innovation Fellow with the Business-Higher Education Forum and now lead the SCALE Pilot. In April 2026 I gave the keynote at the Connecticut Department of Labor&rsquo;s Learns and Works symposium.</p>
+    <dl><dt>Degree</dt><dd>Ph.D., Industrial/Organizational Psychology and Human Factors, Wright State University, 2015</dd><dt>Lab</dt><dd>Organizational Psychology Answers Lab (OPAL)</dd><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/caleb-bragg-phd/">LinkedIn</a>, <a href="https://orcid.org/0009-0004-7738-7941">ORCID</a>, <a href="https://www.ccsu.edu/person/caleb-bragg">CCSU</a>, <a href="https://github.com/cbraggphd">GitHub</a>, <a href="https://github.com/opal-ccsu">OPAL on GitHub</a></dd></dl></div>
+  <div class="memo"><h2><label for="memo" style="margin:0">Leave a note on the door</label></h2>
+    <textarea id="memo" rows="6" placeholder="Dr. Bragg, I stopped by because&hellip;"></textarea>
+    <a class="btn" id="send" href="mailto:bragg.cb@ccsu.edu?subject=A%20note%20on%20your%20door">Email it to me</a>
+    <small>This opens your own email with the note filled in, addressed to bragg.cb@ccsu.edu.</small></div>
+</section>
+</main>
+<footer><p>&copy; 2026 Caleb B. Bragg. Text and original graphics are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> unless noted. The OPAL and SCALE marks are not covered by that license.</p>
+  <p>I built this site with AI as the production layer. I review every page before it goes live. Lab members: <a href="../members/">your tools are here</a>.</p></footer>
+<script src="door.js"></script>
+</body>
+</html>
