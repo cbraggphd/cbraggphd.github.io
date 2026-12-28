@@ -114,7 +114,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 svg text{font-family:var(--display);fill:var(--ink);font-size:13px}
 svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{fill:#fff}
 .dot{fill:var(--dot)}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
-.s-line{stroke:var(--line);stroke-width:2;fill:none}.s-ink{stroke:var(--ink);fill:none}.s-coral{stroke:var(--coral);fill:none}.s-mute{stroke:var(--mute);fill:none}
+.s-line{stroke:var(--line);stroke-width:2;fill:none}.s-ink{stroke:var(--ink);fill:none}.o-ink{stroke:var(--ink)}.s-coral{stroke:var(--coral);fill:none}.s-mute{stroke:var(--mute);fill:none}
 .peg{fill:var(--mute)}.wall{stroke:var(--line);stroke-width:2}.net{fill:var(--yel);opacity:.5}.bean{fill:var(--coral);stroke:var(--coral-ink)}
 .sq{fill:var(--coral);fill-opacity:.24;stroke:var(--coral);stroke-width:1.5}
 .rope{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.best{stroke:var(--ink);stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round}
@@ -243,7 +243,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
 </section>
 
 <footer>
-  <p>The Stat Fair is part of the <a href="https://opal.ccsu.edu/labbench/">OPAL Lab Bench</a>: practice for Psy 215 and Psy 210 with Dr. Caleb Bragg, Department of Psychological Science, Central Connecticut State University. Practice only. Nothing you do here is sent anywhere.</p>
+  <p>The Stat Fair is part of the <a href="https://opal.ccsu.edu/labbench/">OPAL Lab Bench</a>: practice for Psy 215 and Psy 210 with Dr. Caleb Bragg, Department of Psychological Science, Central Connecticut State University. Practice only. Nothing you do here is sent anywhere. There is also a <a href="middle/">version for grades 6 to 8</a>.</p>
   <p>&copy; 2026 Caleb B. Bragg. Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
 </footer>
 
@@ -422,9 +422,9 @@ G.striker={name:'The High Striker',short:'High Striker',sub:'the t test',
     const ay=H-24;s+=`<line class="s-ink" stroke-width="2" x1="${xa}" y1="${ay}" x2="${xb}" y2="${ay}"/>`;
     for(let v=Math.ceil(p.lo/10)*10;v<=p.hi;v+=10)s+=`<line class="s-ink" stroke-width="2" x1="${X(v)}" y1="${ay}" x2="${X(v)}" y2="${ay+5}"/><text x="${X(v)}" y="${ay+19}" text-anchor="middle">${v}</text>`;
     const tx=W-TW/2,base=H-34,top=62,Y=t=>base-Math.min(t/p.tc,1)*(base-top);this.geo={tx,Y};
-    s+=`<rect class="f-paper2 s-ink" stroke-width="2.5" x="${tx-12}" y="${top}" width="24" height="${base-top}"/><rect class="f-post" x="${tx-32}" y="${base}" width="64" height="16" rx="4"/>`;
+    s+=`<rect class="f-paper2 o-ink" stroke-width="2.5" x="${tx-12}" y="${top}" width="24" height="${base-top}"/><rect class="f-post" x="${tx-32}" y="${base}" width="64" height="16" rx="4"/>`;
     for(let t=.5;t<p.tc-.2;t+=.5)s+=`<line class="s-ink" stroke-width="2" x1="${tx-12}" y1="${Y(t)}" x2="${tx-(t%1?17:21)}" y2="${Y(t)}"/>`+(t%1?'':`<text x="${tx-25}" y="${Y(t)+5}" text-anchor="end">${t}</text>`);
-    s+=`<text class="b" x="${tx}" y="16" text-anchor="middle">bell: ${ti('t')} = ${f2(p.tc)}</text><g id="bell"${this.done&&p.pv<.05?' class="ring"':''}><path class="f-yel s-ink" stroke-width="2.5" d="M${tx-20} ${top}q0 -34 20 -34t20 34z"/><circle class="f-ink" cx="${tx}" cy="${top}" r="4"/></g>`;
+    s+=`<text class="b" x="${tx}" y="16" text-anchor="middle">bell: ${ti('t')} = ${f2(p.tc)}</text><g id="bell"${this.done&&p.pv<.05?' class="ring"':''}><path class="f-yel o-ink" stroke-width="2.5" d="M${tx-20} ${top}q0 -34 20 -34t20 34z"/><circle class="f-ink" cx="${tx}" cy="${top}" r="4"/></g>`;
     const at=this.done?Math.abs(p.t):0;s+=`<rect id="puck" class="f-coral" x="${tx-11}" y="${Y(at)-6}" width="22" height="12" rx="3"/>`;
     if(this.done)s+=`<text class="b" x="${tx+18}" y="${Math.max(Y(at)+5,top+14)}">${f2(Math.abs(p.t))}</text>`;
     return s},
