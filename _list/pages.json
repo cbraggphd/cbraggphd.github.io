@@ -29,7 +29,7 @@
   "path": "fair",
   "url": "https://cbraggphd.github.io/fair/",
   "title": "The Stat Fair (draft)",
-  "desc": "Unlisted draft for the Lab Bench: five guess-then-check games on the mean, standard error, the t test, Pearson r, and the regression line."
+  "desc": "Unlisted draft for the Lab Bench: nine guess-then-check games, from the mean and the standard deviation to chi-square, the t test, ANOVA, and regression."
  },
  {
   "group": "Personal site",
@@ -37,7 +37,7 @@
   "path": "fair/middle",
   "url": "https://cbraggphd.github.io/fair/middle/",
   "title": "The Stat Fair, grades 6 to 8 (draft)",
-  "desc": "Unlisted draft: the middle school edition, with games on the mean, probability, samples, scatter plots, and the line of best fit."
+  "desc": "Unlisted draft: the middle school edition, with nine games on the mean, box plots, probability, samples, scatter plots, and the line of best fit."
  },
  {
   "group": "Personal site",

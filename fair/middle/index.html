@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Stat Fair, grades 6 to 8</title>
-<meta name="description" content="Five carnival games about data and chance for grades 6 to 8: the mean, probability, samples, scatter plots, and the line of best fit. Guess first, then check. No sign-up, and nothing is collected.">
+<meta name="description" content="Nine carnival games about data and chance for grades 6 to 8: the mean, box plots, probability, samples, scatter plots, and the line of best fit. Guess first, then check. No sign-up, and nothing is collected.">
 <meta name="author" content="Caleb B. Bragg">
 <!-- Draft. Remove this line when the page goes live. -->
 <meta name="robots" content="noindex">
@@ -75,7 +75,7 @@ h1{font:400 clamp(2.9rem,9.4vw,6.2rem)/.92 var(--fair);letter-spacing:0;color:va
 
 /* ---- the lawn and the booth ---- */
 .lawn{background:linear-gradient(var(--grass),var(--grass2));color:#fff;padding:26px var(--pad) clamp(48px,6vw,80px)}
-.picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px;max-width:880px}
+.picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px;max-width:960px}
 .picker button{font:600 .98rem/1.15 var(--display);min-height:48px;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#1b1438;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .picker button small{display:block;font:400 .8rem var(--body);opacity:.8}
 .picker button[aria-pressed=true]{background:var(--yel);transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
@@ -96,6 +96,7 @@ h1{font:400 clamp(2.9rem,9.4vw,6.2rem)/.92 var(--fair);letter-spacing:0;color:va
 #ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:end}
 #ctl .wide{grid-column:1/-1}
 #ctl p{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
 .counter .btn{background:var(--yel);color:#1b1438;justify-self:start}
 .btn.two{padding:8px 18px;text-align:left}.btn.two small{display:block;font:400 .86rem var(--body)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
@@ -117,7 +118,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 /* the drawings */
 svg text{font-family:var(--display);fill:var(--ink);font-size:13px}
 svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{fill:#fff}
-.dot{fill:var(--dot)}.f-paper{fill:var(--paper)}.cell{fill:none;stroke:var(--line);stroke-width:1.5}.cell.hit{fill:var(--coral);stroke:var(--coral)}.cell.miss{fill:var(--line)}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
+.dot{fill:var(--dot)}.f-paper{fill:var(--paper)}.cell{fill:none;stroke:var(--line);stroke-width:1.5}.cell.hit{fill:var(--coral);stroke:var(--coral)}.cell.miss{fill:var(--line)}.cell.win{fill:var(--coral);fill-opacity:.3;stroke:var(--coral);stroke-width:2.5}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
 .s-line{stroke:var(--line);stroke-width:2;fill:none}.s-ink{stroke:var(--ink);fill:none}.o-ink{stroke:var(--ink)}.s-coral{stroke:var(--coral);fill:none}.s-mute{stroke:var(--mute);fill:none}
 .peg{fill:var(--mute)}.wall{stroke:var(--line);stroke-width:2}.net{fill:var(--yel);opacity:.5}.bean{fill:var(--coral);stroke:var(--coral-ink)}
 .sq{fill:var(--coral);fill-opacity:.24;stroke:var(--coral);stroke-width:1.5}
@@ -138,7 +139,7 @@ svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{f
 .card .btn{background:#1b1438;color:#fff}.card .btn.ghost{background:transparent;color:#1b1438}
 .card small{display:block;margin-top:12px;font-size:.92rem;line-height:1.4}
 .after h2{font-size:clamp(1.5rem,3vw,2rem)}
-.ribs{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center}
+.ribs{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px;text-align:center}
 .ribs svg{width:100%;max-width:74px;height:auto;display:block;margin:0 auto 4px}
 .ribs b{display:block;font:600 .9rem/1.2 var(--display)}.ribs span{font-size:.86rem;line-height:1.25;display:block;opacity:.92}
 .after .small{font-size:.94rem;opacity:.95}
@@ -164,7 +165,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
   #ctl{grid-template-columns:minmax(0,1fr)}#ctl .btn{justify-self:start}
   .body{border-width:6px}
 }
-@media(max-width:480px){.picker button{flex:1 1 30%;padding:8px 6px;font-size:.9rem}.picker small{display:none!important}.ribs{gap:2px}.ribs span{font-size:.8rem}.bar{padding-top:72px}}
+@media(max-width:480px){.picker button{flex:1 1 30%;padding:8px 6px;font-size:.9rem}.picker small{display:none!important}.ribs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}.ribs span{font-size:.8rem}.bar{padding-top:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.unspin,.ring{animation:none}#tilt{transition:none}}
 @media print{.hero svg,.picker,.snd{display:none}}
 </style>
@@ -188,7 +189,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
   <div class="copy">
     <p class="grades">Grades 6 to 8</p>
     <h1>The Stat Fair</h1>
-    <p><strong>Guess first. Then check.</strong> Five carnival games about data and chance. Make your best guess, and the booth shows you the math. No grades and no sign-up.</p>
+    <p><strong>Guess first. Then check.</strong> Nine carnival games about data and chance. Make your best guess, and the booth shows you the math. No grades and no sign-up.</p>
     <div class="row"><button class="btn hot" id="hplay" type="button">Play today&rsquo;s five</button><a class="btn" href="#midway">Pick a booth</a></div>
   </div>
 </header>
@@ -214,7 +215,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
       <ol id="drows"></ol>
       <p class="tot" id="dtot"></p>
       <div class="row"><button class="btn" id="dplay" type="button">Play today&rsquo;s five</button><button class="btn ghost" id="dcopy" type="button" hidden>Copy my result</button></div>
-      <small>One round at each booth. Everyone who plays today gets the same five puzzles, so you can compare with a friend. Your first try is the one that goes on the card.</small>
+      <small>Five of the nine booths, one round each. Everyone who plays today gets the same five puzzles, so you can compare with a friend. Your first try is the one that goes on the card.</small>
     </section>
     <section aria-labelledby="rbh">
       <h2 id="rbh">Ribbon board</h2>
@@ -233,10 +234,19 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
     <article><h3>The Balance Beam<small>Grade 6 · the mean (6.SP.A.3, 6.SP.B.5)</small></h3>
       <p><b>Students guess</b> where a row of dots balances. <b>Then they see</b> the mean worked out as a sum and a division, the median, and which way the plank tips. Lopsided sets show why the mean follows far-out values and the median does not.</p>
       <p><b>Tickets:</b> 5 within 0.3 of the mean, 3 within 0.8, 1 within 1.5, on a scale from 0 to 20.</p></article>
+    <article><h3>Box It Up<small>Grade 6 · box plots and the IQR (6.SP.B.4, 6.SP.B.5)</small></h3>
+      <p><b>Students guess</b> where the box of a box plot belongs by leaving a quarter of the dots outside on each side. <b>Then they see</b> the real box plot, with its quartiles, median, and interquartile range.</p>
+      <p><b>Tickets:</b> 5 if exactly a quarter of the dots are outside each edge, 3 if one dot is on the wrong side, 1 if two are.</p></article>
     <article><h3>The Prize Wheel<small>Grade 7 · probability (7.SP.C.6)</small></h3>
       <p><b>Students guess</b> how many of 20 to 120 spins will land on red. <b>Then they see</b> the expected count worked out, and the wheel&rsquo;s real spins landing near it but rarely on it.</p>
       <p><b>Tickets:</b> 5 for the expected count, 3 within 8% of the number of spins, 1 within 15%. The score is for the reasoning, not for the luck of the spins.</p></article>
-    <article><h3>The Bean Machine<small>Grade 7 · samples (7.SP.A.2)</small></h3>
+    <article><h3>Lucky Dice<small>Grade 7 · compound events (7.SP.C.8)</small></h3>
+      <p><b>Students guess</b> how many of 36, 72, or 180 rolls of two dice will do something, such as add up to 7. <b>Then they see</b> all 36 ways two dice can land, with the winning ways marked and a count of how often each came up.</p>
+      <p><b>Tickets:</b> 5 for the expected count, 3 within 8% of the number of rolls, 1 within 15%.</p></article>
+    <article><h3>The Jelly Bean Jar<small>Grade 7 · random samples (7.SP.A.1, 7.SP.A.2)</small></h3>
+      <p><b>Students guess</b> how many red beans are in a jar of 200 to 800 from a scoop of 20, 25, or 50. <b>Then they see</b> the proportion scaled up, and the true count, which the estimate comes close to but rarely matches.</p>
+      <p><b>Tickets:</b> 5 for the scaled-up estimate, 3 within 4% of the jar, 1 within 10%. The score is for the reasoning, not for matching the true count.</p></article>
+    <article><h3>The Bean Machine<small>Grade 7 · sample size (7.SP.A.2)</small></h3>
       <p><b>Students guess</b> how wide a net must be to catch the mean of 1 to 36 beans. <b>Then they see</b> the beans fall. Larger samples give means that wander less, so the net that works gets narrower.</p>
       <p><b>Tickets:</b> a catch pays 5 if the net is no more than 1.15 times the width that catches 19 of 20, 3 up to 1.6 times, 1 beyond that. A miss pays nothing.</p></article>
     <article><h3>Which Way?<small>Grade 8 · scatter plots (8.SP.A.1)</small></h3>
@@ -245,6 +255,9 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
     <article><h3>Ducks in a Row<small>Grade 8 · line of best fit (8.SP.A.2)</small></h3>
       <p><b>Students guess</b> the line of best fit by dragging its two ends, watching the misses as squares. <b>Then they see</b> the line that makes the squares smallest.</p>
       <p><b>Tickets:</b> 5 if the squares cover no more than 1.1 times the smallest possible area, 3 up to 1.35 times, 1 up to 1.8 times.</p></article>
+    <article><h3>The Fortune Teller<small>Grade 8 · predicting with a line (8.SP.A.3)</small></h3>
+      <p><b>Students guess</b> a value by reading it off a line of best fit. <b>Then they see</b> the path up to the line and across, and how far the real dots near there spread around the prediction.</p>
+      <p><b>Tickets:</b> 5 within 2% of the height of the plot, 3 within 5%, 1 within 10%.</p></article>
   </div>
 </section>
 
@@ -316,6 +329,12 @@ const pos=e=>{const b=svg.getBoundingClientRect();return[e.clientX-b.left,e.clie
 const drag=fn=>{let on=false;svg.onpointerdown=e=>{if(!live)return;on=true;svg.setPointerCapture(e.pointerId);fn(e)};svg.onpointermove=e=>{on&&live&&fn(e)};svg.onpointerup=svg.onpointercancel=()=>{on=false}};
 const tween=(ms,fn,done)=>{const my=tok,s=performance.now(),f=now=>{if(my!==tok)return;const t=clamp((now-s)/ms,0,1);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
 const G={};
+// tick marks at round numbers
+const ticks=(lo,hi,n=5)=>{const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),m=raw/p,st=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p,a=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)a.push(+v.toFixed(6));return a};
+// one face of a die
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const die=(cx,cy,n,z=30)=>`<rect class="f-paper o-ink" stroke-width="2" x="${cx-z/2}" y="${cy-z/2}" width="${z}" height="${z}" rx="${z*.2}"/>`+PIP[n].map(([a,b])=>`<circle class="f-ink" cx="${cx+a*z*.26}" cy="${cy+b*z*.26}" r="${z*.09}"/>`).join('');
+
 
 /* 1. The Balance Beam: the mean is the balance point (grade 6) */
 const WHO=['books read this summer','goals scored this season','free throws made out of 20','push-ups in one try','minutes to walk to school','text messages sent yesterday'];
@@ -389,7 +408,7 @@ G.wheel={name:'The Prize Wheel',short:'Prize Wheel',sub:'chance',btn:p=>`Spin it
 
 /* 3. The Bean Machine: bigger samples wander less (grade 7) */
 const ROWS=12,SIG=Math.sqrt(ROWS)/2;
-G.beans={name:'The Bean Machine',short:'Bean Machine',sub:'samples',
+G.beans={name:'The Bean Machine',short:'Bean Machine',sub:'sample size',
   ask:p=>p.n===1?'One bean will drop and bounce left or right at every peg. Set a net wide enough to catch the slot it lands in. A narrower net wins more tickets, if it catches.'
     :`${p.n} beans will drop. Set a net to catch their mean: the average of the slots they land in. A narrower net wins more tickets, if it catches.`,
   btn:p=>p.n===1?'Drop the bean':`Drop ${p.n} beans`,
@@ -490,8 +509,121 @@ G.ducks={name:'Ducks in a Row',short:'Ducks in a Row',sub:'line of best fit',btn
   lock(){const p=this.p,k=this.sse()/p.min,t=k<=1.1?5:k<=1.35?3:k<=1.8?1:0;
     return{t,head:HEAD[t],detail:`Your squares cover <strong>${num(k)} times</strong> the smallest area any straight line can get. The dotted line is the one that gets it. It is called the <strong>line of best fit</strong>. `+(p.r>0?'It climbs, so these ducks show a positive association.':'It falls, so these ducks show a negative association.')}}};
 
+/* 6. Box It Up: the middle half of the data (grade 6) */
+G.box={name:'Box It Up',short:'Box It Up',sub:'box plots',btn:'Lock it in',touch:'pan-y',
+  ask:p=>`Each dot is one student: ${p.what}. Set the gold box so it holds the middle half of the dots, with a quarter of them left outside on each side.`,
+  make(r){for(;;){const n=pick(r,[12,16,20]),shape=pick(r,['sym','right','left','two']),c=7+r()*6,v=[],q=n/4;
+      for(let i=0;i<n;i++){let x;
+        if(shape==='sym')x=c+3*norm(r);
+        else if(shape==='right')x=2-2.4*Math.log(r()*r()+1e-9);
+        else if(shape==='left')x=18+2.4*Math.log(r()*r()+1e-9);
+        else x=r()<.5?5+1.8*norm(r):14+1.8*norm(r);
+        v.push(clamp(Math.round(x),0,20))}
+      v.sort((a,b)=>a-b);if(v[q-1]===v[q]||v[3*q-1]===v[3*q])continue;
+      return{v,n,q,Q1:(v[q-1]+v[q])/2,Q3:(v[3*q-1]+v[3*q])/2,Mdn:(v[2*q-1]+v[2*q])/2,min:v[0],max:v[n-1],what:pick(r,WHO)}}},
+  start(){this.L=4;this.R=16},
+  height:w=>clamp(w*.5,300,380),
+  controls:()=>'<div class="wide pair"><div><label for="c1">Left edge at <output id="o1">4.0</output></label><input id="c1" type="range" min="0" max="20" step="0.5" value="4"></div><div><label for="c2">Right edge at <output id="o2">16.0</output></label><input id="c2" type="range" min="0" max="20" step="0.5" value="16"></div></div>',
+  bind(ctl,redraw){const a=ctl.querySelector('#c1'),b=ctl.querySelector('#c2'),show=()=>{a.value=this.L;b.value=this.R;ctl.querySelector('#o1').textContent=this.L.toFixed(1);ctl.querySelector('#o2').textContent=this.R.toFixed(1);redraw()},
+      set=(k,v)=>{v=clamp(Math.round(v*2)/2,0,20);if(k==='L')this.L=Math.min(v,this.R-.5);else this.R=Math.max(v,this.L+.5);show()};
+    a.oninput=()=>set('L',+a.value);b.oninput=()=>set('R',+b.value);
+    drag(e=>{const v=(pos(e)[0]-this.x0)/(this.x1-this.x0)*20;set(Math.abs(v-this.L)<=Math.abs(v-this.R)?'L':'R',v)})},
+  draw(W,H,rev){const p=this.p,x0=this.x0=32,x1=this.x1=W-32,X=v=>x0+v/20*(x1-x0),gy=H-96,r=Math.min(11,(x1-x0)/21/2-.7),cnt={};
+    let s=`<rect class="net" x="${X(this.L)}" y="14" width="${X(this.R)-X(this.L)}" height="${gy-14}"/><path class="s-ink" stroke-width="4" stroke-linecap="round" d="M${X(this.L)} 14V${gy}M${X(this.R)} 14V${gy}"/>`;
+    for(const v of p.v){const k=cnt[v]=(cnt[v]||0)+1;s+=`<circle class="dot" cx="${X(v)}" cy="${gy-r-(k-1)*2*r}" r="${r-.5}"/>`}
+    s+=`<line class="s-ink" stroke-width="3" x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
+    for(let v=0;v<=20;v++)s+=`<line class="s-ink" stroke-width="2" x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy+(v%5?4:7)}"/>`+(v%5?'':`<text x="${X(v)}" y="${gy+21}" text-anchor="middle">${v}</text>`);
+    if(rev){const y=gy+48;s+=`<path class="s-ink" stroke-width="2.5" d="M${X(p.min)} ${y}H${X(p.Q1)}M${X(p.Q3)} ${y}H${X(p.max)}M${X(p.min)} ${y-8}v16M${X(p.max)} ${y-8}v16"/><rect class="f-yel o-ink" stroke-width="2.5" x="${X(p.Q1)}" y="${y-13}" width="${X(p.Q3)-X(p.Q1)}" height="26"/><line class="s-ink" stroke-width="4" x1="${X(p.Mdn)}" y1="${y-13}" x2="${X(p.Mdn)}" y2="${y+13}"/>`
+      +`<text class="b" x="${clamp((X(p.Q1)+X(p.Q3))/2,134,W-134)}" y="${y+36}" text-anchor="middle">the real box: ${num(p.Q1)} to ${num(p.Q3)}, median ${num(p.Mdn)}</text>`}
+    return s},
+  lock(){const p=this.p,a=p.v.filter(x=>x<this.L).length,b=p.v.filter(x=>x>this.R).length,miss=Math.abs(a-p.q)+Math.abs(b-p.q),t=miss===0?5:miss===1?3:miss===2?1:0;
+    return{t,head:HEAD[t],detail:`The box in a box plot holds the middle half of the data. With ${p.n} dots, that leaves ${p.q} outside on each side. Your box left ${a} on the left and ${b} on the right. The real box runs from <strong>${num(p.Q1)} to ${num(p.Q3)}</strong>, and the line inside it is the median, ${num(p.Mdn)}. The box is ${num(p.Q3-p.Q1)} wide. That width is called the interquartile range, or IQR, and it tells you how spread out the middle of the data is.`}}};
+
+/* 7. Lucky Dice: counting every way two dice can land (grade 7) */
+const EV=[['add up to 7',(a,b)=>a+b===7],['come up doubles',(a,b)=>a===b],['add up to 10 or more',(a,b)=>a+b>=10],['add up to 4 or less',(a,b)=>a+b<=4],['add up to 8',(a,b)=>a+b===8],
+  ['show at least one 6',(a,b)=>a===6||b===6],['show two even numbers',(a,b)=>a%2===0&&b%2===0],['add up to an odd number',(a,b)=>(a+b)%2===1],['add up to 11 or 12',(a,b)=>a+b>=11],['show two different numbers',(a,b)=>a!==b]];
+G.dice={name:'Lucky Dice',short:'Lucky Dice',sub:'two dice',btn:p=>`Roll ${p.N} times`,
+  ask:p=>`Two dice, rolled ${p.N} times. About how many of those rolls will ${p.t}?`,
+  make(r){const e=pick(r,EV),N=36*pick(r,[1,2,5]),win=[],cnt=Array(36).fill(0),rolls=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)win.push(e[1](b,a));
+    let hits=0;for(let i=0;i<N;i++){const k=Math.floor(r()*36);rolls.push(k);cnt[k]++;if(win[k])hits++}const c=win.filter(Boolean).length;
+    return{t:e[0],N,win,cnt,rolls,hits,c,E:N*c/36}},
+  start(){this.g=Math.round(this.p.N/2)},
+  geom(W){const wide=W>=560,cs=Math.min(46,wide?44:(W-84)/6),gx=wide?70:(W-6*cs)/2+26,gy=58;return{wide,cs,gx,gy,tx:wide?gx+6*cs+40:gx-30,ty:wide?gy+40:gy+6*cs+34}},
+  height(W){const g=this.geom(W);return Math.round(g.wide?g.gy+6*g.cs+20:g.ty+62)},
+  controls(p){return`<div><label for="c1">Your guess: <output id="o1"></output> of ${p.N}</label><input id="c1" type="range" min="0" max="${p.N}" step="1" value="${Math.round(p.N/2)}"></div>`},
+  bind(ctl){const s=ctl.querySelector('#c1'),o=ctl.querySelector('#o1'),set=()=>{this.g=+s.value;o.textContent=this.g};s.oninput=set;set()},
+  draw(W,H,rev){const p=this.p,{cs,gx,gy,tx,ty}=this.geom(W);let s=`<text class="b" x="${gx+3*cs}" y="14" text-anchor="middle">first die</text><text class="b" transform="translate(${gx-50},${gy+3*cs}) rotate(-90)" text-anchor="middle">second die</text>`;
+    for(let i=0;i<6;i++)s+=die(gx+cs*(i+.5),gy-20,i+1,Math.min(26,cs*.62))+die(gx-22,gy+cs*(i+.5),i+1,Math.min(26,cs*.62));
+    for(let k=0;k<36;k++){const x=gx+(k%6)*cs,y=gy+Math.floor(k/6)*cs;s+=`<rect class="cell${rev&&p.win[k]?' win':''}" data-k="${k}" x="${x+2}" y="${y+2}" width="${cs-4}" height="${cs-4}" rx="5"/><text class="t14 b" data-n="${k}" x="${x+cs/2}" y="${y+cs/2+5}" text-anchor="middle">${this.done?p.cnt[k]||'':''}</text>`}
+    s+=`<text class="t14 b" id="tl" x="${tx}" y="${ty}">${this.done?`${p.hits} of ${p.N} rolls did it`:`${p.N} rolls to go`}</text>`;
+    if(rev)s+=`<text x="${tx}" y="${ty+24}">Red squares: the ${p.c} ways that win.</text><text x="${tx}" y="${ty+44}">Numbers: how often each way came up.</text>`;
+    return s},
+  lock(){const p=this.p,e=Math.abs(this.g-p.E),t=e<=.5?5:e/p.N<=.08?3:e/p.N<=.15?1:0,sd=Math.sqrt(p.N*p.c/36*(1-p.c/36)),off=Math.abs(p.hits-p.E),m=p.N/36;
+    let s=`Two dice can land 36 ways: 6 for the first die times 6 for the second. ${p.c} of those 36 ways ${p.t}, so it should happen about ${p.c} times in every 36 rolls. `+(m>1?`${p.N} rolls is ${m} lots of 36, and ${m} &times; ${p.c} = <strong>${p.E}</strong>. `:`That makes <strong>${p.E}</strong>. `)+`You said ${this.g}. This time it happened ${p.hits} ${p.hits===1?'time':'times'}. `;
+    s+=off===0?'That matches the math exactly, which does not happen often.':off>2*sd?'That is farther from the math than usual. Unusual runs happen too.':'Chance almost never hits the exact number, but it stays close.';
+    return{t,head:HEAD[t],detail:s}},
+  animate(svg,done){const p=this.p,tx=[...svg.querySelectorAll('[data-n]')],tl=svg.querySelector('#tl'),cnt=Array(36).fill(0);let shown=0,hits=0;
+    tween(Math.min(2000,500+p.N*12),t=>{const upto=Math.round(t*p.N);while(shown<upto){const k=p.rolls[shown++];cnt[k]++;tx[k].textContent=cnt[k];if(p.win[k])hits++;if(shown%5===0)sfx.plink()}tl.textContent=`${hits} of ${shown} rolls did it`},
+      ()=>{const my=tok;setTimeout(()=>my===tok&&done(),350)})}};
+
+/* 8. The Jelly Bean Jar: a sample stands in for the whole jar (grade 7) */
+const BEAN=['#ffc93c','#8fd0ea','#b9a9e0'];
+G.jar={name:'The Jelly Bean Jar',short:'Jelly Bean Jar',sub:'sampling',btn:'Lock it in',
+  ask:p=>`The jar holds ${p.T} jelly beans. You shook it up and scooped out ${p.s} without looking. ${p.k} of them ${p.k===1?'is':'are'} red. About how many red beans are in the whole jar?`,
+  make(r){const T=pick(r,[200,300,400,500,600,800]),K=Math.round(T*(.1+r()*.5)),s=pick(r,[20,25,50]),scoop=[];let k=0,left=K;
+    for(let i=0;i<s;i++){const red=r()<left/(T-i);if(red){k++;left--}scoop.push(red?-1:Math.floor(r()*3))}
+    const flag=Array(T).fill(false).map((_,i)=>i<K);for(let i=T-1;i>0;i--){const j=Math.floor(r()*(i+1));[flag[i],flag[j]]=[flag[j],flag[i]]}
+    return{T,K,s,k,scoop,E:k/s*T,beans:flag.map(f=>[r(),r(),Math.round(r()*180),f?-1:Math.floor(r()*3)])}},
+  start(){this.g=this.p.T/2},
+  geom(W){const p=this.p,wide=W>=560,jw=wide?210:170,jh=wide?270:210,jx=wide?40:(W-jw)/2,jy=42,cols=p.s===50?10:5,sp=wide?30:Math.min(30,(W-40)/10),tw=cols*sp+20,rows=p.s/cols,tx=wide?jx+jw+60:(W-tw)/2,ty=wide?80:jy+jh+68;return{wide,jw,jh,jx,jy,cols,sp,tw,rows,tx,ty}},
+  height(W){const g=this.geom(W);return Math.round(g.wide?g.jy+g.jh+46:g.ty+g.rows*g.sp+34)},
+  controls(p){return`<div><label for="c1">Your guess: <output id="o1"></output> red beans</label><input id="c1" type="range" min="0" max="${p.T}" step="${p.T/100}" value="${p.T/2}"></div>`},
+  bind(ctl){const s=ctl.querySelector('#c1'),o=ctl.querySelector('#o1'),set=()=>{this.g=+s.value;o.textContent=this.g};s.oninput=set;set()},
+  draw(W,H,rev){const p=this.p,{jw,jh,jx,jy,cols,sp,tw,rows,tx,ty}=this.geom(W),rx=clamp(Math.sqrt(jw*jh*.86/p.T)*.62,4,9),col=c=>c<0?'var(--coral)':BEAN[c];
+    let s=`<rect class="f-post" x="${jx+jw*.2}" y="${jy-34}" width="${jw*.6}" height="22" rx="6"/><rect class="f-paper2 o-ink" stroke-width="3" x="${jx+jw*.26}" y="${jy-14}" width="${jw*.48}" height="22"/><rect class="f-paper2 o-ink" stroke-width="3" x="${jx}" y="${jy}" width="${jw}" height="${jh}" rx="26"/>`;
+    for(const[u,v,a,c]of p.beans){const x=(jx+12+u*(jw-24)).toFixed(1),y=(jy+jh-10-v*(jh*.84)).toFixed(1);s+=`<ellipse cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${(rx*.66).toFixed(1)}" fill="${col(c)}" stroke="#1b1438" stroke-width=".8" transform="rotate(${a} ${x} ${y})"/>`}
+    s+=`<text class="b" x="${jx+jw/2}" y="${jy+jh+24}" text-anchor="middle">${rev?`really in the jar: ${p.K} red`:`${p.T} beans in the jar`}</text>`;
+    s+=`<text class="t14 b" x="${tx}" y="${ty-12}">Your scoop: ${p.s} beans, ${p.k} red</text><rect class="f-paper2" x="${tx}" y="${ty}" width="${tw}" height="${rows*sp+14}" rx="12"/>`;
+    p.scoop.forEach((c,i)=>{const x=tx+10+sp*(i%cols+.5),y=ty+7+sp*(Math.floor(i/cols)+.5);s+=`<ellipse cx="${x}" cy="${y}" rx="${sp*.38}" ry="${sp*.26}" fill="${col(c)}" stroke="#1b1438" stroke-width="1.4" transform="rotate(${(i*47)%60-30} ${x} ${y})"/>`});
+    return s},
+  lock(){const p=this.p,e=Math.abs(this.g-p.E),t=e<=p.T*.005?5:e/p.T<=.04?3:e/p.T<=.1?1:0,pct=num(p.k/p.s*100);
+    return{t,head:HEAD[t],detail:`${p.k} of the ${p.s} beans in your scoop were red. That is ${pct}% of the scoop, so about ${pct}% of the whole jar should be red too. ${pct}% of ${p.T} is <strong>${num(p.E)}</strong>. You said ${this.g}. Then we counted the whole jar, and it really has ${p.K} red beans. A fair scoop gets you close to the truth, but not exactly on it. A bigger scoop usually gets you closer.`}}};
+
+/* 9. The Fortune Teller: using the line of best fit to predict (grade 8) */
+const FT=[{x:'days since planting',y:'height of the plant (cm)',X:[0,30],b:[.7,1.1],a:[2,6],s:2.2,q:v=>`about how tall will a plant be ${v} days after planting?`,u:'cm'},
+  {x:'hours of practice',y:'free throws made out of 50',X:[0,20],b:[1.2,1.8],a:[8,14],s:3,q:v=>`about how many free throws will a player make after ${v} hours of practice?`,u:'free throws'},
+  {x:'temperature outside (\u00b0F)',y:'cups of hot cocoa sold',X:[30,90],b:[-1.1,-.7],a:[115,128],s:6,q:v=>`about how many cups of hot cocoa will sell on a ${v}\u00b0 day?`,u:'cups'},
+  {x:'age of a phone (years)',y:'hours the battery lasts',X:[0,6],b:[-2.4,-1.6],a:[20,24],s:1.3,q:v=>`about how many hours will the battery last in a phone that is ${v} years old?`,u:'hours'}];
+G.fortune={name:'The Fortune Teller',short:'Fortune Teller',sub:'predicting',btn:'Lock it in',touch:'pan-x',
+  ask:p=>`Made-up data. The red line is the line of best fit. Use it to predict: ${p.c.q(p.xq)} Slide the red marker up or down.`,
+  make(r){const c=pick(r,FT),[x0,x1]=c.X,R=x1-x0,n=20+Math.floor(r()*12),b0=c.b[0]+r()*(c.b[1]-c.b[0]),a0=c.a[0]+r()*(c.a[1]-c.a[0]),pts=[];
+    for(let i=0;i<n;i++){const x=Math.round((x0+r()*R)*2)/2;pts.push([x,Math.max(0,a0+b0*x+c.s*norm(r))])}
+    const ls=fit(pts),xq=Math.round(x0+(.15+r()*.7)*R),yhat=ls.a+ls.b*xq,ys=pts.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.1,near=pts.filter(q=>Math.abs(q[0]-xq)<=R*.1).map(q=>q[1]);
+    return{c,pts,a:ls.a,b:ls.b,xq,yhat,xlo:x0,xhi:x1,ylo:Math.max(0,lo-pad),yhi:hi+pad,near}},
+  start(){const p=this.p;this.g=p.b>0?p.ylo+(p.yhi-p.ylo)*.08:p.yhi-(p.yhi-p.ylo)*.08},
+  height:w=>clamp(w*.6,320,430),
+  controls(p){return`<div><label for="c1">Your prediction: <output id="o1"></output> ${p.c.u}</label><input id="c1" type="range" min="${p.ylo}" max="${p.yhi}" step="${(p.yhi-p.ylo)/200}" value="${p.ylo}"></div>`},
+  bind(ctl,redraw){const p=this.p,s=ctl.querySelector('#c1'),set=v=>{this.g=clamp(v,p.ylo,p.yhi);s.value=this.g;ctl.querySelector('#o1').textContent=num(this.g);redraw()};
+    s.oninput=()=>set(+s.value);drag(e=>set(p.ylo+(1-(pos(e)[1]-this.geo.T)/this.geo.ph)*(p.yhi-p.ylo)));set(this.g)},
+  draw(W,H,rev){const p=this.p,L=56,T=16,pw=W-L-14,ph=H-T-48,X=v=>L+(v-p.xlo)/(p.xhi-p.xlo)*pw,Y=v=>T+ph-(v-p.ylo)/(p.yhi-p.ylo)*ph,r=W<480?4:5,f=x=>p.a+p.b*x;this.geo={T,ph};
+    let s=`<rect class="f-paper2" x="${L}" y="${T}" width="${pw}" height="${ph}" rx="8"/>`;
+    for(const v of ticks(p.xlo,p.xhi))s+=`<line class="s-line" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}"/><text x="${X(v)}" y="${T+ph+17}" text-anchor="middle">${v}</text>`;
+    for(const v of ticks(p.ylo,p.yhi))s+=`<line class="s-line" x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    s+=`<text class="b" x="${L+pw/2}" y="${H-8}" text-anchor="middle">${esc(p.c.x)}</text><text class="b" transform="translate(13,${T+ph/2}) rotate(-90)" text-anchor="middle">${esc(p.c.y)}</text>`;
+    s+=p.pts.map(([u,v])=>`<circle class="dot" opacity=".85" cx="${X(u).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}"/>`).join('');
+    const q=[(p.ylo-p.a)/p.b,(p.yhi-p.a)/p.b].sort((x,y)=>x-y),u1=Math.max(p.xlo,q[0]),u2=Math.min(p.xhi,q[1]);
+    s+=`<line class="s-coral" stroke-width="4" stroke-linecap="round" x1="${X(u1)}" y1="${Y(f(u1))}" x2="${X(u2)}" y2="${Y(f(u2))}"/><line class="s-ink" stroke-width="2" stroke-dasharray="5 5" x1="${X(p.xq)}" y1="${T}" x2="${X(p.xq)}" y2="${T+ph}"/>`;
+    if(rev)s+=`<path class="s-ink" stroke-width="3" d="M${X(p.xq)} ${T+ph}V${Y(p.yhat)}H${L}"/><circle class="f-paper o-ink" stroke-width="3" cx="${X(p.xq)}" cy="${Y(p.yhat)}" r="9"/>`;
+    const mx=X(p.xq),my=Y(this.g);return s+`<path class="f-coral o-ink" stroke-width="2" d="M${mx} ${my-11}l9 11l-9 11l-9-11z"/>`},
+  lock(){const p=this.p,e=Math.abs(this.g-p.yhat)/(p.yhi-p.ylo),t=e<=.02?5:e<=.05?3:e<=.1?1:0;
+    let s=`Find ${p.xq} along the bottom, go straight up to the line, then straight across to the side: about <strong>${num(p.yhat)} ${p.c.u}</strong>. You said ${num(this.g)}. `;
+    if(p.near.length>1)s+=`The real dots near there run from ${num(Math.min(...p.near))} to ${num(Math.max(...p.near))}, so a prediction from a line is a best guess, not a promise.`;
+    return{t,head:HEAD[t],detail:s}}};
+
 /* ---------- running a round ---------- */
-const ORDER=['beam','wheel','beans','sorter','ducks'];
+const ORDER=['beam','box','wheel','dice','jar','beans','sorter','ducks','fortune'];
+const todays=()=>{const r=mul(hash('m/'+today()+'/pick')),a=ORDER.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5).sort((x,y)=>ORDER.indexOf(x)-ORDER.indexOf(y))};
+let dList=[];
 const practice=()=>mode==='daily'&&S.daily&&S.daily.date===today();
 const tier=n=>n>=8?3:n>=5?2:n>=3?1:0;
 function redraw(){const g=G[cur],W=field.clientWidth;if(!W)return;const H=Math.round(g.height(W));svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -509,11 +641,11 @@ function show(o){let note='';
   if(mode==='daily')dScores[dIdx]=o.t;save();
   $('rt').innerHTML=[0,1,2,3,4].map(i=>`<i${i<o.t?' class="on"':''}></i>`).join('')+`<b>${o.t?'+'+o.t+(o.t===1?' ticket':' tickets'):'No tickets'}</b>`;
   $('rh').textContent=o.head;$('rd').innerHTML=o.detail+note;
-  $('next').textContent=mode!=='daily'?'Next round':dIdx<4?'Next booth: '+G[ORDER[dIdx+1]].name:'See my card';
+  $('next').textContent=mode!=='daily'?'Next round':dIdx<4?'Next booth: '+G[dList[dIdx+1]].name:'See my card';
   $('res').hidden=false;$('next').focus({preventScroll:true});o.t?sfx.win(o.t):sfx.thud();hud()}
-$('next').onclick=()=>{if(mode!=='daily')return round();if(++dIdx<5){cur=ORDER[dIdx];return round()}
-  if(!practice()){S.daily={date:today(),scores:dScores.slice()};save()}mode='free';round();$('daily').scrollIntoView({block:'center'});$('dh').focus({preventScroll:true})};
-function daily(){mode='daily';dIdx=0;dScores=[];cur=ORDER[0];round();$('midway').scrollIntoView();$('gname').tabIndex=-1;$('gname').focus({preventScroll:true})}
+$('next').onclick=()=>{if(mode!=='daily')return round();if(++dIdx<5){cur=dList[dIdx];return round()}
+  if(!practice()){S.daily={date:today(),ids:dList.slice(),scores:dScores.slice()};save()}mode='free';round();$('daily').scrollIntoView({block:'center'});$('dh').focus({preventScroll:true})};
+function daily(){mode='daily';dIdx=0;dScores=[];dList=todays();cur=dList[0];round();$('midway').scrollIntoView();$('gname').tabIndex=-1;$('gname').focus({preventScroll:true})}
 $('hplay').onclick=$('dplay').onclick=daily;
 
 /* ---------- tickets, today's card, ribbons ---------- */
@@ -523,11 +655,11 @@ function hud(){$('stub').textContent=S.tix+(S.tix===1?' ticket':' tickets');
   $('mode').textContent=mode==='daily'?`Today\u2019s five \u00b7 ${dIdx+1} of 5`+(practice()?' \u00b7 practice':''):'Free play';
   for(const b of $('picker').children)b.setAttribute('aria-pressed',b.dataset.g===cur);
   $('ribs').innerHTML=ORDER.map(id=>{const n=S.best[id]||0,t=tier(n);return`<li>${ROS(['','#fff','var(--coral)','var(--blue)'][t],t)}<b>${G[id].short}</b><span>${t?['','White','Red','Blue'][t]+' ribbon':'No ribbon yet'}</span><span>best run: ${n}</span></li>`}).join('');
-  const d=S.daily&&S.daily.date===today()?S.daily:null;
+  const d=S.daily&&S.daily.date===today()?S.daily:null,ids=d?d.ids||ORDER.slice(0,5):todays();
   $('dday').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  $('drows').innerHTML=ORDER.map((id,i)=>`<li><span>${G[id].name}</span><span>${d?d.scores[i]+' of 5':'\u2014'}</span></li>`).join('');
+  $('drows').innerHTML=ids.map((id,i)=>`<li><span>${G[id].name}</span><span>${d?d.scores[i]+' of 5':'\u2014'}</span></li>`).join('');
   $('dtot').textContent=d?sum(d.scores)+' of 25 tickets':'Not played yet today';$('dplay').textContent=d?'Play them again for practice':'Play today\u2019s five';$('dcopy').hidden=!d}
-$('dcopy').onclick=async()=>{const d=S.daily,t=`Stat Fair (grades 6 to 8), ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${sum(d.scores)} of 25 tickets. `+ORDER.map((id,i)=>G[id].short+' '+d.scores[i]).join(', ')+'.';
+$('dcopy').onclick=async()=>{const d=S.daily,t=`Stat Fair (grades 6 to 8), ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${sum(d.scores)} of 25 tickets. `+(d.ids||ORDER.slice(0,5)).map((id,i)=>G[id].short+' '+d.scores[i]).join(', ')+'.';
   let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
   $('dcopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>$('dcopy').textContent='Copy my result',2000)};
 $('reset').onclick=()=>{if(confirm('Clear your tickets, ribbons, and today\u2019s card from this browser?')){S={tix:0,best:{},run:{},sound:S.sound,daily:null};save();hud()}};

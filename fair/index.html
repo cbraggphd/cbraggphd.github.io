@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Stat Fair · OPAL Lab Bench</title>
-<meta name="description" content="Five games for the Estimation Habit: guess by eye, then check the numbers. The mean, standard error, the t test, Pearson r, and the regression line. Practice only; nothing is graded.">
+<meta name="description" content="Nine games for the Estimation Habit: guess by eye, then check the numbers. The mean, the standard deviation, standard error, chi-square, the t test, ANOVA, Pearson r, and regression. Practice only; nothing is graded.">
 <meta name="author" content="Caleb B. Bragg">
 <!-- Draft. Remove this line when the page goes live. -->
 <meta name="robots" content="noindex">
@@ -72,7 +72,7 @@ h1{font:400 clamp(2.9rem,9.4vw,6.2rem)/.92 var(--fair);letter-spacing:0;color:va
 
 /* ---- the lawn and the booth ---- */
 .lawn{background:linear-gradient(var(--grass),var(--grass2));color:#fff;padding:26px var(--pad) clamp(48px,6vw,80px)}
-.picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px;max-width:880px}
+.picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px;max-width:960px}
 .picker button{font:600 .98rem/1.15 var(--display);min-height:48px;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#1b1438;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .picker button small{display:block;font:400 .8rem var(--body);opacity:.8}
 .picker button[aria-pressed=true]{background:var(--yel);transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
@@ -93,6 +93,7 @@ h1{font:400 clamp(2.9rem,9.4vw,6.2rem)/.92 var(--fair);letter-spacing:0;color:va
 #ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:end}
 #ctl .wide{grid-column:1/-1}
 #ctl p{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
 .counter .btn{background:var(--yel);color:#1b1438;justify-self:start}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:rgba(255,255,255,.35)}
@@ -113,7 +114,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 /* the drawings */
 svg text{font-family:var(--display);fill:var(--ink);font-size:13px}
 svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{fill:#fff}
-.dot{fill:var(--dot)}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
+.dot{fill:var(--dot)}.f-paper{fill:var(--paper)}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
 .s-line{stroke:var(--line);stroke-width:2;fill:none}.s-ink{stroke:var(--ink);fill:none}.o-ink{stroke:var(--ink)}.s-coral{stroke:var(--coral);fill:none}.s-mute{stroke:var(--mute);fill:none}
 .peg{fill:var(--mute)}.wall{stroke:var(--line);stroke-width:2}.net{fill:var(--yel);opacity:.5}.bean{fill:var(--coral);stroke:var(--coral-ink)}
 .sq{fill:var(--coral);fill-opacity:.24;stroke:var(--coral);stroke-width:1.5}
@@ -134,7 +135,7 @@ svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{f
 .card .btn{background:#1b1438;color:#fff}.card .btn.ghost{background:transparent;color:#1b1438}
 .card small{display:block;margin-top:12px;font-size:.92rem;line-height:1.4}
 .after h2{font-size:clamp(1.5rem,3vw,2rem)}
-.ribs{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center}
+.ribs{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px;text-align:center}
 .ribs svg{width:100%;max-width:74px;height:auto;display:block;margin:0 auto 4px}
 .ribs b{display:block;font:600 .9rem/1.2 var(--display)}.ribs span{font-size:.86rem;line-height:1.25;display:block;opacity:.92}
 .after .small{font-size:.94rem;opacity:.95}
@@ -160,7 +161,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
   #ctl{grid-template-columns:minmax(0,1fr)}#ctl .btn{justify-self:start}
   .body{border-width:6px}
 }
-@media(max-width:480px){.picker button{flex:1 1 30%;padding:8px 6px;font-size:.9rem}.picker small{display:none!important}.ribs{gap:2px}.ribs span{font-size:.8rem}.bar{padding-top:72px}}
+@media(max-width:480px){.picker button{flex:1 1 30%;padding:8px 6px;font-size:.9rem}.picker small{display:none!important}.ribs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}.ribs span{font-size:.8rem}.bar{padding-top:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.unspin,.ring{animation:none}#tilt{transition:none}}
 @media print{.hero svg,.picker,.snd{display:none}}
 </style>
@@ -183,7 +184,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
   </div>
   <div class="copy">
     <h1>The Stat Fair</h1>
-    <p><strong>Guess, then check.</strong> Five games for the Estimation Habit. You call it by eye, then the booth runs the numbers and shows you how close you were. Nothing here is graded.</p>
+    <p><strong>Guess, then check.</strong> Nine games for the Estimation Habit. You call it by eye, then the booth runs the numbers and shows you how close you were. Nothing here is graded.</p>
     <div class="row"><button class="btn hot" id="hplay" type="button">Play today&rsquo;s five</button><a class="btn" href="#midway">Pick a booth</a></div>
   </div>
 </header>
@@ -209,7 +210,7 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
       <ol id="drows"></ol>
       <p class="tot" id="dtot"></p>
       <div class="row"><button class="btn" id="dplay" type="button">Play today&rsquo;s five</button><button class="btn ghost" id="dcopy" type="button" hidden>Copy my result</button></div>
-      <small>One round at each booth. Everyone who plays today gets the same five puzzles, so you can compare with a classmate. Your first try is the one that goes on the card.</small>
+      <small>Five of the nine booths, one round each. Everyone who plays today gets the same five puzzles, so you can compare with a classmate. Your first try is the one that goes on the card.</small>
     </section>
     <section aria-labelledby="rbh">
       <h2 id="rbh">Ribbon board</h2>
@@ -227,18 +228,30 @@ footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.
     <article><h3>The Balance Beam<small>Psy 215 week 3 · Psy 210 lab 2</small></h3>
       <p><b>You guess</b> where a pile of weights balances. <b>Then you see</b> the mean, the median, and which way the plank tips. Skewed piles and outliers show why the mean follows the tail and the median does not.</p>
       <p><b>Tickets:</b> 5 within 1 point of the mean, 3 within 3, 1 within 6.</p></article>
+    <article><h3>The Ring Toss<small>Psy 215 week 3 · Psy 210 lab 2</small></h3>
+      <p><b>You guess</b> the standard deviation by stretching a band out from the mean. <b>Then you see</b> <i>SD</i> and how many dots a band that wide really holds: about two thirds in a bell-shaped pile.</p>
+      <p><b>Tickets:</b> 5 within 8% of <i>SD</i>, 3 within 20%, 1 within 35%.</p></article>
     <article><h3>The Bean Machine<small>Psy 215 week 5 · Psy 210 lab 5</small></h3>
       <p><b>You guess</b> how wide a net must be to catch the average of 1, 4, 9, 16, 25, or 36 beans. <b>Then you see</b> the beans fall and the standard error, <i>SD</i> / &radic;<i>n</i>. The net that works shrinks as the sample grows.</p>
       <p><b>Tickets:</b> a catch pays 5 if the net is no more than 1.15 times the 95% width, 3 up to 1.6 times, 1 beyond that. A miss pays nothing.</p></article>
+    <article><h3>Loaded Dice<small>Psy 215 week 7 · Psy 210 lab 6</small></h3>
+      <p><b>You guess</b> whether a die is fair from 30 to 240 rolls. <b>Then you see</b> the chi-square goodness-of-fit test: observed against expected, the sum of the squared misses, and the cutoff for 5 degrees of freedom.</p>
+      <p><b>Tickets:</b> 5 for the right call. Results with <i>p</i> between .025 and .10 are left out.</p></article>
     <article><h3>The High Striker<small>Psy 215 week 10 · Psy 210 lab 9</small></h3>
       <p><b>You guess</b> whether two groups differ at <i>p</i> &lt; .05. <b>Then you see</b> the independent-samples <i>t</i> test: the difference, its standard error, <i>t</i>, <i>p</i>, and Cohen&rsquo;s <i>d</i>. Equal group sizes, equal variances assumed, two-tailed.</p>
       <p><b>Tickets:</b> 5 for the right call. Results with <i>p</i> between .025 and .10 are left out, so the answer never turns on a hair.</p></article>
+    <article><h3>The Derby<small>Psy 215 week 11 · Psy 210 lab 10</small></h3>
+      <p><b>You guess</b> whether three or four groups differ. <b>Then you see</b> the one-way ANOVA: the two mean squares, the <i>F</i> ratio as between-group over within-group variability, <i>p</i>, and &eta;&sup2;.</p>
+      <p><b>Tickets:</b> 5 for the right call. Results with <i>p</i> between .025 and .10 are left out.</p></article>
     <article><h3>The Guesser<small>Psy 215 week 13 · Psy 210 lab 12</small></h3>
       <p><b>You guess</b> Pearson <i>r</i> from a scatterplot. <b>Then you see</b> the real <i>r</i> and the line through the cloud.</p>
       <p><b>Tickets:</b> 5 within .05, 3 within .10, 1 within .20.</p></article>
     <article><h3>Ducks in a Row<small>Psy 215 weeks 13 and 14 · Psy 210 lab 13</small></h3>
       <p><b>You guess</b> the line of best fit by dragging its two ends. The squares are the squared misses. <b>Then you see</b> the least-squares line, the one Excel&rsquo;s trendline and SPSS&rsquo;s regression draw.</p>
       <p><b>Tickets:</b> 5 if your squares total no more than 1.05 times the smallest possible, 3 up to 1.2 times, 1 up to 1.5 times.</p></article>
+    <article><h3>The Fortune Teller<small>Psy 215 week 14 · Psy 210 lab 13</small></h3>
+      <p><b>You guess</b> the predicted value for a given <i>X</i> from the regression equation, with the line hidden. <b>Then you see</b> the arithmetic and the line. One round in five asks about an <i>X</i> beyond the data, and the feedback says so.</p>
+      <p><b>Tickets:</b> 5 within 2% of the height of the plot, 3 within 5%, 1 within 10%.</p></article>
   </div>
 </section>
 
@@ -295,6 +308,10 @@ const bcf=(a,b,x)=>{let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<1e-30?1e-30:d);le
     aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+m2+1));d=1+aa*d;d=1/(Math.abs(d)<1e-30?1e-30:d);c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h};
 const ibeta=(a,b,x)=>{if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b};
 const pT=(t,df)=>ibeta(df/2,.5,df/(df+t*t));
+const gamq=(a,x)=>{if(x<=0)return 1;if(x<a+1){let ap=a,d=1/a,s=d;for(let n=0;n<400;n++){ap++;d*=x/ap;s+=d;if(Math.abs(d)<Math.abs(s)*1e-13)break}return 1-s*Math.exp(-x+a*Math.log(x)-lgam(a))}
+  let b=x+1-a,c=1e30,d=1/b,h=d;for(let i=1;i<400;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-30)d=1e-30;c=b+an/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break}return Math.exp(-x+a*Math.log(x)-lgam(a))*h};
+const pChi=(x,df)=>gamq(df/2,x/2),pF=(F,d1,d2)=>ibeta(d2/2,d1/2,d2/(d2+d1*F));
+const fCrit=(d1,d2)=>{let lo=1,hi=40;for(let i=0;i<60;i++){const m=(lo+hi)/2;pF(m,d1,d2)>.05?lo=m:hi=m}return(lo+hi)/2};
 const tCrit=df=>{let lo=1.9,hi=13;for(let i=0;i<60;i++){const m=(lo+hi)/2;pT(m,df)>.05?lo=m:hi=m}return(lo+hi)/2};
 // APA: two decimals; no leading zero on r and p; a real minus sign
 const f2=x=>{const s=Math.abs(x).toFixed(2);return(x<0&&+s>0?'\u2212':'')+s};
@@ -322,6 +339,12 @@ const pos=e=>{const b=svg.getBoundingClientRect();return[e.clientX-b.left,e.clie
 const drag=fn=>{let on=false;svg.onpointerdown=e=>{if(!live)return;on=true;svg.setPointerCapture(e.pointerId);fn(e)};svg.onpointermove=e=>{on&&live&&fn(e)};svg.onpointerup=svg.onpointercancel=()=>{on=false}};
 const tween=(ms,fn,done)=>{const my=tok,s=performance.now(),f=now=>{if(my!==tok)return;const t=clamp((now-s)/ms,0,1);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
 const G={};
+// tick marks at round numbers
+const ticks=(lo,hi,n=5)=>{const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),m=raw/p,st=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p,a=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)a.push(+v.toFixed(6));return a};
+// one face of a die
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const die=(cx,cy,n,z=30)=>`<rect class="f-paper o-ink" stroke-width="2" x="${cx-z/2}" y="${cy-z/2}" width="${z}" height="${z}" rx="${z*.2}"/>`+PIP[n].map(([a,b])=>`<circle class="f-ink" cx="${cx+a*z*.26}" cy="${cy+b*z*.26}" r="${z*.09}"/>`).join('');
+
 
 /* 1. The Balance Beam: the mean is the balance point */
 G.beam={name:'The Balance Beam',short:'Balance Beam',sub:'the mean',btn:'Let go',touch:'pan-y',
@@ -489,8 +512,122 @@ G.ducks={name:'Ducks in a Row',short:'Ducks in a Row',sub:'the regression line',
   lock(){const p=this.p,k=this.sse()/p.min,t=k<=1.05?5:k<=1.2?3:k<=1.5?1:0;
     return{t,head:HEAD[t],detail:`Your squares add up to <strong>${f2(k)} times</strong> the smallest total any straight line can get. The dotted line is the one that gets it: the least-squares line, the same line Excel&rsquo;s trendline and SPSS&rsquo;s regression draw. For these ducks, ${I('r')} = ${nz(p.r)}.`}}};
 
+/* 6. The Ring Toss: the standard deviation, roughly the typical distance from the mean */
+G.ring={name:'The Ring Toss',short:'Ring Toss',sub:'standard deviation',btn:'Lock it in',touch:'pan-y',
+  ask:'The red line is the mean. Stretch the gold band until it reaches one standard deviation on each side of it.',
+  make(r){const shape=pick(r,['norm','norm','norm','flat','two','skew']),n=26+Math.floor(r()*15),c=38+r()*24,s=6+r()*11,v=[];
+    for(let i=0;i<n;i++){let x;
+      if(shape==='norm')x=c+s*norm(r);
+      else if(shape==='flat')x=c+(r()-.5)*s*3.46;
+      else if(shape==='two')x=c+(r()<.5?-1:1)*s*.85+s*.5*norm(r);
+      else x=c-s-s*.7*Math.log(r()*r()+1e-9)*.72;
+      v.push(clamp(Math.round(x/4)*4,0,100))}
+    const M=mean(v),SD=sdev(v);return{v,n,M,SD,inside:v.filter(x=>Math.abs(x-M)<=SD).length}},
+  start(){this.g=4},
+  height:w=>clamp(w*.48,290,370),
+  controls:()=>'<div><label for="c1">The band reaches <output id="o1">4.0</output> each way</label><input id="c1" type="range" min="1" max="35" step="0.5" value="4"></div>',
+  bind(ctl,redraw){const s=ctl.querySelector('#c1'),set=v=>{this.g=clamp(Math.round(v*2)/2,1,35);s.value=this.g;ctl.querySelector('#o1').textContent=this.g.toFixed(1);redraw()};
+    s.oninput=()=>set(+s.value);drag(e=>set(Math.abs(pos(e)[0]-this.xm)/this.k))},
+  draw(W,H,rev){const p=this.p,x0=28,x1=W-28,X=v=>x0+v/100*(x1-x0),gy=H-66,r=Math.min(8,(x1-x0)/25/2-.7),cnt={},a=Math.max(0,p.M-this.g),b=Math.min(100,p.M+this.g);
+    this.k=(x1-x0)/100;this.xm=X(p.M);
+    let s=`<rect class="net" x="${X(a)}" y="22" width="${X(b)-X(a)}" height="${gy-22}" rx="6"/>`;
+    for(const v of p.v){const k=cnt[v]=(cnt[v]||0)+1;s+=`<circle class="dot" cx="${X(v)}" cy="${gy-r-(k-1)*2*r}" r="${r-.4}"/>`}
+    s+=`<line class="s-coral" stroke-width="3.5" x1="${X(p.M)}" y1="16" x2="${X(p.M)}" y2="${gy}"/><text class="b" x="${X(p.M)+(p.M>70?-8:8)}" y="14" text-anchor="${p.M>70?'end':'start'}">${ti('M')} = ${f2(p.M)}</text>`;
+    s+=`<line class="s-ink" stroke-width="3" x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
+    for(let v=0;v<=100;v+=20)s+=`<line class="s-ink" stroke-width="2" x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy+6}"/><text x="${X(v)}" y="${gy+21}" text-anchor="middle">${v}</text>`;
+    if(rev)s+=`<path class="s-ink" stroke-width="2.5" d="M${X(p.M-p.SD)} ${gy+28}v10H${X(p.M+p.SD)}v-10M${X(p.M)} ${gy+30}v8"/><text class="b" x="${clamp(X(p.M),96,W-96)}" y="${gy+57}" text-anchor="middle">one ${ti('SD')} each way: ${f2(p.SD)}</text>`;
+    return s},
+  lock(){const p=this.p,e=Math.abs(this.g-p.SD)/p.SD,t=e<=.08?5:e<=.2?3:e<=.35?1:0,mine=p.v.filter(x=>Math.abs(x-p.M)<=this.g).length,pc=x=>Math.round(x/p.n*100);
+    let s=`${I('SD')} = ${f2(p.SD)}. Your band reached ${this.g.toFixed(1)} each way and held ${mine} of the ${p.n} dots (${pc(mine)}%). A band one ${I('SD')} wide holds ${p.inside} of them (${pc(p.inside)}%). `;
+    s+='In a bell-shaped pile, a band one '+I('SD')+' wide holds about 68% of the scores, so aim for roughly two thirds of the dots. The standard deviation is roughly the typical distance of a score from the mean, and far-out scores count extra because the distances are squared.';
+    return{t,head:HEAD[t],detail:s}}};
+
+/* 7. Loaded Dice: chi-square goodness of fit */
+const CH5=11.0705;
+// a track with a finish line: the statistic has to cross it
+const meter=(g,val,crit,lab,name,done)=>{const X=v=>g.x0+Math.min(v,g.max)/g.max*(g.x1-g.x0);
+  return`<rect class="f-paper2 o-ink" stroke-width="2" x="${g.x0-10}" y="${g.y-9}" width="${g.x1-g.x0+20}" height="18" rx="9"/><line class="s-ink" stroke-width="3" x1="${X(crit)}" y1="${g.y-17}" x2="${X(crit)}" y2="${g.y+17}"/><text class="b" x="${X(crit)}" y="${g.y-23}" text-anchor="middle">${lab}</text><circle id="run" class="f-coral o-ink" stroke-width="2" cx="${X(done?val:0)}" cy="${g.y}" r="10"/>`
+    +(done?`<text class="b" x="${clamp(X(val),g.x0+30,g.x1-30)}" y="${g.y+33}" text-anchor="middle">${name} = ${f2(val)}</text>`:'')};
+const runMeter=(svg,g,val,sig,done)=>{const el=svg.querySelector('#run');tween(800,t=>el.setAttribute('cx',g.x0+Math.min(val,g.max)/g.max*(g.x1-g.x0)*(1-(1-t)**3)),()=>{sig?sfx.bell():sfx.thud();const my=tok;setTimeout(()=>my===tok&&done(),200)})};
+G.dice={name:'Loaded Dice',short:'Loaded Dice',sub:'chi-square',
+  ask:p=>`One die, rolled ${p.N} times. The dashed line is what a fair die should give. Is this die fair, or will a chi-square goodness-of-fit test call it loaded at <span style="white-space:nowrap"><i>p</i> &lt; .05</span>?`,
+  make(r){const want=r()<.5;for(;;){const N=pick(r,[30,60,120,240]),E=N/6,j=Math.floor(r()*6),d=want?(.05+r()*.16)*Math.sqrt(60/N):0,pr=Array(6).fill((1-(1/6+d))/5);pr[j]=1/6+d;const obs=Array(6).fill(0);
+      for(let i=0;i<N;i++){let u=r(),k=0;while(k<5&&u>=pr[k]){u-=pr[k];k++}obs[k]++}
+      const parts=obs.map(o=>(o-E)**2/E),x2=sum(parts),pv=pChi(x2,5);if(pv>.025&&pv<.10||(pv<.05)!==want)continue;
+      return{N,E,obs,x2,pv,big:parts.indexOf(Math.max(...parts))}}},
+  height:w=>clamp(w*.52,370,410),
+  controls:()=>'<div class="wide row"><button class="btn" data-c="fair" type="button">Fair enough</button><button class="btn" data-c="loaded" type="button">It&rsquo;s loaded</button></div>',
+  bind(ctl,redraw,lock){ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>lock(b.dataset.c))},
+  draw(W,H,rev){const p=this.p,x0=26,x1=W-26,base=H-138,top=34,slot=(x1-x0)/6,bw=Math.min(64,slot*.62),mx=Math.max(...p.obs,p.E)*1.14,Y=v=>base-v/mx*(base-top);let s='';
+    p.obs.forEach((o,i)=>{const cx=x0+slot*(i+.5);s+=`<rect class="${rev&&i===p.big?'f-coral':'dot'}" x="${cx-bw/2}" y="${Y(o)}" width="${bw}" height="${base-Y(o)}" rx="4"/><text class="t14 b${base-Y(o)>=28?' f-paper':''}" x="${cx}" y="${base-Y(o)>=28?Y(o)+19:Y(o)-7}" text-anchor="middle">${o}</text>`+die(cx,base+26,i+1,30)});
+    s+=`<line class="s-ink" stroke-width="3" x1="${x0}" y1="${base}" x2="${x1}" y2="${base}"/><line class="s-ink" stroke-width="2.5" stroke-dasharray="7 6" x1="${x0}" y1="${Y(p.E)}" x2="${x1}" y2="${Y(p.E)}"/><text class="b" x="${x1}" y="16" text-anchor="end">dashed line: ${p.E} each, if fair</text>`;
+    const g=this.geo={x0:x0+12,x1:x1-12,y:H-46,max:CH5*1.9};return s+meter(g,p.x2,CH5,'loaded past '+f2(CH5),'\u03c7\u00b2',this.done)},
+  lock(c){const p=this.p,sig=p.pv<.05,ok=(c==='loaded')===sig;
+    let s=`&chi;&sup2;(5, ${I('N')} = ${p.N}) = ${f2(p.x2)}, ${I('p')} ${pf(p.pv)}. A fair die should show each face about ${p.E} times in ${p.N} rolls. For each face, square the miss and divide by ${p.E}. Those six numbers add up to <strong>${f2(p.x2)}</strong>, and the cutoff with 5 degrees of freedom is ${f2(CH5)}. The biggest miss was the ${p.big+1}, which came up ${p.obs[p.big]} times. `;
+    s+=sig?'Counts this lopsided turn up less than 5% of the time with a fair die.':'Counts this uneven turn up all the time with a fair die.';
+    return{t:ok?5:0,head:ok?(sig?'Loaded, and you caught it.':'Fair, and you called it.'):(sig?'It was loaded. You let it pass.':'It was fair. You called it loaded.'),detail:s}},
+  animate(svg,done){runMeter(svg,this.geo,this.p.x2,this.p.pv<.05,done)}};
+
+/* 8. The Derby: one-way ANOVA, between-group against within-group variability */
+const TRI={3:[['Flashcards','Rereading','Practice tests'],['Morning','Afternoon','Evening'],['No music','Quiet music','Loud music'],['Coffee','Tea','Water'],['Front rows','Middle rows','Back rows']],
+  4:[['First-years','Sophomores','Juniors','Seniors'],['Section 1','Section 2','Section 3','Section 4'],['Video','Handbook','Mentor','Workshop']]};
+G.derby={name:'The Derby',short:'Derby',sub:'one-way ANOVA',
+  ask:p=>`Made-up quiz scores, ${p.n} people in each of ${p.k} groups. The red lines are the means. Will a one-way ANOVA cross the finish line at <span style="white-space:nowrap"><i>p</i> &lt; .05</span>?`,
+  make(r){const want=r()<.5;for(;;){const k=r()<.7?3:4,n=pick(r,[6,10,15,25,40]),s=6+r()*7,base=60+r()*12,sp=want?(1+r()*3.2)*s/Math.sqrt(n):0,nm=pick(r,TRI[k]),groups=[];
+      for(let i=0;i<k;i++){const mu=base+sp*norm(r),v=[];for(let j=0;j<n;j++)v.push(clamp(Math.round(mu+s*norm(r)),0,100));groups.push({name:nm[i],v,M:mean(v),SD:sdev(v)})}
+      const gm=mean(groups.map(g=>g.M)),ssb=n*sum(groups.map(g=>(g.M-gm)**2)),ssw=sum(groups.map(g=>sum(g.v.map(x=>(x-g.M)**2)))),d1=k-1,d2=k*(n-1),msb=ssb/d1,msw=ssw/d2,F=msb/msw,pv=pF(F,d1,d2);
+      if(pv>.025&&pv<.10||(pv<.05)!==want)continue;const all=groups.flatMap(g=>g.v);
+      return{k,n,groups,d1,d2,msb,msw,F,pv,eta:ssb/(ssb+ssw),Fc:fCrit(d1,d2),lo:Math.min(...all)-2,hi:Math.max(...all)+2}}},
+  height(w){return clamp(w*.6,370,430)+(this.p.k>3?56:0)},
+  controls:()=>'<div class="wide row"><button class="btn" data-c="yes" type="button">Someone differs</button><button class="btn" data-c="no" type="button">No real difference</button></div>',
+  bind(ctl,redraw,lock){ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>lock(b.dataset.c))},
+  draw(W,H,rev){const p=this.p,xa=18,xb=W-18,X=v=>xa+(v-p.lo)/(p.hi-p.lo)*(xb-xa),top=8,rowH=(H-100-top)/p.k,r=p.n>20?3.2:4.4;let s='';
+    p.groups.forEach((g,i)=>{const y0=top+rowH*i,y=y0+rowH*.66,c={};
+      s+=`<text class="t14 b" x="${xa}" y="${y0+18}">${esc(g.name)}</text><text x="${xb}" y="${y0+18}" text-anchor="end">${ti('M')} = ${f2(g.M)}, ${ti('SD')} = ${f2(g.SD)}</text><line class="s-line" x1="${xa}" y1="${y}" x2="${xb}" y2="${y}"/>`;
+      for(const v of g.v){const k=c[v]=(c[v]||0)+1;s+=`<circle class="dot" opacity=".8" cx="${X(v).toFixed(1)}" cy="${y+(k%2?1:-1)*Math.floor(k/2)*r*2.05}" r="${r}"/>`}
+      s+=`<line class="s-coral" stroke-width="3.5" x1="${X(g.M)}" y1="${y-rowH*.28}" x2="${X(g.M)}" y2="${y+rowH*.28}"/>`});
+    const g=this.geo={x0:xa+12,x1:xb-12,y:H-46,max:p.Fc*1.9};return s+meter(g,p.F,p.Fc,'finish line: '+f2(p.Fc),'F',this.done)},
+  lock(c){const p=this.p,sig=p.pv<.05,ok=(c==='yes')===sig;
+    let s=`${I('F')}(${p.d1}, ${p.d2}) = ${f2(p.F)}, ${I('p')} ${pf(p.pv)}, &eta;&sup2; = ${nz(p.eta)}. Between the groups, the means vary with a mean square of ${f2(p.msb)}. Inside the groups, the scores vary with a mean square of ${f2(p.msw)}. ${I('F')} is the first divided by the second: the between-group variability is <strong>${f2(p.F)} times</strong> the within-group variability. The finish line was ${f2(p.Fc)}. `;
+    s+=sig?'A significant '+I('F')+' says somebody differs. A post-hoc test says who.':'When the groups are really the same, '+I('F')+' lands near 1.';
+    return{t:ok?5:0,head:ok?(sig?'Across the line, and you called it.':'Short of the line, and you called it.'):(sig?'It crossed the line. You said no difference.':'It stopped short. You said someone differs.'),detail:s}},
+  animate(svg,done){runMeter(svg,this.geo,this.p.F,this.p.pv<.05,done)}};
+
+/* 9. The Fortune Teller: using the regression equation, and knowing where it stops */
+const FT=[{x:'hours studied this week',y:'exam score',X:[0,20],b:[2,3.2],a:[38,50],s:7},{x:'hours of sleep',y:'errors on a memory task',X:[4,10],b:[-2.6,-1.5],a:[30,34],s:2},
+  {x:'years on the job',y:'hourly pay in dollars',X:[0,30],b:[.5,1],a:[16,22],s:3},{x:'tasks assigned per day',y:'stress score',X:[5,40],b:[.8,1.4],a:[6,14],s:5}];
+G.fortune={name:'The Fortune Teller',short:'Fortune Teller',sub:'the regression equation',btn:'Lock it in',touch:'pan-x',
+  ask:p=>`Made-up data. The regression equation is ${p.eq}. What does it predict when <i>X</i> = ${p.xq}? Slide the red marker up or down.`,
+  make(r){const c=pick(r,FT),[x0,x1]=c.X,R=x1-x0,n=24+Math.floor(r()*14),b0=c.b[0]+r()*(c.b[1]-c.b[0]),a0=c.a[0]+r()*(c.a[1]-c.a[0]),pts=[];
+    for(let i=0;i<n;i++){const x=Math.round((x0+r()*R)*2)/2;pts.push([x,Math.max(0,a0+b0*x+c.s*norm(r))])}
+    const ls=fit(pts),b=+ls.b.toFixed(2),a=+ls.a.toFixed(2),ext=r()<.2,xq=Math.round(ext?x1+(.15+r()*.2)*R:x0+(.15+r()*.7)*R),yhat=b*xq+a;
+    const ys=pts.map(q=>q[1]).concat(yhat),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.1,near=pts.filter(q=>Math.abs(q[0]-xq)<=R*.1).map(q=>q[1]);
+    return{c,pts,a,b,xq,yhat,ext,x1,xlo:x0,xhi:Math.max(x1,xq+R*.05),ylo:Math.max(0,lo-pad),yhi:hi+pad,near,eq:`<span style="white-space:nowrap">${I('\u0176')} = ${f2(b)}${I('X')} ${a<0?'\u2212':'+'} ${f2(Math.abs(a))}</span>`}},
+  start(){const p=this.p;this.g=(p.ylo+p.yhi)/2},
+  height:w=>clamp(w*.6,320,430),
+  controls(p){return`<div><label for="c1">Your prediction: <output id="o1"></output></label><input id="c1" type="range" min="${p.ylo}" max="${p.yhi}" step="${(p.yhi-p.ylo)/200}" value="${(p.ylo+p.yhi)/2}"></div>`},
+  bind(ctl,redraw){const p=this.p,s=ctl.querySelector('#c1'),set=v=>{this.g=clamp(v,p.ylo,p.yhi);s.value=this.g;ctl.querySelector('#o1').textContent=f2(this.g);redraw()};
+    s.oninput=()=>set(+s.value);drag(e=>set(p.ylo+(1-(pos(e)[1]-this.geo.T)/this.geo.ph)*(p.yhi-p.ylo)));set(this.g)},
+  draw(W,H,rev){const p=this.p,L=56,T=16,pw=W-L-14,ph=H-T-48,X=v=>L+(v-p.xlo)/(p.xhi-p.xlo)*pw,Y=v=>T+ph-(v-p.ylo)/(p.yhi-p.ylo)*ph,r=W<480?4:5;this.geo={T,ph};
+    let s=`<rect class="f-paper2" x="${L}" y="${T}" width="${pw}" height="${ph}" rx="8"/>`;
+    for(const v of ticks(p.xlo,p.xhi))s+=`<line class="s-line" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}"/><text x="${X(v)}" y="${T+ph+17}" text-anchor="middle">${v}</text>`;
+    for(const v of ticks(p.ylo,p.yhi))s+=`<line class="s-line" x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    s+=`<text class="b" x="${L+pw/2}" y="${H-8}" text-anchor="middle">${ti('X')}: ${esc(p.c.x)}</text><text class="b" transform="translate(13,${T+ph/2}) rotate(-90)" text-anchor="middle">${ti('Y')}: ${esc(p.c.y)}</text>`;
+    s+=p.pts.map(([u,v])=>`<circle class="dot" opacity=".85" cx="${X(u).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}"/>`).join('');
+    s+=`<line class="s-ink" stroke-width="2" stroke-dasharray="5 5" x1="${X(p.xq)}" y1="${T}" x2="${X(p.xq)}" y2="${T+ph}"/>`;
+    if(rev){const f=x=>p.a+p.b*x;let u1=p.xlo,u2=p.xhi;const q=[(p.ylo-p.a)/p.b,(p.yhi-p.a)/p.b].sort((x,y)=>x-y);u1=Math.max(u1,q[0]);u2=Math.min(u2,q[1]);
+      s+=`<line class="s-coral" stroke-width="4" stroke-linecap="round" x1="${X(u1)}" y1="${Y(f(u1))}" x2="${X(u2)}" y2="${Y(f(u2))}"/><circle class="f-paper o-ink" stroke-width="3" cx="${X(p.xq)}" cy="${Y(p.yhat)}" r="9"/>`}
+    const mx=X(p.xq),my=Y(this.g);return s+`<path class="f-coral o-ink" stroke-width="2" d="M${mx} ${my-11}l9 11l-9 11l-9-11z"/>`},
+  lock(){const p=this.p,e=Math.abs(this.g-p.yhat)/(p.yhi-p.ylo),t=e<=.02?5:e<=.05?3:e<=.1?1:0;
+    let s=`${I('\u0176')} = ${f2(p.b)}(${p.xq}) ${p.a<0?'\u2212':'+'} ${f2(Math.abs(p.a))} = <strong>${f2(p.yhat)}</strong>. You said ${f2(this.g)}. The slope says each extra unit of ${I('X')} goes with a ${p.b>0?'rise':'drop'} of ${f2(Math.abs(p.b))} in the predicted score. `;
+    s+=p.ext?`Careful: ${p.xq} is past the end of the data, which stop at ${p.x1}. The equation still hands you a number, but nothing here shows the line keeps going.`
+      :p.near.length>1?`The real points near there run from ${f2(Math.min(...p.near))} to ${f2(Math.max(...p.near))}. A predicted value is the line\u2019s best guess, and each real score misses it by its prediction error.`:'';
+    return{t,head:HEAD[t],detail:s}}};
+
 /* ---------- running a round ---------- */
-const ORDER=['beam','beans','striker','guesser','ducks'];
+const ORDER=['beam','ring','beans','dice','striker','derby','guesser','ducks','fortune'];
+const todays=()=>{const r=mul(hash(''+today()+'/pick')),a=ORDER.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5).sort((x,y)=>ORDER.indexOf(x)-ORDER.indexOf(y))};
+let dList=[];
 const practice=()=>mode==='daily'&&S.daily&&S.daily.date===today();
 const tier=n=>n>=8?3:n>=5?2:n>=3?1:0;
 function redraw(){const g=G[cur],W=field.clientWidth;if(!W)return;const H=Math.round(g.height(W));svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -508,11 +645,11 @@ function show(o){let note='';
   if(mode==='daily')dScores[dIdx]=o.t;save();
   $('rt').innerHTML=[0,1,2,3,4].map(i=>`<i${i<o.t?' class="on"':''}></i>`).join('')+`<b>${o.t?'+'+o.t+(o.t===1?' ticket':' tickets'):'No tickets'}</b>`;
   $('rh').textContent=o.head;$('rd').innerHTML=o.detail+note;
-  $('next').textContent=mode!=='daily'?'Next round':dIdx<4?'Next booth: '+G[ORDER[dIdx+1]].name:'See my card';
+  $('next').textContent=mode!=='daily'?'Next round':dIdx<4?'Next booth: '+G[dList[dIdx+1]].name:'See my card';
   $('res').hidden=false;$('next').focus({preventScroll:true});o.t?sfx.win(o.t):sfx.thud();hud()}
-$('next').onclick=()=>{if(mode!=='daily')return round();if(++dIdx<5){cur=ORDER[dIdx];return round()}
-  if(!practice()){S.daily={date:today(),scores:dScores.slice()};save()}mode='free';round();$('daily').scrollIntoView({block:'center'});$('dh').focus({preventScroll:true})};
-function daily(){mode='daily';dIdx=0;dScores=[];cur=ORDER[0];round();$('midway').scrollIntoView();$('gname').tabIndex=-1;$('gname').focus({preventScroll:true})}
+$('next').onclick=()=>{if(mode!=='daily')return round();if(++dIdx<5){cur=dList[dIdx];return round()}
+  if(!practice()){S.daily={date:today(),ids:dList.slice(),scores:dScores.slice()};save()}mode='free';round();$('daily').scrollIntoView({block:'center'});$('dh').focus({preventScroll:true})};
+function daily(){mode='daily';dIdx=0;dScores=[];dList=todays();cur=dList[0];round();$('midway').scrollIntoView();$('gname').tabIndex=-1;$('gname').focus({preventScroll:true})}
 $('hplay').onclick=$('dplay').onclick=daily;
 
 /* ---------- tickets, today's card, ribbons ---------- */
@@ -522,11 +659,11 @@ function hud(){$('stub').textContent=S.tix+(S.tix===1?' ticket':' tickets');
   $('mode').textContent=mode==='daily'?`Today\u2019s five \u00b7 ${dIdx+1} of 5`+(practice()?' \u00b7 practice':''):'Free play';
   for(const b of $('picker').children)b.setAttribute('aria-pressed',b.dataset.g===cur);
   $('ribs').innerHTML=ORDER.map(id=>{const n=S.best[id]||0,t=tier(n);return`<li>${ROS(['','#fff','var(--coral)','var(--blue)'][t],t)}<b>${G[id].short}</b><span>${t?['','White','Red','Blue'][t]+' ribbon':'No ribbon yet'}</span><span>best run: ${n}</span></li>`}).join('');
-  const d=S.daily&&S.daily.date===today()?S.daily:null;
+  const d=S.daily&&S.daily.date===today()?S.daily:null,ids=d?d.ids||ORDER.slice(0,5):todays();
   $('dday').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  $('drows').innerHTML=ORDER.map((id,i)=>`<li><span>${G[id].name}</span><span>${d?d.scores[i]+' of 5':'\u2014'}</span></li>`).join('');
+  $('drows').innerHTML=ids.map((id,i)=>`<li><span>${G[id].name}</span><span>${d?d.scores[i]+' of 5':'\u2014'}</span></li>`).join('');
   $('dtot').textContent=d?sum(d.scores)+' of 25 tickets':'Not played yet today';$('dplay').textContent=d?'Play them again for practice':'Play today\u2019s five';$('dcopy').hidden=!d}
-$('dcopy').onclick=async()=>{const d=S.daily,t=`Stat Fair, ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${sum(d.scores)} of 25 tickets. `+ORDER.map((id,i)=>G[id].short+' '+d.scores[i]).join(', ')+'.';
+$('dcopy').onclick=async()=>{const d=S.daily,t=`Stat Fair, ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${sum(d.scores)} of 25 tickets. `+(d.ids||ORDER.slice(0,5)).map((id,i)=>G[id].short+' '+d.scores[i]).join(', ')+'.';
   let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
   $('dcopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>$('dcopy').textContent='Copy my result',2000)};
 $('reset').onclick=()=>{if(confirm('Clear your tickets, ribbons, and today\u2019s card from this browser?')){S={tix:0,best:{},run:{},sound:S.sound,daily:null};save();hud()}};
