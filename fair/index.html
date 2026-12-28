@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Stat Fair · OPAL Lab Bench</title>
+<meta name="description" content="Five games for the Estimation Habit: guess by eye, then check the numbers. The mean, standard error, the t test, Pearson r, and the regression line. Practice only; nothing is graded.">
+<meta name="author" content="Caleb B. Bragg">
+<!-- Draft. Remove this line when the page goes live. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5fb4ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M-3.8-9.2h7.6l5.4 5.4v7.6l-5.4 5.4h-7.6l-5.4-5.4v-7.6z' fill='%23372b6a'/%3E%3Cpath d='M-3.8-9.2h7.6l-1.8 4.4h-4z' fill='%23e8483a'/%3E%3Ccircle r='4.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* A fairground. Sky on top, the lawn with one booth on it, then the notes for instructors.
+   Five games live in the booth; the script at the bottom holds all of them. Single file, no libraries. */
+:root{color-scheme:light;
+  --sky1:#5fb4ea;--sky2:#cdeaf8;--cloud:#fff;--sun:#ffe07a;--star:transparent;
+  --ink:#1b1438;--mute:#4f4873;--post:#372b6a;--coral:#e8483a;--coral-ink:#b32a1a;--yel:#ffc93c;--yel2:#fff0bf;
+  --paper:#fff;--paper2:#f1eff9;--line:#cfc8e6;--water:#bfe4f6;--dot:#372b6a;
+  --grass:#2f7d5b;--grass2:#256a4c;--bg:#f6f4fb;--btn:#372b6a;--btn-ink:#fff;--blue:#2b5fc4;
+  --display:"Poppins","Trebuchet MS",Arial,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--fair:"Bungee","Poppins","Arial Black",sans-serif;
+  --pad:max(18px,calc((100vw - 1120px)/2))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --sky1:#0f0b26;--sky2:#3b2e72;--cloud:#43377f;--sun:#f6f1d6;--star:#fff;
+  --ink:#f1eefb;--mute:#bdb6dc;--post:#4a3d8c;--coral:#f07a66;--coral-ink:#ffb3a5;--yel:#ffc93c;--yel2:#4a3d1a;
+  --paper:#1d1740;--paper2:#2a2258;--line:#463c7e;--water:#1f426b;--dot:#c9c0f5;
+  --grass:#1b4a39;--grass2:#143a2d;--bg:#140f2e;--btn:#ffc93c;--btn-ink:#1b1438;--blue:#6f9cf0}}
+:root[data-theme=dark]{color-scheme:dark;
+  --sky1:#0f0b26;--sky2:#3b2e72;--cloud:#43377f;--sun:#f6f1d6;--star:#fff;
+  --ink:#f1eefb;--mute:#bdb6dc;--post:#4a3d8c;--coral:#f07a66;--coral-ink:#ffb3a5;--yel:#ffc93c;--yel2:#4a3d1a;
+  --paper:#1d1740;--paper2:#2a2258;--line:#463c7e;--water:#1f426b;--dot:#c9c0f5;
+  --grass:#1b4a39;--grass2:#143a2d;--bg:#140f2e;--btn:#ffc93c;--btn-ink:#1b1438;--blue:#6f9cf0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0 0 .9em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+i{font-style:italic}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.btn{font:600 1rem/1.2 var(--display);min-height:48px;padding:13px 22px;border-radius:99px;border:0;cursor:pointer;background:var(--btn);color:var(--btn-ink);text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn.hot{background:var(--coral);color:#1b1438}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:8px 2px;text-decoration:underline;cursor:pointer}
+.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+
+/* ---- sky ---- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2));padding:0 var(--pad);min-height:min(88svh,720px)}
+.hero svg{position:absolute;display:block}
+.sky{inset:0;width:100%;height:100%}
+.bunting{left:0;top:0;width:100%;height:70px}
+.tents{left:0;bottom:-1px;width:100%;height:190px}
+.wheel{right:max(1vw,calc((100vw - 1260px)/2));bottom:26px;width:min(45vw,500px);height:auto}
+.spin{animation:spin 90s linear infinite;transform-origin:0 0}
+.unspin{animation:spin 90s linear infinite reverse;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:78px;font:600 .98rem var(--display)}
+.bar a{text-decoration:none;padding:8px 0}.bar a:hover{text-decoration:underline}
+.stub{background:var(--yel);color:#1b1438;padding:8px 16px;border-radius:6px;font:600 .98rem var(--display);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 6px,#000 6.5px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 6px,#000 6.5px) right/51% 100% no-repeat}
+.snd{font:600 .98rem var(--display);min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.copy{position:relative;z-index:2;max-width:590px;padding:clamp(18px,5vh,52px) 0 230px}
+h1{font:400 clamp(2.9rem,9.4vw,6.2rem)/.92 var(--fair);letter-spacing:0;color:var(--ink);text-shadow:.045em .045em 0 var(--yel),.09em .09em 0 var(--coral)}
+.copy p{font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.45;margin:26px 0 22px;max-width:34em}
+.copy strong{font-family:var(--display);font-weight:600}
+
+/* ---- the lawn and the booth ---- */
+.lawn{background:linear-gradient(var(--grass),var(--grass2));color:#fff;padding:26px var(--pad) clamp(48px,6vw,80px)}
+.picker{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px;max-width:880px}
+.picker button{font:600 .98rem/1.15 var(--display);min-height:48px;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#1b1438;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.picker button small{display:block;font:400 .8rem var(--body);opacity:.8}
+.picker button[aria-pressed=true]{background:var(--yel);transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.booth{max-width:880px;margin:0 auto;color:var(--ink)}
+.awning{height:50px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,var(--coral) 0 40px,#fff 40px 80px);position:relative;z-index:1}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;
+  background:radial-gradient(circle at 20px 0,var(--coral) 19.5px,transparent 20px) 0 0/80px 20px repeat-x,radial-gradient(circle at 20px 0,#fff 19.5px,transparent 20px) 40px 0/80px 20px repeat-x}
+.body{background:var(--paper);border:10px solid var(--post);border-top:0;border-radius:0 0 18px 18px;overflow:hidden;box-shadow:0 14px 0 rgba(0,0,0,.16)}
+.signrow{padding:34px clamp(14px,3vw,28px) 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.sign{font:400 clamp(1.5rem,4.4vw,2.3rem)/1 var(--fair);color:var(--ink)}
+.chip{font:600 .86rem var(--display);background:var(--yel2);color:var(--ink);padding:6px 12px;border-radius:99px;white-space:nowrap}
+#gask{grid-column:1/-1;margin:0;font-size:1.05rem;max-width:44em}
+.field{padding:0 clamp(6px,2vw,18px)}
+.field svg{display:block;width:100%;user-select:none;-webkit-user-select:none}
+.counter{background:var(--post);color:#fff;padding:18px clamp(14px,3vw,28px) 22px;margin-top:10px}
+.counter label{font:600 1.05rem var(--display);display:block;margin-bottom:4px}
+.counter output{font-variant-numeric:tabular-nums}
+#ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:end}
+#ctl .wide{grid-column:1/-1}
+#ctl p{margin:0}
+.counter .btn{background:var(--yel);color:#1b1438;justify-self:start}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:rgba(255,255,255,.35)}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:rgba(255,255,255,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--yel);border:3px solid #1b1438}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--yel);border:3px solid #1b1438}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;opacity:.9;margin-top:-6px}
+#res{display:grid;gap:8px}
+.tix{display:flex;align-items:center;gap:5px;font:600 1.05rem var(--display)}
+.tix i{width:30px;height:18px;border-radius:3px;border:2px solid var(--yel);display:block}
+.tix i.on{background:var(--yel)}
+.tix b{margin-left:8px}
+#rh{font:600 clamp(1.25rem,2.6vw,1.6rem)/1.2 var(--display);margin:2px 0 0}
+#rd{margin:0;max-width:48em}
+#rd strong{color:var(--yel)}
+#next{justify-self:start;margin-top:6px}
+
+/* the drawings */
+svg text{font-family:var(--display);fill:var(--ink);font-size:13px}
+svg .t14{font-size:14px}svg .b{font-weight:600}svg .i{font-style:italic}svg .w{fill:#fff}
+.dot{fill:var(--dot)}.f-paper2{fill:var(--paper2)}.f-post{fill:var(--post)}.f-coral{fill:var(--coral)}.f-yel{fill:var(--yel)}.f-water{fill:var(--water)}.f-ink{fill:var(--ink)}.f-mute{fill:var(--mute)}
+.s-line{stroke:var(--line);stroke-width:2;fill:none}.s-ink{stroke:var(--ink);fill:none}.s-coral{stroke:var(--coral);fill:none}.s-mute{stroke:var(--mute);fill:none}
+.peg{fill:var(--mute)}.wall{stroke:var(--line);stroke-width:2}.net{fill:var(--yel);opacity:.5}.bean{fill:var(--coral);stroke:var(--coral-ink)}
+.sq{fill:var(--coral);fill-opacity:.24;stroke:var(--coral);stroke-width:1.5}
+.rope{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.best{stroke:var(--ink);stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round}
+.handle{touch-action:none;cursor:ns-resize}.knob{fill:var(--coral);stroke:#fff;stroke-width:3}.handle:focus-visible .knob{stroke:var(--yel);stroke-width:5}.handle:focus{outline:0}
+#tilt{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.ring{animation:ring .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ring{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+
+/* ---- today's card and the ribbons ---- */
+.after{max-width:880px;margin:clamp(44px,6vw,72px) auto 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(24px,4vw,48px);align-items:start}
+.card{background:var(--yel);color:#1b1438;border-radius:14px;padding:24px 24px 22px;position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:3px dashed rgba(27,20,56,.35)}
+.card h2{font:400 1.55rem var(--fair);margin-bottom:26px}
+.card ol{list-style:none;margin:14px 0 6px;padding:0}
+.card li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(27,20,56,.25);font-family:var(--display);font-weight:500}
+.card .tot{font:600 1.5rem var(--display);margin:12px 0 14px}
+.card .btn{background:#1b1438;color:#fff}.card .btn.ghost{background:transparent;color:#1b1438}
+.card small{display:block;margin-top:12px;font-size:.92rem;line-height:1.4}
+.after h2{font-size:clamp(1.5rem,3vw,2rem)}
+.ribs{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center}
+.ribs svg{width:100%;max-width:74px;height:auto;display:block;margin:0 auto 4px}
+.ribs b{display:block;font:600 .9rem/1.2 var(--display)}.ribs span{font-size:.86rem;line-height:1.25;display:block;opacity:.92}
+.after .small{font-size:.94rem;opacity:.95}
+
+/* ---- notes ---- */
+.notes{padding:clamp(48px,7vw,88px) var(--pad)}
+.notes h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:14px}
+.notes>p{max-width:46em}
+.posted{margin:30px 0 0;display:grid;gap:0}
+.posted article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:6px 32px;padding:20px 0;border-top:2px solid var(--ink)}
+.posted h3{font-size:1.2rem}.posted h3 small{display:block;font:400 .95rem var(--body);color:var(--mute);margin-top:4px}
+.posted p{margin:0;font-size:1rem}
+.posted b{font-family:var(--display);font-weight:600}
+footer{background:#1b1438;color:#d9d0ee;padding:28px var(--pad) 44px;font-size:.95rem}footer p{max-width:80ch;margin:0 0 .5em}
+
+@media(max-width:820px){
+  .wheel{width:270px;right:-56px;bottom:18px}
+  .copy{padding-bottom:310px}
+  .clouds{display:none}
+  .signrow{grid-template-columns:minmax(0,1fr);padding-top:30px}.chip{justify-self:start;order:-1}
+  .after{grid-template-columns:minmax(0,1fr)}
+  .posted article{grid-template-columns:minmax(0,1fr)}
+  #ctl{grid-template-columns:minmax(0,1fr)}#ctl .btn{justify-self:start}
+  .body{border-width:6px}
+}
+@media(max-width:480px){.picker button{flex:1 1 30%;padding:8px 6px;font-size:.9rem}.picker small{display:none!important}.ribs{gap:2px}.ribs span{font-size:.8rem}.bar{padding-top:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.unspin,.ring{animation:none}#tilt{transition:none}}
+@media print{.hero svg,.picker,.snd{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g fill="var(--star)"><circle cx="90" cy="120" r="2"/><circle cx="260" cy="60" r="1.6"/><circle cx="420" cy="150" r="2"/><circle cx="610" cy="80" r="1.5"/><circle cx="700" cy="210" r="2"/><circle cx="840" cy="50" r="1.8"/><circle cx="1010" cy="130" r="1.5"/><circle cx="1130" cy="230" r="2"/><circle cx="520" cy="290" r="1.5"/><circle cx="180" cy="300" r="1.7"/></g>
+    <circle cx="1040" cy="455" r="64" fill="var(--sun)"/>
+    <g class="clouds" fill="var(--cloud)"><ellipse cx="455" cy="96" rx="74" ry="22"/><ellipse cx="500" cy="78" rx="46" ry="24"/><ellipse cx="760" cy="300" rx="90" ry="26"/><ellipse cx="710" cy="280" rx="52" ry="26"/><ellipse cx="640" cy="170" rx="70" ry="22"/><ellipse cx="600" cy="154" rx="42" ry="22"/></g>
+  </svg>
+  <svg class="wheel" id="wheel" viewBox="-250 -250 500 590" aria-hidden="true"></svg>
+  <svg class="tents" id="tents" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg class="bunting" id="bunting" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+  <div class="bar">
+    <a href="https://opal.ccsu.edu/labbench/">&larr; Lab Bench</a>
+    <div class="row"><span class="stub" id="stub">0 tickets</span><button class="snd" id="snd" type="button" aria-pressed="false">Sound: off</button></div>
+  </div>
+  <div class="copy">
+    <h1>The Stat Fair</h1>
+    <p><strong>Guess, then check.</strong> Five games for the Estimation Habit. You call it by eye, then the booth runs the numbers and shows you how close you were. Nothing here is graded.</p>
+    <div class="row"><button class="btn hot" id="hplay" type="button">Play today&rsquo;s five</button><a class="btn" href="#midway">Pick a booth</a></div>
+  </div>
+</header>
+
+<main class="lawn" id="midway">
+  <div class="picker" id="picker" role="group" aria-label="Booths"></div>
+  <section class="booth" aria-labelledby="gname">
+    <div class="awning"></div>
+    <div class="body">
+      <div class="signrow"><h2 class="sign" id="gname">The Balance Beam</h2><span class="chip" id="mode">Free play</span><p id="gask"></p></div>
+      <div class="field" id="field"><svg id="svg" role="img" aria-label="The game board"></svg></div>
+      <div class="counter">
+        <div id="ctl"></div>
+        <div id="res" hidden><div class="tix" id="rt"></div><p id="rh" aria-live="polite"></p><p id="rd" aria-live="polite"></p><button class="btn" id="next" type="button">Next round</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="after">
+    <section class="card" id="daily" aria-labelledby="dh">
+      <h2 id="dh" tabindex="-1">Today&rsquo;s five</h2>
+      <p id="dday" style="font-weight:700;margin:0"></p>
+      <ol id="drows"></ol>
+      <p class="tot" id="dtot"></p>
+      <div class="row"><button class="btn" id="dplay" type="button">Play today&rsquo;s five</button><button class="btn ghost" id="dcopy" type="button" hidden>Copy my result</button></div>
+      <small>One round at each booth. Everyone who plays today gets the same five puzzles, so you can compare with a classmate. Your first try is the one that goes on the card.</small>
+    </section>
+    <section aria-labelledby="rbh">
+      <h2 id="rbh">Ribbon board</h2>
+      <p style="margin-top:10px">A good round earns three tickets or more. Three good rounds in a row at one booth earns a white ribbon. Five earns red. Eight earns blue.</p>
+      <ul class="ribs" id="ribs"></ul>
+      <p class="small">Tickets and ribbons are saved in this browser only. <button class="linkbtn" id="reset" type="button">Start over</button></p>
+    </section>
+  </div>
+</main>
+
+<section class="notes" id="posted">
+  <h2>The math, posted at every booth</h2>
+  <p>The games are in the order the courses meet the ideas. Each one asks for a guess first and shows the computation second, which is the Estimation Habit from week 1 of Psy 215: guess before you compute, then compare. All of the data are made up on the spot.</p>
+  <div class="posted">
+    <article><h3>The Balance Beam<small>Psy 215 week 3 · Psy 210 lab 2</small></h3>
+      <p><b>You guess</b> where a pile of weights balances. <b>Then you see</b> the mean, the median, and which way the plank tips. Skewed piles and outliers show why the mean follows the tail and the median does not.</p>
+      <p><b>Tickets:</b> 5 within 1 point of the mean, 3 within 3, 1 within 6.</p></article>
+    <article><h3>The Bean Machine<small>Psy 215 week 5 · Psy 210 lab 5</small></h3>
+      <p><b>You guess</b> how wide a net must be to catch the average of 1, 4, 9, 16, 25, or 36 beans. <b>Then you see</b> the beans fall and the standard error, <i>SD</i> / &radic;<i>n</i>. The net that works shrinks as the sample grows.</p>
+      <p><b>Tickets:</b> a catch pays 5 if the net is no more than 1.15 times the 95% width, 3 up to 1.6 times, 1 beyond that. A miss pays nothing.</p></article>
+    <article><h3>The High Striker<small>Psy 215 week 10 · Psy 210 lab 9</small></h3>
+      <p><b>You guess</b> whether two groups differ at <i>p</i> &lt; .05. <b>Then you see</b> the independent-samples <i>t</i> test: the difference, its standard error, <i>t</i>, <i>p</i>, and Cohen&rsquo;s <i>d</i>. Equal group sizes, equal variances assumed, two-tailed.</p>
+      <p><b>Tickets:</b> 5 for the right call. Results with <i>p</i> between .025 and .10 are left out, so the answer never turns on a hair.</p></article>
+    <article><h3>The Guesser<small>Psy 215 week 13 · Psy 210 lab 12</small></h3>
+      <p><b>You guess</b> Pearson <i>r</i> from a scatterplot. <b>Then you see</b> the real <i>r</i> and the line through the cloud.</p>
+      <p><b>Tickets:</b> 5 within .05, 3 within .10, 1 within .20.</p></article>
+    <article><h3>Ducks in a Row<small>Psy 215 weeks 13 and 14 · Psy 210 lab 13</small></h3>
+      <p><b>You guess</b> the line of best fit by dragging its two ends. The squares are the squared misses. <b>Then you see</b> the least-squares line, the one Excel&rsquo;s trendline and SPSS&rsquo;s regression draw.</p>
+      <p><b>Tickets:</b> 5 if your squares total no more than 1.05 times the smallest possible, 3 up to 1.2 times, 1 up to 1.5 times.</p></article>
+  </div>
+</section>
+
+<footer>
+  <p>The Stat Fair is part of the <a href="https://opal.ccsu.edu/labbench/">OPAL Lab Bench</a>: practice for Psy 215 and Psy 210 with Dr. Caleb Bragg, Department of Psychological Science, Central Connecticut State University. Practice only. Nothing you do here is sent anywhere.</p>
+  <p>&copy; 2026 Caleb B. Bragg. Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+</footer>
+
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- the fairground (decoration only) ---------- */
+{
+  const oct=(R,k)=>{const a=(k-.5)*TAU/8-TAU/4;return[R*Math.cos(a),R*Math.sin(a)]},P=a=>a.map(p=>p.map(n=>n.toFixed(1)).join()).join(' ');
+  let w='<path d="M0 0L-130 330M0 0L130 330" stroke="var(--post)" stroke-width="16" stroke-linecap="round"/><rect x="-170" y="322" width="340" height="18" rx="6" fill="var(--post)"/><g class="spin">';
+  for(let k=0;k<8;k++){const v=oct(182,k);w+=`<line x1="0" y1="0" x2="${v[0].toFixed(1)}" y2="${v[1].toFixed(1)}" stroke="var(--post)" stroke-width="5"/>`}
+  for(let k=0;k<8;k++)w+=`<polygon points="${P([oct(200,k),oct(200,k+1),oct(166,k+1),oct(166,k)])}" fill="${k?'var(--post)':'var(--coral)'}" stroke="var(--sky2)" stroke-width="2"/>`;
+  for(let k=0;k<8;k++){const v=oct(200,k),c=['var(--yel)','#fff','var(--coral)','#fff'][k%4];
+    w+=`<g transform="translate(${v[0].toFixed(1)},${v[1].toFixed(1)})"><g class="unspin"><line y2="16" stroke="var(--ink)" stroke-width="3"/><path d="M-20 16h40l-4 30h-32z" fill="${c}" stroke="var(--ink)" stroke-width="2.5"/><path d="M-23 16q23 -16 46 0z" fill="var(--ink)"/><circle r="6" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/></g></g>`}
+  $('wheel').innerHTML=w+'</g><circle r="24" fill="var(--yel)" stroke="var(--post)" stroke-width="8"/>';
+
+  const tent=(x,gy,wd,h,c)=>{const ry=gy-h*.48,n=6,s=wd/n;let t='';
+    for(let i=0;i<n;i++){const a=x-wd/2+i*s;t+=`<polygon points="${x},${gy-h} ${a},${ry} ${a+s},${ry}" fill="${i%2?'#fff':c}"/><rect x="${a}" y="${ry}" width="${s+.5}" height="${gy-ry}" fill="${i%2?c:'#fff'}"/>`}
+    for(let i=0;i<n;i++)t+=`<circle cx="${x-wd/2+i*s+s/2}" cy="${ry}" r="${s/2}" fill="${i%2?'#fff':c}"/>`;
+    return t+`<path d="M${x-wd*.08} ${gy}v${-(gy-ry)*.62}q${wd*.08} ${-wd*.09} ${wd*.16} 0V${gy}z" fill="#1b1438"/><line x1="${x}" y1="${gy-h}" x2="${x}" y2="${gy-h-28}" stroke="#1b1438" stroke-width="3"/><polygon points="${x},${gy-h-28} ${x+24},${gy-h-20} ${x},${gy-h-12}" fill="#ffc93c"/>`};
+  $('tents').innerHTML='<path d="M0 190V150Q300 118 620 146T1200 132V190z" fill="var(--grass2)"/>'+tent(150,150,150,120,'#e8483a')+tent(390,146,110,86,'#372b6a')+tent(600,150,84,70,'#e8483a')+'<path d="M0 190V166Q320 140 640 160T1200 150V190z" fill="var(--grass)"/>';
+
+  let b='<path d="M0 8',f='';const col=['var(--coral)','var(--yel)','#fff','var(--post)'];
+  for(let x=0;x<=1200;x+=10)b+=`L${x} ${(8+24*Math.abs(Math.sin(x/300*Math.PI))).toFixed(1)}`;
+  for(let x=20,i=0;x<1200;x+=40,i++){const y=6+24*Math.abs(Math.sin(x/300*Math.PI));f+=`<polygon points="${x-15},${y.toFixed(1)} ${x+15},${y.toFixed(1)} ${x},${(y+32).toFixed(1)}" fill="${col[i%4]}"/>`}
+  $('bunting').innerHTML=f+b+'" fill="none" stroke="var(--ink)" stroke-width="2.5"/>';
+}
+
+/* ---------- chance and arithmetic ---------- */
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const norm=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*r())};
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length;
+const sdev=a=>{const m=mean(a);return Math.sqrt(sum(a.map(v=>(v-m)**2))/(a.length-1))};
+const median=a=>{const s=[...a].sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
+const fit=pts=>{const mx=mean(pts.map(p=>p[0])),my=mean(pts.map(p=>p[1]));let sxy=0,sxx=0,syy=0;
+  for(const[x,y]of pts){sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2}const b=sxy/sxx;return{b,a:my-b*mx,r:sxy/Math.sqrt(sxx*syy)}};
+// Student's t, two-tailed, by way of the regularized incomplete beta function
+const lgam=x=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];
+  let y=x,t=x+5.5,s=1.000000000190015;t-=(x+.5)*Math.log(t);for(const v of c)s+=v/++y;return-t+Math.log(2.5066282746310005*s/x)};
+const bcf=(a,b,x)=>{let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<1e-30?1e-30:d);let h=d;
+  for(let m=1;m<200;m++){const m2=2*m;let aa=m*(b-m)*x/((a+m2-1)*(a+m2));d=1+aa*d;d=1/(Math.abs(d)<1e-30?1e-30:d);c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;h*=d*c;
+    aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+m2+1));d=1+aa*d;d=1/(Math.abs(d)<1e-30?1e-30:d);c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h};
+const ibeta=(a,b,x)=>{if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b};
+const pT=(t,df)=>ibeta(df/2,.5,df/(df+t*t));
+const tCrit=df=>{let lo=1.9,hi=13;for(let i=0;i<60;i++){const m=(lo+hi)/2;pT(m,df)>.05?lo=m:hi=m}return(lo+hi)/2};
+// APA: two decimals; no leading zero on r and p; a real minus sign
+const f2=x=>{const s=Math.abs(x).toFixed(2);return(x<0&&+s>0?'\u2212':'')+s};
+const nz=x=>{const s=Math.abs(x).toFixed(2);return(x<0&&+s>0?'\u2212':'')+(s==='1.00'?s:s.slice(1))};
+const pf=p=>p<.001?'&lt; .001':'= '+(p>.9995?'1.000':p.toFixed(3).slice(1));
+const I=s=>'<i>'+s+'</i>',ti=s=>'<tspan class="i">'+s+'</tspan>';
+const HEAD={5:'Dead on.',3:'Close.',1:'On the board.',0:'Not this time.'};
+
+/* ---------- saved in this browser only ---------- */
+const KEY='statfair.v1';let S={tix:0,best:{},run:{},sound:false,daily:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- sound, off until asked for ---------- */
+let AC=null;
+const tone=(f,d,type='sine',v=.1,at=0)=>{if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const sfx={plink:()=>tone(650+Math.random()*500,.08,'triangle',.06),bell:()=>{tone(1320,1.3,'sine',.16);tone(1980,.9,'sine',.07);tone(2640,.6,'sine',.04)},
+  thud:()=>tone(110,.25,'sine',.2),win:n=>{for(let i=0;i<n;i++)tone(660*2**(i/6),.12,'square',.035,i*.07)},creak:()=>tone(180,.4,'sawtooth',.03)};
+
+/* ---------- the booth ---------- */
+const svg=$('svg'),field=$('field');let cur='beam',mode='free',dIdx=0,dScores=[],phase='play',live=false,tok=0;
+const pos=e=>{const b=svg.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const drag=fn=>{let on=false;svg.onpointerdown=e=>{if(!live)return;on=true;svg.setPointerCapture(e.pointerId);fn(e)};svg.onpointermove=e=>{on&&live&&fn(e)};svg.onpointerup=svg.onpointercancel=()=>{on=false}};
+const tween=(ms,fn,done)=>{const my=tok,s=performance.now(),f=now=>{if(my!==tok)return;const t=clamp((now-s)/ms,0,1);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
+const G={};
+
+/* 1. The Balance Beam: the mean is the balance point */
+G.beam={name:'The Balance Beam',short:'Balance Beam',sub:'the mean',btn:'Let go',touch:'pan-y',
+  ask:'Every dot weighs the same. Slide the fulcrum to the spot where the plank would balance.',
+  make(r){const shape=pick(r,['sym','right','left','two','out','right','left','out']),n=22+Math.floor(r()*11),c=38+r()*24,v=[];
+    for(let i=0;i<n;i++){let x;
+      if(shape==='sym')x=c+12*norm(r);
+      else if(shape==='right')x=10-10.5*Math.log(r()*r()+1e-9);
+      else if(shape==='left')x=90+10.5*Math.log(r()*r()+1e-9);
+      else if(shape==='two')x=r()<.62?26+7*norm(r):72+8*norm(r);
+      else x=i<n-2?32+8*norm(r):84+r()*12;
+      v.push(clamp(Math.round(x/4)*4,0,100))}
+    return{v,M:mean(v),Mdn:median(v)}},
+  start(){this.f=50;this.ang=0},
+  height:w=>clamp(w*.48,250,360),
+  controls:()=>'<div class="wide"><label for="c1">Fulcrum at <output id="o1">50.0</output></label><input id="c1" type="range" min="0" max="100" step="0.5" value="50"></div>',
+  bind(ctl,redraw){const s=ctl.querySelector('#c1'),set=v=>{this.f=clamp(Math.round(v*2)/2,0,100);s.value=this.f;ctl.querySelector('#o1').textContent=this.f.toFixed(1);redraw()};
+    s.oninput=()=>set(+s.value);drag(e=>set((pos(e)[0]-this.x0)/(this.x1-this.x0)*100))},
+  draw(W,H,rev){const p=this.p,x0=this.x0=32,x1=this.x1=W-32,X=v=>x0+v/100*(x1-x0),gy=H-64,py=gy-44,r=Math.min(9,(x1-x0)/25/2-.7),fx=X(this.f),cnt={};
+    this.geo={fx,right:x1+12-fx,left:fx-x0+12};
+    let d='';for(const v of p.v){const k=cnt[v]=(cnt[v]||0)+1;d+=`<circle class="dot" cx="${X(v)}" cy="${py-r-(k-1)*2*r}" r="${r-.4}"/>`}
+    let s=`<g id="tilt" style="transform-origin:${fx}px ${py+8}px;transform:rotate(${this.done?this.ang:0}deg)"><rect class="f-post" x="${x0-12}" y="${py}" width="${x1-x0+24}" height="8" rx="3"/>${d}</g>`;
+    s+=`<polygon class="f-coral" points="${fx},${py+8} ${fx-24},${gy} ${fx+24},${gy}"/><line class="s-ink" stroke-width="3" x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
+    for(let v=0;v<=100;v+=20)s+=`<line class="s-ink" stroke-width="2" x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy+6}"/><text x="${X(v)}" y="${gy+21}" text-anchor="middle">${v}</text>`;
+    if(rev){const lab=(v,t,up,c,right)=>`<path class="${c}" d="M${X(v)} ${up?py-128:gy+26}l-7 ${up?-11:11}h14z"/><text class="b" x="${X(v)+(right?12:-12)}" y="${up?py-131:gy+41}" text-anchor="${right?'start':'end'}">${t}</text>`,mr=p.M>=p.Mdn?X(p.M)<W-110:X(p.M)<110;
+      s+=lab(p.M,ti('M')+' = '+f2(p.M),0,'f-coral',mr)+lab(p.Mdn,ti('Mdn')+' = '+(+p.Mdn.toFixed(1)),0,'f-mute',!mr)}
+    return s},
+  lock(){const p=this.p,d=p.M-this.f,e=Math.abs(d),t=e<=1?5:e<=3?3:e<=6?1:0,side=d<0?'right':'left',g=this.geo;
+    const max=Math.asin(Math.min(1,36/(d>0?g.right:g.left)))*180/Math.PI;this.ang=e<=1?0:Math.sign(d)*max*Math.min(1,e/9);
+    let s=`${I('M')} = ${f2(p.M)}. Your fulcrum sat at ${this.f.toFixed(1)}, ${f2(e)} to the ${side} of the balance point`+(e>1?`, so the ${side==='right'?'left':'right'} end dropped. `:', close enough to hold level. ');
+    s+=Math.abs(p.M-p.Mdn)>=3?`The median is ${+p.Mdn.toFixed(1)}. Half the dots sit on each side of it, but the ${p.M>p.Mdn?'right':'left'} tail reaches farther, and on a beam distance counts. That pulls the mean toward the tail.`
+      :`The median is ${+p.Mdn.toFixed(1)}, almost the same spot, because this pile is close to symmetric.`;
+    return{t,head:HEAD[t],detail:s}},
+  animate(svg,done){const g=svg.querySelector('#tilt');sfx.creak();
+    if(this.ang){g.style.transform=`rotate(${this.ang}deg)`}else g.animate([{transform:'rotate(0)'},{transform:'rotate(1.1deg)'},{transform:'rotate(-.7deg)'},{transform:'rotate(0)'}],{duration:900});
+    const my=tok;setTimeout(()=>my===tok&&done(),1000)}};
+
+/* 2. The Bean Machine: averages scatter less than single scores, by the square root of n */
+const ROWS=12,SIG=Math.sqrt(ROWS)/2;
+G.beans={name:'The Bean Machine',short:'Bean Machine',sub:'standard error',
+  ask:p=>p.n===1?'One bean will drop and bounce left or right at every peg. Set a net wide enough to catch the slot it lands in. A narrower net pays more, if it catches.'
+    :`${p.n} beans will drop. Set a net to catch their average slot. A narrower net pays more, if it catches.`,
+  btn:p=>p.n===1?'Drop the bean':`Drop ${p.n} beans`,
+  make(r,fixed){let n;do n=pick(r,[1,4,9,16,25,36]);while(!fixed&&n===this.last);this.last=n;const drops=[],cnt={};
+    for(let i=0;i<n;i++){const path=[];let k=0;for(let j=0;j<ROWS;j++){const b=r()<.5?1:0;k+=b;path.push(b)}cnt[k]=(cnt[k]||0)+1;drops.push({path,slot:k,si:cnt[k]})}
+    return{n,drops,avg:mean(drops.map(d=>d.slot))}},
+  start(){this.w=2},
+  geom(W){const dx=Math.min(30,(W-16)/13.6),dy=dx*.62,d=Math.min(dx*.44,13),y0=26,binTop=y0+ROWS*dy+4,floor=binTop+14*d+6;return{dx,dy,d,cx:W/2,y0,binTop,floor}},
+  height(W){return Math.round(this.geom(W).floor+78)},
+  controls(){return'<div><label for="c1">Net from <output id="o1"></output></label><input id="c1" type="range" min="0.1" max="6" step="0.05" value="2"><div class="ends"><span>narrow</span><span>wide</span></div></div>'},
+  bind(ctl,redraw){const s=ctl.querySelector('#c1'),o=ctl.querySelector('#o1'),set=()=>{this.w=+s.value;o.textContent=(6-this.w).toFixed(2)+' to '+(6+this.w).toFixed(2);redraw()};s.oninput=set;set()},
+  draw(W,H,rev){const p=this.p,g=this.geo=this.geom(W),{dx,dy,d,cx,y0,binTop,floor}=g,X=v=>cx+(v-6)*dx,a=6-this.w,b=6+this.w;
+    let s=`<rect class="f-paper2" x="${X(-.8)}" y="4" width="${13.6*dx}" height="${floor-4}" rx="12"/>`;
+    s+=`<rect class="net" x="${X(Math.max(a,-.8))}" y="${binTop}" width="${X(Math.min(b,12.8))-X(Math.max(a,-.8))}" height="${floor-binTop}"/>`;
+    for(let j=0;j<ROWS;j++)for(let k=0;k<=j;k++)s+=`<circle class="peg" cx="${X(6+k-j/2).toFixed(1)}" cy="${(y0+j*dy).toFixed(1)}" r="${Math.max(2,dx*.09).toFixed(1)}"/>`;
+    for(let k=0;k<=13;k++)s+=`<line class="wall" x1="${X(k-.5)}" y1="${binTop}" x2="${X(k-.5)}" y2="${floor}"/>`;
+    s+=`<line class="s-ink" stroke-width="3" x1="${X(-.8)}" y1="${floor}" x2="${X(12.8)}" y2="${floor}"/>`;
+    for(let k=0;k<=12;k++)s+=`<text x="${X(k)}" y="${floor+18}" text-anchor="middle">${k}</text>`;
+    s+=`<path class="s-ink" stroke-width="2.5" d="M${X(a)} ${floor+26}v9H${X(b)}v-9"/><text class="b" x="${cx}" y="${floor+53}" text-anchor="middle">your net: ${a.toFixed(2)} to ${b.toFixed(2)}</text>`;
+    s+='<g id="balls">';if(this.done)for(const q of p.drops)s+=`<circle class="bean" cx="${X(q.slot)}" cy="${floor-d/2-(q.si-1)*d}" r="${d/2-.5}"/>`;s+='</g>';
+    if(this.done)s+=`<line class="s-ink" stroke-width="3" x1="${X(p.avg)}" y1="${binTop-8}" x2="${X(p.avg)}" y2="${floor+35}"/><text class="b" x="${cx}" y="${floor+72}" text-anchor="middle">${p.n===1?'it landed in slot '+p.avg:'their average: '+f2(p.avg)}</text>`;
+    return s},
+  lock(){const p=this.p,se=SIG/Math.sqrt(p.n),h=1.96*se,w=this.w,hit=Math.abs(p.avg-6)<=w+1e-9,k=w/h,t=!hit?0:k<=1.15?5:k<=1.6?3:1;
+    let s=p.n===1?`The bean landed in slot ${p.avg}. `:`The ${p.n} beans averaged ${f2(p.avg)}. `;
+    s+=`Your net ran from ${(6-w).toFixed(2)} to ${(6+w).toFixed(2)} and ${hit?'caught it':'missed'}. `;
+    s+=p.n===1?`Single beans scatter around slot 6 with ${I('SD')} = ${f2(SIG)}, so about 95% of them land within ${f2(h)} slots of the middle. `
+      :`Single beans scatter with ${I('SD')} = ${f2(SIG)} slots. Averages of ${p.n} scatter with ${f2(SIG)} / &radic;${p.n} = <strong>${f2(se)}</strong>, the standard error. About 95% of those averages land within 1.96 standard errors of the middle: ${f2(6-h)} to ${f2(6+h)}. `;
+    s+=`Your net was ${f2(k)} times that wide`+(hit?(k<.85?', so that catch took some luck.':k<=1.15?', which is about right.':', so you can afford to tighten it.'):(k<.85?', so it will miss more often than not.':', so that one was bad luck.'));
+    return{t,head:['It got away.','Caught, but that net was wide.',,'Caught, with room to spare.',,'Caught, with a net the right size.'][t],detail:s}},
+  animate(svg,done){const p=this.p,{dx,dy,d,cx,y0,binTop,floor}=this.geo,g=svg.querySelector('#balls'),T=62,stag=p.n>16?45:p.n>4?90:150,my=tok,dur=13*T+170;
+    const els=p.drops.map(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('class','bean');c.setAttribute('r',d/2-.5);c.setAttribute('cy',-30);g.append(c);return c});
+    const Q=p.drops.map(q=>{const a=[[cx,y0-dy*1.4]];let k=0;for(let j=0;j<ROWS;j++){a.push([cx+(k-j/2)*dx,y0+j*dy-d/2-3]);k+=q.path[j]}a.push([cx+(k-6)*dx,binTop+d/2],[cx+(k-6)*dx,floor-d/2-(q.si-1)*d]);return a});
+    const st=performance.now(),f=now=>{if(my!==tok)return;let all=true;
+      els.forEach((c,i)=>{const t=now-st-i*stag,q=Q[i];if(t<0){all=false;return}let x,y;
+        if(t>=dur){[x,y]=q[14];if(!c._l){c._l=1;sfx.plink()}}
+        else{all=false;if(t<13*T){const k=Math.floor(t/T),fr=t/T-k,A=q[k],B=q[k+1];x=A[0]+(B[0]-A[0])*fr;y=A[1]+(B[1]-A[1])*fr-(k?dy*1.6*fr*(1-fr):0)}else{const fr=(t-13*T)/170;x=q[13][0];y=q[13][1]+(q[14][1]-q[13][1])*fr*fr}}
+        c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1))});
+      all?setTimeout(()=>my===tok&&done(),350):requestAnimationFrame(f)};requestAnimationFrame(f)}};
+
+/* 3. The High Striker: t is the difference, measured in standard errors */
+const PAIRS=[['Took a nap','No nap'],['Music on','Silence'],['Flashcards','Rereading'],['Front rows','Back rows'],['Coffee','Decaf'],['Morning section','Evening section'],['Studied in pairs','Studied alone']];
+G.striker={name:'The High Striker',short:'High Striker',sub:'the t test',
+  ask:'Made-up quiz scores for two groups. The red lines are the means. Will an independent-samples <i>t</i> test ring the bell at <span style="white-space:nowrap"><i>p</i> &lt; .05</span>?',
+  make(r){for(;;){const n=pick(r,[6,10,15,25,40,60]),s=6+r()*8,base=58+r()*16,diff=(r()<.5?-1:1)*r()*4.6*s*Math.sqrt(2/n),A=[],B=[];
+      for(let i=0;i<n;i++){A.push(clamp(Math.round(base+diff/2+s*norm(r)),0,100));B.push(clamp(Math.round(base-diff/2+s*norm(r)),0,100))}
+      const mA=mean(A),mB=mean(B),sA=sdev(A),sB=sdev(B),sp=Math.sqrt((sA*sA+sB*sB)/2),se=sp*Math.sqrt(2/n),t=(mA-mB)/se,df=2*n-2,pv=pT(Math.abs(t),df);
+      if(pv>.025&&pv<.10||Math.max(sA,sB)/Math.min(sA,sB)>1.6)continue;
+      const nm=pick(r,PAIRS),all=A.concat(B);
+      return{n,A,B,mA,mB,sA,sB,se,t,df,pv,d:Math.abs(mA-mB)/sp,tc:tCrit(df),na:nm[0],nb:nm[1],lo:Math.min(...all)-2,hi:Math.max(...all)+2}}},
+  height:w=>clamp(w*.5,340,400),
+  controls:()=>'<div class="wide row"><button class="btn" data-c="ring" type="button">It rings</button><button class="btn" data-c="short" type="button">It falls short</button></div>',
+  bind(ctl,redraw,lock){ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>lock(b.dataset.c))},
+  draw(W,H,rev){const p=this.p,TW=96,xa=18,xb=W-TW-14,X=v=>xa+(v-p.lo)/(p.hi-p.lo)*(xb-xa),r=p.n>30?3.2:p.n>12?4.4:5.4;let s='';
+    for(const[vals,name,m,sd,y]of[[p.A,p.na,p.mA,p.sA,H*.25],[p.B,p.nb,p.mB,p.sB,H*.63]]){const c={};
+      s+=`<text class="t14 b" x="${xa}" y="${y-38}">${esc(name)}</text><line class="s-line" x1="${xa}" y1="${y}" x2="${xb}" y2="${y}"/>`;
+      for(const v of vals){const k=c[v]=(c[v]||0)+1;s+=`<circle class="dot" opacity=".8" cx="${X(v).toFixed(1)}" cy="${y+(k%2?1:-1)*Math.floor(k/2)*r*2.05}" r="${r}"/>`}
+      s+=`<line class="s-coral" stroke-width="3.5" x1="${X(m)}" y1="${y-28}" x2="${X(m)}" y2="${y+28}"/><text x="${xa}" y="${y+50}">${ti('M')} = ${f2(m)}, ${ti('SD')} = ${f2(sd)}, ${ti('n')} = ${p.n}</text>`}
+    const ay=H-24;s+=`<line class="s-ink" stroke-width="2" x1="${xa}" y1="${ay}" x2="${xb}" y2="${ay}"/>`;
+    for(let v=Math.ceil(p.lo/10)*10;v<=p.hi;v+=10)s+=`<line class="s-ink" stroke-width="2" x1="${X(v)}" y1="${ay}" x2="${X(v)}" y2="${ay+5}"/><text x="${X(v)}" y="${ay+19}" text-anchor="middle">${v}</text>`;
+    const tx=W-TW/2,base=H-34,top=62,Y=t=>base-Math.min(t/p.tc,1)*(base-top);this.geo={tx,Y};
+    s+=`<rect class="f-paper2 s-ink" stroke-width="2.5" x="${tx-12}" y="${top}" width="24" height="${base-top}"/><rect class="f-post" x="${tx-32}" y="${base}" width="64" height="16" rx="4"/>`;
+    for(let t=.5;t<p.tc-.2;t+=.5)s+=`<line class="s-ink" stroke-width="2" x1="${tx-12}" y1="${Y(t)}" x2="${tx-(t%1?17:21)}" y2="${Y(t)}"/>`+(t%1?'':`<text x="${tx-25}" y="${Y(t)+5}" text-anchor="end">${t}</text>`);
+    s+=`<text class="b" x="${tx}" y="16" text-anchor="middle">bell: ${ti('t')} = ${f2(p.tc)}</text><g id="bell"${this.done&&p.pv<.05?' class="ring"':''}><path class="f-yel s-ink" stroke-width="2.5" d="M${tx-20} ${top}q0 -34 20 -34t20 34z"/><circle class="f-ink" cx="${tx}" cy="${top}" r="4"/></g>`;
+    const at=this.done?Math.abs(p.t):0;s+=`<rect id="puck" class="f-coral" x="${tx-11}" y="${Y(at)-6}" width="22" height="12" rx="3"/>`;
+    if(this.done)s+=`<text class="b" x="${tx+18}" y="${Math.max(Y(at)+5,top+14)}">${f2(Math.abs(p.t))}</text>`;
+    return s},
+  lock(c){const p=this.p,sig=p.pv<.05,ok=(c==='ring')===sig,at=Math.abs(p.t);
+    let s=`${I('t')}(${p.df}) = ${f2(p.t)}, ${I('p')} ${pf(p.pv)}. The means differ by ${f2(Math.abs(p.mA-p.mB))}. With ${I('n')} = ${p.n} in each group and this much spread, the standard error of that difference is ${f2(p.se)}, so the difference is <strong>${f2(at)} standard errors</strong> wide. The bell needed ${f2(p.tc)}. Cohen&rsquo;s ${I('d')} = ${f2(p.d)}.`;
+    if(sig&&p.d<.5)s+=' A modest difference can ring the bell when the groups are large.';
+    if(!sig&&p.d>=.5)s+=' A difference this size can still fall short when the groups are small.';
+    return{t:ok?5:0,head:ok?(sig?'It rings, and you called it.':'It falls short, and you called it.'):(sig?'It rang. You said it would fall short.':'It fell short. You said it would ring.'),detail:s}},
+  animate(svg,done){const p=this.p,pk=svg.querySelector('#puck'),{Y}=this.geo,at=Math.abs(p.t);
+    tween(750,t=>pk.setAttribute('y',Y(at*(1-(1-t)**3))-6),()=>{p.pv<.05?sfx.bell():sfx.thud();const my=tok;setTimeout(()=>my===tok&&done(),200)})}};
+
+/* 4. The Guesser: Pearson r by eye */
+G.guesser={name:'The Guesser',short:'Guesser',sub:'Pearson r',btn:'Lock it in',
+  ask:'How strong is the straight-line relationship, and which way does it run? Set your <i>r</i>.',
+  make(r){const n=30+Math.floor(r()*31),rho=r()<.15?(r()-.5)*.3:(r()<.5?-1:1)*(.2+r()*.77),raw=[];
+    for(let i=0;i<n;i++){const x=norm(r);raw.push([x,rho*x+Math.sqrt(1-rho*rho)*norm(r)])}
+    const sc=k=>{const v=raw.map(p=>p[k]),lo=Math.min(...v),hi=Math.max(...v);return raw.map(p=>(p[k]-lo)/(hi-lo))},xs=sc(0),ys=sc(1),pts=xs.map((x,i)=>[x,ys[i]]),ls=fit(pts);
+    return{n,pts,ls,r:ls.r}},
+  start(){this.g=0},
+  height:w=>clamp(w*.6,290,420),
+  controls:()=>'<div><label for="c1">Your <i>r</i>: <output id="o1">.00</output></label><input id="c1" type="range" min="-1" max="1" step="0.01" value="0"><div class="ends"><span>&minus;1</span><span>0</span><span>+1</span></div></div>',
+  bind(ctl){const s=ctl.querySelector('#c1');s.oninput=()=>{this.g=+s.value;ctl.querySelector('#o1').textContent=nz(this.g)}},
+  draw(W,H,rev){const p=this.p,m=14,ph=H-2*m,pw=Math.min(W-2*m,ph*1.4),x0=(W-pw)/2,X=u=>x0+16+u*(pw-32),Y=v=>m+ph-16-v*(ph-32),r=W<480?4.2:5.5;
+    let s=`<rect class="f-paper2" x="${x0}" y="${m}" width="${pw}" height="${ph}" rx="12"/><path class="s-line" d="M${x0+8} ${m+8}V${m+ph-8}H${x0+pw-8}"/>`;
+    s+=p.pts.map(([u,v])=>`<circle class="dot" opacity=".85" cx="${X(u).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${r}"/>`).join('');
+    if(rev){const{a,b}=p.ls;let u1=0,u2=1;if(Math.abs(b)>1e-9){const q=[(0-a)/b,(1-a)/b].sort((x,y)=>x-y);u1=Math.max(0,q[0]);u2=Math.min(1,q[1])}
+      const lx=p.r>0?x0+14:x0+pw-124;
+      s+=`<line class="s-coral" stroke-width="4" stroke-linecap="round" x1="${X(u1)}" y1="${Y(a+b*u1)}" x2="${X(u2)}" y2="${Y(a+b*u2)}"/><rect class="f-post" x="${lx}" y="${m+12}" width="110" height="34" rx="17"/><text class="t14 b w" x="${lx+55}" y="${m+34}" text-anchor="middle">${ti('r')} = ${nz(p.r)}</text>`}
+    return s},
+  lock(){const p=this.p,e=Math.abs(this.g-p.r),t=e<=.05?5:e<=.10?3:e<=.20?1:0;
+    let s=`${I('r')} = ${nz(p.r)}. You said ${nz(this.g)}, off by ${nz(e)}.`;
+    if(Math.abs(p.r)>.15&&this.g*p.r<0)s+=` The cloud runs ${p.r>0?'uphill':'downhill'} from left to right, so ${I('r')} is ${p.r>0?'positive':'negative'}.`;
+    else if(t<3)s+=' Look at the shape of the cloud. A round cloud is near 0. The closer it comes to a thin, straight band, the closer '+I('r')+' is to 1 or &minus;1.';
+    return{t,head:HEAD[t],detail:s}}};
+
+/* 5. Ducks in a Row: the least-squares line */
+const DUCK='<ellipse cx="-1" cy="3" rx="11" ry="7.5" fill="#ffc93c" stroke="#1b1438" stroke-width="1.8"/><circle cx="6" cy="-6" r="6" fill="#ffc93c" stroke="#1b1438" stroke-width="1.8"/><path d="M11.5 -7.5l6.5 2.2l-6.5 2.2z" fill="#e8483a" stroke="#1b1438" stroke-width="1.2" stroke-linejoin="round"/><circle cx="7.4" cy="-7.2" r="1.3" fill="#1b1438"/><path d="M-7 3q5 5 10 0" fill="none" stroke="#1b1438" stroke-width="1.5" stroke-linecap="round"/>';
+G.ducks={name:'Ducks in a Row',short:'Ducks in a Row',sub:'the regression line',btn:'Lock it in',
+  ask:'Drag the two red ends until the line runs through the ducks as well as one straight line can. Each square is a miss, squared. Make the squares small.',
+  make(r){for(;;){const n=10+Math.floor(r()*5),yl=.15+r()*.7,yr=.15+r()*.7,sd=.06+r()*.07,pts=[];if(Math.abs(yr-yl)<.2)continue;
+      for(let i=0;i<n;i++){const u=.06+.88*(i+.15+r()*.7)/n;pts.push([u,clamp(yl+(yr-yl)*u+sd*norm(r),.05,.95)])}
+      const ls=fit(pts);if(ls.a<.05||ls.a>.95||ls.a+ls.b<.05||ls.a+ls.b>.95)continue;
+      return{n,pts,ls,r:ls.r,min:sum(pts.map(([u,v])=>(v-ls.a-ls.b*u)**2))}}},
+  start(){this.yL=.5;this.yR=.5},
+  sse(){return sum(this.p.pts.map(([u,v])=>(v-this.yL-(this.yR-this.yL)*u)**2))},
+  height:w=>clamp(w*.62,310,440),
+  controls:()=>'<p>Drag the ends, or tab to one and use the arrow keys.</p>',
+  bind(){let act=null;const mv=(h,v)=>{this[h==='L'?'yL':'yR']=clamp(v,0,1);this.after(svg)},hd=e=>e.target.closest&&e.target.closest('[data-h]');
+    svg.onpointerdown=e=>{const h=hd(e);if(!h||!live)return;act=h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()};
+    svg.onpointermove=e=>{if(act&&live)mv(act,1-(pos(e)[1]-this.geo.y0)/this.geo.PH)};svg.onpointerup=svg.onpointercancel=()=>{act=null};
+    svg.onkeydown=e=>{const h=hd(e),d={ArrowUp:.01,ArrowDown:-.01,ArrowRight:.01,ArrowLeft:-.01,PageUp:.05,PageDown:-.05}[e.key];if(!h||!live||!d)return;e.preventDefault();mv(h.dataset.h,this[h.dataset.h==='L'?'yL':'yR']+d)}},
+  draw(W,H,rev){const p=this.p,m=22,x0=m,y0=m,PW=W-2*m,PH=H-2*m,X=u=>x0+u*PW,Y=v=>y0+(1-v)*PH;this.geo={x0,y0,PW,PH};
+    let s=`<rect class="f-water" x="${x0}" y="${y0}" width="${PW}" height="${PH}" rx="16"/><g id="sqs">${p.pts.map(()=>'<rect class="sq"/>').join('')}</g>`;
+    if(rev)s+=`<line class="best" x1="${X(0)}" y1="${Y(p.ls.a)}" x2="${X(1)}" y2="${Y(p.ls.a+p.ls.b)}"/>`;
+    s+='<line id="rope" class="rope"/>'+p.pts.map(([u,v])=>`<g transform="translate(${X(u).toFixed(1)},${Y(v).toFixed(1)})">${DUCK}</g>`).join('');
+    if(!rev)for(const[h,n]of[['L','Left'],['R','Right']])s+=`<g class="handle" data-h="${h}" tabindex="0" role="slider" aria-label="${n} end of the line, height" aria-valuemin="0" aria-valuemax="100"><circle r="24" fill="transparent"/><circle class="knob" r="11"/></g>`;
+    return s},
+  after(svg){const p=this.p,{x0,y0,PW,PH}=this.geo,X=u=>x0+u*PW,Y=v=>y0+(1-v)*PH,set=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
+    set(svg.querySelector('#rope'),{x1:X(0),y1:Y(this.yL),x2:X(1),y2:Y(this.yR)});
+    svg.querySelectorAll('.sq').forEach((q,i)=>{const[u,v]=p.pts[i],yl=Y(this.yL+(this.yR-this.yL)*u),yp=Y(v),s=Math.abs(yl-yp),x=X(u);set(q,{x:x+s<=x0+PW?x:x-s,y:Math.min(yl,yp),width:s,height:s})});
+    svg.querySelectorAll('[data-h]').forEach(h=>{const L=h.dataset.h==='L',v=L?this.yL:this.yR;set(h,{transform:`translate(${X(L?0:1)},${Y(v)})`,'aria-valuenow':Math.round(v*100)})})},
+  lock(){const p=this.p,k=this.sse()/p.min,t=k<=1.05?5:k<=1.2?3:k<=1.5?1:0;
+    return{t,head:HEAD[t],detail:`Your squares add up to <strong>${f2(k)} times</strong> the smallest total any straight line can get. The dotted line is the one that gets it: the least-squares line, the same line Excel&rsquo;s trendline and SPSS&rsquo;s regression draw. For these ducks, ${I('r')} = ${nz(p.r)}.`}}};
+
+/* ---------- running a round ---------- */
+const ORDER=['beam','beans','striker','guesser','ducks'];
+const practice=()=>mode==='daily'&&S.daily&&S.daily.date===today();
+const tier=n=>n>=8?3:n>=5?2:n>=3?1:0;
+function redraw(){const g=G[cur],W=field.clientWidth;if(!W)return;const H=Math.round(g.height(W));svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g.draw(W,H,phase!=='play');g.after&&g.after(svg)}
+function round(){tok++;const g=G[cur],r=mul(mode==='daily'?hash(today()+'/'+cur):(Math.random()*2**32)>>>0);g.p=g.make(r,mode==='daily');g.done=false;g.start&&g.start();phase='play';live=true;
+  svg.onpointerdown=svg.onpointermove=svg.onpointerup=svg.onpointercancel=svg.onkeydown=null;svg.style.touchAction=g.touch||'';
+  $('gname').textContent=g.name;$('gask').innerHTML=typeof g.ask==='function'?g.ask(g.p):g.ask;svg.setAttribute('aria-label',g.name+': '+g.sub);
+  $('ctl').innerHTML=g.controls(g.p)+(g.btn?`<button class="btn" id="lock" type="button">${typeof g.btn==='function'?g.btn(g.p):g.btn}</button>`:'');
+  $('res').hidden=true;$('ctl').hidden=false;g.bind($('ctl'),redraw,lock);if($('lock'))$('lock').onclick=()=>lock();redraw();hud()}
+function lock(arg){if(phase!=='play')return;const g=G[cur],my=tok,out=g.lock(arg);phase='anim';live=false;$('ctl').hidden=true;redraw();
+  const fin=()=>{if(my!==tok)return;g.done=true;phase='done';redraw();show(out)};g.animate&&!still?g.animate(svg,fin):fin()}
+function show(o){let note='';
+  if(!practice()){S.tix+=o.t;S.run[cur]=o.t>=3?(S.run[cur]||0)+1:0;const was=tier(S.best[cur]||0);S.best[cur]=Math.max(S.best[cur]||0,S.run[cur]);
+    if(tier(S.best[cur])>was)note=` <strong>That is ${S.run[cur]} good rounds in a row: a ${['','white','red','blue'][tier(S.best[cur])]} ribbon.</strong>`}
+  if(mode==='daily')dScores[dIdx]=o.t;save();
+  $('rt').innerHTML=[0,1,2,3,4].map(i=>`<i${i<o.t?' class="on"':''}></i>`).join('')+`<b>${o.t?'+'+o.t+(o.t===1?' ticket':' tickets'):'No tickets'}</b>`;
+  $('rh').textContent=o.head;$('rd').innerHTML=o.detail+note;
+  $('next').textContent=mode!=='daily'?'Next round':dIdx<4?'Next booth: '+G[ORDER[dIdx+1]].name:'See my card';
+  $('res').hidden=false;$('next').focus({preventScroll:true});o.t?sfx.win(o.t):sfx.thud();hud()}
+$('next').onclick=()=>{if(mode!=='daily')return round();if(++dIdx<5){cur=ORDER[dIdx];return round()}
+  if(!practice()){S.daily={date:today(),scores:dScores.slice()};save()}mode='free';round();$('daily').scrollIntoView({block:'center'});$('dh').focus({preventScroll:true})};
+function daily(){mode='daily';dIdx=0;dScores=[];cur=ORDER[0];round();$('midway').scrollIntoView();$('gname').tabIndex=-1;$('gname').focus({preventScroll:true})}
+$('hplay').onclick=$('dplay').onclick=daily;
+
+/* ---------- tickets, today's card, ribbons ---------- */
+const ROS=(c,on)=>{let p='';for(let k=0;k<12;k++)p+=`<circle cx="${(30+21*Math.cos(k/12*TAU)).toFixed(1)}" cy="${(28+21*Math.sin(k/12*TAU)).toFixed(1)}" r="7"/>`;
+  return`<svg viewBox="0 0 60 84" aria-hidden="true"><g fill="${on?c:'rgba(255,255,255,.14)'}" stroke="${on?'#1b1438':'none'}" stroke-width="1.6"><path d="M19 42l-5 38 10-7 6 9 2-40zM41 42l5 38-10-7-6 9-2-40z"/>${on?p:''}<circle cx="30" cy="28" r="${on?19:25}"/></g>${on?'<circle cx="30" cy="28" r="12" fill="#ffc93c" stroke="#1b1438" stroke-width="1.6"/>':''}</svg>`};
+function hud(){$('stub').textContent=S.tix+(S.tix===1?' ticket':' tickets');
+  $('mode').textContent=mode==='daily'?`Today\u2019s five \u00b7 ${dIdx+1} of 5`+(practice()?' \u00b7 practice':''):'Free play';
+  for(const b of $('picker').children)b.setAttribute('aria-pressed',b.dataset.g===cur);
+  $('ribs').innerHTML=ORDER.map(id=>{const n=S.best[id]||0,t=tier(n);return`<li>${ROS(['','#fff','var(--coral)','var(--blue)'][t],t)}<b>${G[id].short}</b><span>${t?['','White','Red','Blue'][t]+' ribbon':'No ribbon yet'}</span><span>best run: ${n}</span></li>`}).join('');
+  const d=S.daily&&S.daily.date===today()?S.daily:null;
+  $('dday').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('drows').innerHTML=ORDER.map((id,i)=>`<li><span>${G[id].name}</span><span>${d?d.scores[i]+' of 5':'\u2014'}</span></li>`).join('');
+  $('dtot').textContent=d?sum(d.scores)+' of 25 tickets':'Not played yet today';$('dplay').textContent=d?'Play them again for practice':'Play today\u2019s five';$('dcopy').hidden=!d}
+$('dcopy').onclick=async()=>{const d=S.daily,t=`Stat Fair, ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${sum(d.scores)} of 25 tickets. `+ORDER.map((id,i)=>G[id].short+' '+d.scores[i]).join(', ')+'.';
+  let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  $('dcopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>$('dcopy').textContent='Copy my result',2000)};
+$('reset').onclick=()=>{if(confirm('Clear your tickets, ribbons, and today\u2019s card from this browser?')){S={tix:0,best:{},run:{},sound:S.sound,daily:null};save();hud()}};
+const snd=()=>{$('snd').textContent='Sound: '+(S.sound?'on':'off');$('snd').setAttribute('aria-pressed',S.sound)};
+$('snd').onclick=()=>{S.sound=!S.sound;save();snd();sfx.win(3)};snd();
+
+$('picker').innerHTML=ORDER.map(id=>`<button type="button" data-g="${id}" aria-pressed="false">${G[id].short}<small>${G[id].sub}</small></button>`).join('');
+$('picker').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode='free';cur=b.dataset.g;round()};
+// a finger on a duck-line handle moves the handle, not the page
+svg.addEventListener('touchstart',e=>{if(live&&e.target.closest&&e.target.closest('[data-h]'))e.preventDefault()},{passive:false});
+let lastW=0;const ro=new ResizeObserver(()=>{const w=field.clientWidth;if(w!==lastW){lastW=w;redraw()}});ro.observe(field);
+round();
+}
+</script>
+</body>
+</html>

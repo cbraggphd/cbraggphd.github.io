@@ -26,6 +26,14 @@
  {
   "group": "Personal site",
   "repo": "cbraggphd.github.io",
+  "path": "fair",
+  "url": "https://cbraggphd.github.io/fair/",
+  "title": "The Stat Fair (draft)",
+  "desc": "Unlisted draft for the Lab Bench: five guess-then-check games on the mean, standard error, the t test, Pearson r, and the regression line."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
   "path": "knowledge",
   "url": "https://cbraggphd.github.io/knowledge/",
   "title": "Knowledge as the Real Durable Skill",
