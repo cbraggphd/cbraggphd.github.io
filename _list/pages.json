@@ -10,6 +10,30 @@
  {
   "group": "Personal site",
   "repo": "cbraggphd.github.io",
+  "path": "fair",
+  "url": "https://cbraggphd.github.io/fair/",
+  "title": "The Stat Fair",
+  "desc": "Unlisted. Nine guess-then-check games for Psy 215 and Psy 210, from the mean and standard deviation to chi-square, the t test, ANOVA, and regression."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "fair/high",
+  "url": "https://cbraggphd.github.io/fair/high/",
+  "title": "The Stat Fair, high school",
+  "desc": "Unlisted. Nine games from the standard deviation and the normal curve to two-way tables, margin of error, and a shuffle test."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
+  "path": "fair/middle",
+  "url": "https://cbraggphd.github.io/fair/middle/",
+  "title": "The Stat Fair, grades 6 to 8",
+  "desc": "Unlisted. Nine games on the mean, box plots, probability, samples, scatter plots, and the line of best fit."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
   "path": "knowledge",
   "url": "https://cbraggphd.github.io/knowledge/",
   "title": "Knowledge as the Real Durable Skill",
