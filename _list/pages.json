@@ -42,6 +42,14 @@
  {
   "group": "Personal site",
   "repo": "cbraggphd.github.io",
+  "path": "fair/high",
+  "url": "https://cbraggphd.github.io/fair/high/",
+  "title": "The Stat Fair, high school (draft)",
+  "desc": "Unlisted draft: the high school edition, with nine games from the standard deviation and the normal curve to margin of error and a shuffle test."
+ },
+ {
+  "group": "Personal site",
+  "repo": "cbraggphd.github.io",
   "path": "knowledge",
   "url": "https://cbraggphd.github.io/knowledge/",
   "title": "Knowledge as the Real Durable Skill",
